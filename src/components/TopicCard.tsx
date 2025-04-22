@@ -7,6 +7,19 @@ import { Link, BarChart, TrendingUp } from 'lucide-react';
 import SentimentMeter from './SentimentMeter';
 import BiasMeter from './BiasMeter';
 
+// For demo, assign images to topics by cycling through unsplash
+const unsplashImages = [
+  "photo-1518770660439-4636190af475",
+  "photo-1526374965328-7f61d4dc18c5",
+  "photo-1488590528505-98d2b5aba04b",
+  "photo-1461749280684-dccba630e2f6",
+  "photo-1581091226825-a6a2a5aee158",
+  "photo-1498050108023-c5249f4df085",
+  "photo-1519389950473-47ba0277781c",
+  "photo-1531297484001-80022131f5a1",
+  "photo-1605810230434-7631ac76ec81",
+];
+
 const categoryColors: Record<TopicCategory, string> = {
   technology: 'bg-blue-50 text-blue-700 border-blue-200',
   science: 'bg-purple-50 text-purple-700 border-purple-200',
@@ -23,7 +36,7 @@ interface TopicCardProps {
 
 const TopicCard: React.FC<TopicCardProps> = ({ topic }) => {
   const [expanded, setExpanded] = useState(false);
-  const { question, summary, sources, category, sentiment, bias } = topic;
+  const { question, summary, sources, category, sentiment, bias, id } = topic;
 
   // For better UX, create a shorter summary for collapsed view
   const shortSummary = summary.length > 140 
@@ -31,9 +44,18 @@ const TopicCard: React.FC<TopicCardProps> = ({ topic }) => {
     : summary;
 
   const categoryStyle = categoryColors[category] || 'bg-gray-50 text-gray-700 border-gray-200';
+  const imageUrl = `https://images.unsplash.com/${unsplashImages[parseInt(id, 36) % unsplashImages.length]}?auto=format&fit=facearea&w=500&h=220&q=80`;
 
   return (
-    <Card className="h-full overflow-hidden animate-fade-in shadow-sm bg-card border border-border rounded-2xl hover:shadow-md transition-shadow duration-200">
+    <Card className="h-full overflow-hidden animate-fade-in shadow-sm bg-card border border-border rounded-2xl hover:shadow-md transition-shadow duration-200 flex flex-col">
+      <div className="w-full h-[124px] overflow-hidden rounded-t-2xl bg-muted relative">
+        <img 
+          src={imageUrl} 
+          alt={question} 
+          className="w-full h-full object-cover object-center select-none"
+          draggable={false}
+        />
+      </div>
       <CardHeader className="pb-2">
         <div className="flex justify-between items-start mb-1">
           <Badge className={`rounded-full px-3 py-1 text-xs font-semibold ${categoryStyle}`}>

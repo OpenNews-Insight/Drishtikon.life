@@ -14,6 +14,8 @@ interface DiscoveryContextProps {
   refreshTopics: () => void;
   toggleCategory: (category: TopicCategory) => void;
   loadMore: () => void;
+  language: string;
+  setLanguage: (val: string) => void;
 }
 
 const DiscoveryContext = createContext<DiscoveryContextProps | null>(null);
@@ -37,20 +39,25 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({ children }
   const [lastRefreshed, setLastRefreshed] = useState<Date | null>(null);
   const [activeCategories, setActiveCategories] = useState<TopicCategory[]>([]);
   const [visibleCount, setVisibleCount] = useState<number>(6);
+  const [language, setLanguage] = useState<string>('en');
 
   // Initial data fetch on mount
   useEffect(() => {
     fetchTopics();
   }, []);
 
-  // Filter topics whenever active categories change
+  // Filter topics whenever active categories or language changes
   useEffect(() => {
-    if (activeCategories.length === 0) {
-      setFilteredTopics(topics);
-    } else {
-      setFilteredTopics(topics.filter(topic => activeCategories.includes(topic.category)));
+    let filteredByLang = topics;
+    if (language) {
+      filteredByLang = topics.filter(topic => topic.language === language || !topic.language);
     }
-  }, [topics, activeCategories]);
+    if (activeCategories.length === 0) {
+      setFilteredTopics(filteredByLang);
+    } else {
+      setFilteredTopics(filteredByLang.filter(topic => activeCategories.includes(topic.category)));
+    }
+  }, [topics, activeCategories, language]);
   
   // Calculate visible topics based on filters and visible count
   const visibleTopics = filteredTopics.slice(0, visibleCount);
@@ -104,7 +111,9 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({ children }
     hasMore,
     refreshTopics,
     toggleCategory,
-    loadMore
+    loadMore,
+    language,
+    setLanguage
   };
 
   return (
