@@ -9,7 +9,7 @@ import Footer from "../components/Footer";
 const Index = () => {
   // Set page title
   useEffect(() => {
-    document.title = "TopicPulse Discover | AI-Powered Topic Discovery";
+    document.title = "Drishtikon | AI-Powered Discovery";
   }, []);
 
   return (
@@ -19,6 +19,7 @@ const Index = () => {
         <CategoryFilters />
         <TopicsGrid />
       </div>
+      <Footer />
     </DiscoveryProvider>
   );
 };
