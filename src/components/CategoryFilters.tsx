@@ -11,15 +11,17 @@ const categoryLabels: Record<TopicCategory, string> = {
   business: 'Finance',
   health: 'Health',
   entertainment: 'Arts & Entertainment',
+  bengali: 'বাংলা', // Bengali language label
 };
 
 const categoryColors: Record<TopicCategory, string> = {
-  technology: 'bg-primary/20 text-primary border border-primary',
-  science: 'bg-discovery-soft-blue text-blue-200 border border-blue-800',
-  world: 'bg-discovery-soft-green text-green-200 border border-green-700',
-  business: 'bg-discovery-soft-orange text-orange-200 border border-orange-800',
-  health: 'bg-discovery-soft-yellow text-amber-200 border border-amber-700',
-  entertainment: 'bg-discovery-soft-gray text-gray-200 border border-gray-700',
+  technology: 'bg-blue-50 text-blue-700 border border-blue-200',
+  science: 'bg-purple-50 text-purple-700 border border-purple-200',
+  world: 'bg-green-50 text-green-700 border border-green-200',
+  business: 'bg-orange-50 text-orange-700 border border-orange-200',
+  health: 'bg-yellow-50 text-yellow-700 border border-yellow-200',
+  entertainment: 'bg-pink-50 text-pink-700 border border-pink-200',
+  bengali: 'bg-teal-50 text-teal-700 border border-teal-200',
 };
 
 const CategoryFilters: React.FC = () => {
@@ -27,7 +29,7 @@ const CategoryFilters: React.FC = () => {
 
   // All available categories
   const allCategories: TopicCategory[] = [
-    'technology', 'science', 'world', 'business', 'health', 'entertainment'
+    'technology', 'science', 'world', 'business', 'health', 'entertainment', 'bengali'
   ];
 
   return (

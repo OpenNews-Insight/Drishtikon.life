@@ -12,7 +12,8 @@ export type TopicCategory =
   | 'world'
   | 'business'
   | 'health'
-  | 'entertainment';
+  | 'entertainment'
+  | 'bengali';
 
 export type DiscoveryTopic = {
   id: string;
@@ -22,4 +23,7 @@ export type DiscoveryTopic = {
   category: TopicCategory;
   dateAdded: string;
   popularity: number;
+  sentiment?: number; // -1 to 1 (negative to positive)
+  bias?: number; // 0 to 1 (unbiased to highly biased)
+  language?: string; // 'en', 'bn', etc.
 };

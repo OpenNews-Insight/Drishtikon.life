@@ -14,12 +14,14 @@ const Index = () => {
 
   return (
     <DiscoveryProvider>
-      <div className="container min-h-screen max-w-7xl mx-auto px-4 py-8">
-        <DiscoveryHeader />
-        <CategoryFilters />
-        <TopicsGrid />
+      <div className="bg-background min-h-screen">
+        <div className="container max-w-7xl mx-auto px-4 py-8">
+          <DiscoveryHeader />
+          <CategoryFilters />
+          <TopicsGrid />
+        </div>
+        <Footer />
       </div>
-      <Footer />
     </DiscoveryProvider>
   );
 };

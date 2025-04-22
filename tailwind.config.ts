@@ -57,14 +57,14 @@ export default {
 					foreground: 'hsl(var(--card-foreground))'
 				},
 				discovery: {
-					purple: '#47CAD1',                    // Changed to teal for accent
-					'purple-dark': '#359AA0',
-					'purple-light': '#1A2D38',
-					'soft-blue': '#17456A',
-					'soft-green': '#184B3E',
-					'soft-yellow': '#5c5e28',
-					'soft-orange': '#5a3b27',
-					'soft-gray': '#232527',
+					purple: '#4361EE',
+					'purple-dark': '#3A56D4',
+					'purple-light': '#EEF1FF',
+					'soft-blue': '#EBF5FF',
+					'soft-green': '#E3FCF7',
+					'soft-yellow': '#FEF9C3',
+					'soft-orange': '#FFEDD5',
+					'soft-gray': '#F3F4F6',
 				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
