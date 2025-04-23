@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { DiscoveryTopic, TopicCategory } from '../types/discovery';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
 import { Badge } from './ui/badge';
-import { Link, BarChart } from 'lucide-react';
+import { Link } from 'lucide-react';
 import BiasMeter from './BiasMeter';
 import PoliticalBiasMeter from './PoliticalBiasMeter';
 
@@ -54,52 +54,45 @@ const TopicCard: React.FC<TopicCardProps> = ({ topic }) => {
   const imageUrl = `https://images.unsplash.com/${unsplashImages[parseInt(id, 36) % unsplashImages.length]}?auto=format&fit=facearea&w=500&h=220&q=80`;
 
   return (
-    <Card className="h-full overflow-hidden animate-fade-in shadow-sm bg-card border border-border rounded-2xl hover:shadow-md transition-shadow duration-200 flex flex-col">
-      <div className="w-full h-[124px] overflow-hidden rounded-t-2xl bg-muted relative">
+    <Card className="h-full overflow-hidden animate-fade-in shadow-sm bg-card border border-border hover:shadow-md transition-shadow duration-200 flex flex-col">
+      <div className="w-full h-[180px] overflow-hidden bg-muted relative">
         <img 
           src={imageUrl} 
           alt={question} 
           className="w-full h-full object-cover object-center select-none"
           draggable={false}
         />
+        <Badge className={`absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-semibold ${categoryStyle}`}>
+          {categoryLabels[category]}
+        </Badge>
       </div>
-      <CardHeader className="pb-2">
-        <div className="flex justify-between items-start mb-1">
-          <Badge className={`rounded-full px-3 py-1 text-xs font-semibold ${categoryStyle}`}>
-            {categoryLabels[category]}
-          </Badge>
-        </div>
-        <h3 className="text-lg font-bold leading-tight text-foreground">
+      
+      <CardHeader className="pb-2 pt-4">
+        <h3 className="text-xl font-bold leading-tight text-foreground">
           {question}
         </h3>
       </CardHeader>
-      <CardContent className="pb-1">
-        <p className="text-muted-foreground text-[0.97rem] leading-relaxed">
+      
+      <CardContent className="flex-grow">
+        <p className="text-muted-foreground text-[0.97rem] leading-relaxed mb-4">
           {expanded ? summary : shortSummary}
         </p>
         {summary.length > 140 && (
           <button 
             onClick={() => setExpanded(!expanded)} 
-            className="text-primary text-xs mt-1 font-semibold hover:underline focus:outline-none"
+            className="text-primary text-xs font-semibold hover:underline focus:outline-none"
           >
             {expanded ? 'কম দেখুন' : 'আরো পড়ুন'}
           </button>
         )}
 
-        <div className="flex items-center justify-between mt-4 gap-2">
-          <div className="w-1/2">
-            <div className="flex items-center gap-2 mb-1">
-              <BarChart className="h-4 w-4 text-primary" />
-              <span className="text-xs font-medium text-foreground">পক্ষপাত</span>
-            </div>
-            <BiasMeter value={bias || 0} />
-          </div>
-          <div className="w-1/2">
-            {politicalBias && <PoliticalBiasMeter bias={politicalBias} />}
-          </div>
+        <div className="mt-6 space-y-6">
+          <BiasMeter value={bias || 0} />
+          {politicalBias && <PoliticalBiasMeter bias={politicalBias} />}
         </div>
       </CardContent>
-      <CardFooter className="flex flex-col items-start pt-2">
+
+      <CardFooter className="flex flex-col items-start pt-2 border-t">
         <div className="text-xs font-semibold mb-2 text-foreground/80">সূত্র</div>
         <ul className="space-y-1 w-full">
           {sources.map((source, index) => (
