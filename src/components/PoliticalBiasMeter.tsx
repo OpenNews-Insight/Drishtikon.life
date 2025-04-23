@@ -1,7 +1,6 @@
 
 import React from 'react';
 import { PoliticalBias } from '../types/discovery';
-import { BarChart } from 'lucide-react';
 
 interface PoliticalBiasMeterProps {
   bias: PoliticalBias;
@@ -27,9 +26,11 @@ const PoliticalBiasMeter: React.FC<PoliticalBiasMeterProps> = ({ bias }) => {
   };
 
   return (
-    <div className="inline-flex items-center gap-2 bg-[#303134] px-2 py-1 rounded">
-      <div className={`w-2 h-2 rounded-full ${biasColors[bias]}`}></div>
-      <span className="text-xs text-gray-300">{biasLabels[bias]}</span>
+    <div className="w-full">
+      <div className="flex items-center gap-2">
+        <div className={`h-3 w-3 rounded-full ${biasColors[bias]}`} />
+        <span className="text-sm font-medium">{biasLabels[bias]}</span>
+      </div>
     </div>
   );
 };

@@ -5,33 +5,41 @@
 
 @layer base {
   :root {
-    --background: 0 0% 7%;        /* Dark background */
-    --foreground: 0 0% 100%;      /* White text */
-    --card: 240 3% 13%;           /* Darker card background */
-    --card-foreground: 0 0% 100%; /* White text on cards */
-    --popover: 240 3% 13%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 217 89% 61%;       /* Google blue */
+    --background: 0 0% 100%;         /* White background */
+    --foreground: 222 14% 20%;       /* Dark text for contrast */
+    --card: 0 0% 100%;               /* White card background */
+    --card-foreground: 222 14% 15%;  /* Dark text on cards */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 14% 15%;
+    --primary: 219 74% 48%;         /* Blue primary color */
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 4% 16%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 240 4% 16%;
-    --muted-foreground: 0 0% 63%;
-    --accent: 240 4% 16%;
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 219 74% 48%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 45%;
+    --accent: 219 68% 56%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 4% 16%;
-    --input: 240 4% 16%;
-    --ring: 217 89% 61%;
-    --radius: 0.5rem;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 219 74% 48%;
+    --radius: 1rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 14% 20%;
+    --sidebar-primary: 219 74% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 219 68% 56%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 219 74% 48%;
   }
 
   html, body {
     background: hsl(var(--background));
     color: hsl(var(--foreground));
     min-height: 100vh;
-    font-family: 'Google Sans', Roboto, Arial, sans-serif;
+    font-family: Inter, system-ui, sans-serif;
   }
 }
 
@@ -45,32 +53,11 @@
   }
 }
 
-/* Google News specific styles */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-  background: hsl(240 3% 11%);
+  width: 12px;
+  background: hsl(var(--background));
 }
-
 ::-webkit-scrollbar-thumb {
-  background: hsl(240 2% 20%);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(240 2% 25%);
+  background: hsl(var(--muted));
+  border-radius: 8px;
 }
