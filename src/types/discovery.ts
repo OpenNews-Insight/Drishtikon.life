@@ -15,6 +15,14 @@ export type TopicCategory =
   | 'entertainment'
   | 'bengali';
 
+export type PoliticalBias = 
+  | 'awami'
+  | 'bnp'
+  | 'jamat'
+  | 'jashod'
+  | 'niropekkho'
+  | 'secular';
+
 export type DiscoveryTopic = {
   id: string;
   question: string;
@@ -23,7 +31,8 @@ export type DiscoveryTopic = {
   category: TopicCategory;
   dateAdded: string;
   popularity: number;
-  sentiment?: number; // -1 to 1 (negative to positive)
-  bias?: number; // 0 to 1 (unbiased to highly biased)
-  language?: string; // 'en', 'bn', etc.
+  sentiment?: number;
+  bias?: number;
+  politicalBias?: PoliticalBias;
+  language?: string;
 };

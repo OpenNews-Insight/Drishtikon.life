@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { DiscoveryTopic, TopicCategory } from '../types/discovery';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
@@ -6,8 +5,8 @@ import { Badge } from './ui/badge';
 import { Link, BarChart, TrendingUp } from 'lucide-react';
 import SentimentMeter from './SentimentMeter';
 import BiasMeter from './BiasMeter';
+import PoliticalBiasMeter from './PoliticalBiasMeter';
 
-// For demo, assign images to topics by cycling through unsplash
 const unsplashImages = [
   "photo-1518770660439-4636190af475",
   "photo-1526374965328-7f61d4dc18c5",
@@ -36,9 +35,18 @@ interface TopicCardProps {
 
 const TopicCard: React.FC<TopicCardProps> = ({ topic }) => {
   const [expanded, setExpanded] = useState(false);
-  const { question, summary, sources, category, sentiment, bias, id } = topic;
+  const { question, summary, sources, category, sentiment, bias, politicalBias, id } = topic;
 
-  // For better UX, create a shorter summary for collapsed view
+  const categoryLabels: Record<TopicCategory, string> = {
+    'technology': 'প্রযুক্তি',
+    'science': 'বিজ্ঞান',
+    'world': 'বিশ্ব',
+    'business': 'ব্যবসা',
+    'health': 'স্বাস্থ্য',
+    'entertainment': 'বিনোদন',
+    'bengali': 'বাংলা'
+  };
+
   const shortSummary = summary.length > 140 
     ? summary.substring(0, 140).trim() + '...' 
     : summary;
@@ -59,7 +67,7 @@ const TopicCard: React.FC<TopicCardProps> = ({ topic }) => {
       <CardHeader className="pb-2">
         <div className="flex justify-between items-start mb-1">
           <Badge className={`rounded-full px-3 py-1 text-xs font-semibold ${categoryStyle}`}>
-            {category.charAt(0).toUpperCase() + category.slice(1)}
+            {categoryLabels[category]}
           </Badge>
         </div>
         <h3 className="text-lg font-bold leading-tight text-foreground">
@@ -75,29 +83,32 @@ const TopicCard: React.FC<TopicCardProps> = ({ topic }) => {
             onClick={() => setExpanded(!expanded)} 
             className="text-primary text-xs mt-1 font-semibold hover:underline focus:outline-none"
           >
-            {expanded ? 'Show less' : 'Read more'}
+            {expanded ? 'কম দেখুন' : 'আরো পড়ুন'}
           </button>
         )}
 
         <div className="flex items-center justify-between mt-4 gap-2">
-          <div className="w-1/2">
+          <div className="w-1/3">
             <div className="flex items-center gap-2 mb-1">
               <TrendingUp className="h-4 w-4 text-primary" />
-              <span className="text-xs font-medium text-foreground">Sentiment</span>
+              <span className="text-xs font-medium text-foreground">মনোভাব</span>
             </div>
             <SentimentMeter value={sentiment || 0} />
           </div>
-          <div className="w-1/2">
+          <div className="w-1/3">
             <div className="flex items-center gap-2 mb-1">
               <BarChart className="h-4 w-4 text-primary" />
-              <span className="text-xs font-medium text-foreground">Bias</span>
+              <span className="text-xs font-medium text-foreground">পক্ষপাত</span>
             </div>
             <BiasMeter value={bias || 0} />
+          </div>
+          <div className="w-1/3">
+            {politicalBias && <PoliticalBiasMeter bias={politicalBias} />}
           </div>
         </div>
       </CardContent>
       <CardFooter className="flex flex-col items-start pt-2">
-        <div className="text-xs font-semibold mb-2 text-foreground/80">Sources</div>
+        <div className="text-xs font-semibold mb-2 text-foreground/80">সূত্র</div>
         <ul className="space-y-1 w-full">
           {sources.map((source, index) => (
             <li key={index} className="flex items-start gap-2 text-xs">

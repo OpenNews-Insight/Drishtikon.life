@@ -6,8 +6,8 @@ import { RefreshCw, Eye } from 'lucide-react';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './ui/select';
 
 const LANGUAGES = [
+  { value: 'bn', label: 'বাংলা' },
   { value: 'en', label: 'English' },
-  { value: 'bn', label: 'Bengali' },
 ];
 
 const DiscoveryHeader: React.FC = () => {
@@ -17,14 +17,14 @@ const DiscoveryHeader: React.FC = () => {
     <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 bg-card px-6 py-4 rounded-xl shadow-sm border border-border">
       <div className="flex items-center gap-3">
         <span className="inline-flex rounded-full bg-primary/10 p-2 mr-2">
-          <Eye className="h-7 w-7 text-primary" aria-label="Drishtikon Emblem" />
+          <Eye className="h-7 w-7 text-primary" aria-label="দৃষ্টিকোণ লোগো" />
         </span>
         <div>
           <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-tight text-primary">
-            Drishtikon
+            দৃষ্টিকোণ
           </h1>
           <p className="text-muted-foreground mt-1 text-sm">
-            Discover trending topics, questions &amp; insights powered by AI
+            এআই দ্বারা চালিত ট্রেন্ডিং টপিক, প্রশ্ন এবং বিশ্লেষণ
           </p>
         </div>
       </div>
@@ -35,7 +35,7 @@ const DiscoveryHeader: React.FC = () => {
             onValueChange={val => setLanguage(val)}
           >
             <SelectTrigger className="w-[120px] bg-background border">
-              <SelectValue placeholder="Select Language" />
+              <SelectValue placeholder="ভাষা নির্বাচন করুন" />
             </SelectTrigger>
             <SelectContent>
               {LANGUAGES.map((lang) => (
@@ -46,7 +46,7 @@ const DiscoveryHeader: React.FC = () => {
         </div>
         {lastRefreshed && (
           <p className="text-xs text-muted-foreground">
-            Last updated{" "}
+            সর্বশেষ আপডেট{" "}
             <span className="font-medium">{`${lastRefreshed.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`}</span>
           </p>
         )}
@@ -56,7 +56,7 @@ const DiscoveryHeader: React.FC = () => {
           disabled={isLoading}
         >
           <RefreshCw className={`h-4 w-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
-          Refresh
+          রিফ্রেশ
         </Button>
       </div>
     </header>
