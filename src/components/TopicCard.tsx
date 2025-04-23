@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { DiscoveryTopic, TopicCategory } from '../types/discovery';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
 import { Badge } from './ui/badge';
-import { Link, BarChart, TrendingUp } from 'lucide-react';
-import SentimentMeter from './SentimentMeter';
+import { Link, BarChart } from 'lucide-react';
 import BiasMeter from './BiasMeter';
 import PoliticalBiasMeter from './PoliticalBiasMeter';
 
@@ -35,7 +34,7 @@ interface TopicCardProps {
 
 const TopicCard: React.FC<TopicCardProps> = ({ topic }) => {
   const [expanded, setExpanded] = useState(false);
-  const { question, summary, sources, category, sentiment, bias, politicalBias, id } = topic;
+  const { question, summary, sources, category, bias, politicalBias, id } = topic;
 
   const categoryLabels: Record<TopicCategory, string> = {
     'technology': 'প্রযুক্তি',
@@ -88,21 +87,14 @@ const TopicCard: React.FC<TopicCardProps> = ({ topic }) => {
         )}
 
         <div className="flex items-center justify-between mt-4 gap-2">
-          <div className="w-1/3">
-            <div className="flex items-center gap-2 mb-1">
-              <TrendingUp className="h-4 w-4 text-primary" />
-              <span className="text-xs font-medium text-foreground">মনোভাব</span>
-            </div>
-            <SentimentMeter value={sentiment || 0} />
-          </div>
-          <div className="w-1/3">
+          <div className="w-1/2">
             <div className="flex items-center gap-2 mb-1">
               <BarChart className="h-4 w-4 text-primary" />
               <span className="text-xs font-medium text-foreground">পক্ষপাত</span>
             </div>
             <BiasMeter value={bias || 0} />
           </div>
-          <div className="w-1/3">
+          <div className="w-1/2">
             {politicalBias && <PoliticalBiasMeter bias={politicalBias} />}
           </div>
         </div>

@@ -31,7 +31,6 @@ export type DiscoveryTopic = {
   category: TopicCategory;
   dateAdded: string;
   popularity: number;
-  sentiment?: number;
   bias?: number;
   politicalBias?: PoliticalBias;
   language?: string;
