@@ -1,26 +1,22 @@
+import { IBiasMeterProps } from "@/types";
+import { FC } from "react";
 
-import React from 'react';
-
-interface BiasMeterProps {
-  value: number; // 0 to 1 where 0 is unbiased and 1 is highly biased
-}
-
-const BiasMeter: React.FC<BiasMeterProps> = ({ value }) => {
+const BiasMeter: FC<IBiasMeterProps> = ({ value }) => {
   // Convert 0-1 to percentage
   const percentage = value * 100;
-  
+
   // Determine color based on bias value
   const getColor = () => {
-    if (value < 0.3) return 'bg-green-500';
-    if (value < 0.6) return 'bg-amber-500';
-    return 'bg-red-500';
+    if (value < 0.3) return "bg-green-500";
+    if (value < 0.6) return "bg-amber-500";
+    return "bg-red-500";
   };
 
   // Determine label based on bias value
   const getLabel = () => {
-    if (value < 0.3) return 'Low Bias';
-    if (value < 0.6) return 'Moderate';
-    return 'High Bias';
+    if (value < 0.3) return "Low Bias";
+    if (value < 0.6) return "Moderate";
+    return "High Bias";
   };
 
   return (

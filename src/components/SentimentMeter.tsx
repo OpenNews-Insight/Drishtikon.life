@@ -1,27 +1,22 @@
+import { ISentimentMeterProps } from "@/types";
+import { FC } from "react";
 
-import React from 'react';
-import { Slider } from './ui/slider';
-
-interface SentimentMeterProps {
-  value: number; // -1 to 1 where -1 is negative, 0 is neutral, 1 is positive
-}
-
-const SentimentMeter: React.FC<SentimentMeterProps> = ({ value }) => {
+const SentimentMeter: FC<ISentimentMeterProps> = ({ value }) => {
   // Convert -1 to 1 range to 0 to 100 for slider
   const sliderValue = ((value + 1) / 2) * 100;
-  
+
   // Determine color based on sentiment value
   const getColor = () => {
-    if (value < -0.3) return 'bg-red-500';
-    if (value > 0.3) return 'bg-green-500';
-    return 'bg-amber-500';
+    if (value < -0.3) return "bg-red-500";
+    if (value > 0.3) return "bg-green-500";
+    return "bg-amber-500";
   };
 
   // Determine label based on sentiment value
   const getLabel = () => {
-    if (value < -0.3) return 'Negative';
-    if (value > 0.3) return 'Positive';
-    return 'Neutral';
+    if (value < -0.3) return "Negative";
+    if (value > 0.3) return "Positive";
+    return "Neutral";
   };
 
   return (

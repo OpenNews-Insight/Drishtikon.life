@@ -1,5 +1,5 @@
 
-import { DiscoveryTopic } from '../types/discovery';
+import { DiscoveryTopic }  from "@/types";;
 
 export const mockTopics: DiscoveryTopic[] = [
   {

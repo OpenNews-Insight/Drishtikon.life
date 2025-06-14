@@ -1,13 +1,8 @@
+import { FC } from "react";
+import { Search } from "lucide-react";
+import { IEmptyStateProps } from "@/types";
 
-import React from 'react';
-import { Search } from 'lucide-react';
-
-interface EmptyStateProps {
-  title: string;
-  description: string;
-}
-
-const EmptyState: React.FC<EmptyStateProps> = ({ title, description }) => {
+const EmptyState: FC<IEmptyStateProps> = ({ title, description }) => {
   return (
     <div className="text-center py-16">
       <div className="mx-auto rounded-full bg-discovery-soft-gray p-4 w-16 h-16 flex items-center justify-center mb-4">

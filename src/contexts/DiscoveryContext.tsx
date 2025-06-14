@@ -1,45 +1,38 @@
+import React, {
+  createContext,
+  useState,
+  useContext,
+  useEffect,
+  FC,
+} from "react";
+import {
+  DiscoveryTopic,
+  IDiscoveryContextProps,
+  IDiscoveryProviderProps,
+  TopicCategory,
+} from "@/types";
+import { mockTopics } from "../data/mockTopics";
 
-import React, { createContext, useState, useContext, useEffect } from 'react';
-import { DiscoveryTopic, TopicCategory } from '../types/discovery';
-import { mockTopics } from '../data/mockTopics';
-
-interface DiscoveryContextProps {
-  topics: DiscoveryTopic[];
-  filteredTopics: DiscoveryTopic[];
-  visibleTopics: DiscoveryTopic[];
-  isLoading: boolean;
-  lastRefreshed: Date | null;
-  activeCategories: TopicCategory[];
-  hasMore: boolean;
-  refreshTopics: () => void;
-  toggleCategory: (category: TopicCategory) => void;
-  loadMore: () => void;
-  language: string;
-  setLanguage: (val: string) => void;
-}
-
-const DiscoveryContext = createContext<DiscoveryContextProps | null>(null);
+const DiscoveryContext = createContext<IDiscoveryContextProps | null>(null);
 
 export const useDiscovery = () => {
   const context = useContext(DiscoveryContext);
   if (!context) {
-    throw new Error('useDiscovery must be used within a DiscoveryProvider');
+    throw new Error("useDiscovery must be used within a DiscoveryProvider");
   }
   return context;
 };
 
-interface DiscoveryProviderProps {
-  children: React.ReactNode;
-}
-
-export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({ children }) => {
+export const DiscoveryProvider: FC<IDiscoveryProviderProps> = ({
+  children,
+}) => {
   const [topics, setTopics] = useState<DiscoveryTopic[]>([]);
   const [filteredTopics, setFilteredTopics] = useState<DiscoveryTopic[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [lastRefreshed, setLastRefreshed] = useState<Date | null>(null);
   const [activeCategories, setActiveCategories] = useState<TopicCategory[]>([]);
   const [visibleCount, setVisibleCount] = useState<number>(6);
-  const [language, setLanguage] = useState<string>('en');
+  const [language, setLanguage] = useState<string>("en");
 
   // Initial data fetch on mount
   useEffect(() => {
@@ -50,15 +43,21 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({ children }
   useEffect(() => {
     let filteredByLang = topics;
     if (language) {
-      filteredByLang = topics.filter(topic => topic.language === language || !topic.language);
+      filteredByLang = topics.filter(
+        (topic) => topic.language === language || !topic.language
+      );
     }
     if (activeCategories.length === 0) {
       setFilteredTopics(filteredByLang);
     } else {
-      setFilteredTopics(filteredByLang.filter(topic => activeCategories.includes(topic.category)));
+      setFilteredTopics(
+        filteredByLang.filter((topic) =>
+          activeCategories.includes(topic.category)
+        )
+      );
     }
   }, [topics, activeCategories, language]);
-  
+
   // Calculate visible topics based on filters and visible count
   const visibleTopics = filteredTopics.slice(0, visibleCount);
 
@@ -67,14 +66,14 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({ children }
     setIsLoading(true);
     try {
       // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+
       // Shuffle topics a bit to simulate refreshing content
       const shuffledTopics = [...mockTopics].sort(() => Math.random() - 0.5);
       setTopics(shuffledTopics);
       setLastRefreshed(new Date());
     } catch (error) {
-      console.error('Error fetching topics:', error);
+      console.error("Error fetching topics:", error);
     } finally {
       setIsLoading(false);
     }
@@ -85,19 +84,19 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({ children }
   };
 
   const toggleCategory = (category: TopicCategory) => {
-    setActiveCategories(prev => {
+    setActiveCategories((prev) => {
       if (prev.includes(category)) {
-        return prev.filter(c => c !== category);
+        return prev.filter((c) => c !== category);
       } else {
         return [...prev, category];
       }
     });
   };
-  
+
   const loadMore = () => {
-    setVisibleCount(prev => prev + 3);
+    setVisibleCount((prev) => prev + 3);
   };
-  
+
   // Check if there are more topics to load
   const hasMore = visibleCount < filteredTopics.length;
 
@@ -113,7 +112,7 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({ children }
     toggleCategory,
     loadMore,
     language,
-    setLanguage
+    setLanguage,
   };
 
   return (
