@@ -2,7 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 import App from "./App";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import TopicDetails from "./pages/TopicDetails";
+import NewsDetails from "./pages/NewsDetails";
 
 export const router = createBrowserRouter([
   {
@@ -14,7 +14,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/news/:year/:month/:day/:slug",
-        element: <TopicDetails />,
+        element: <NewsDetails />,
       },
       {
         path: "*",
