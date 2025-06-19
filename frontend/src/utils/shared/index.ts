@@ -1,7 +1,6 @@
+import { newspaperMetadata } from "@/data/newspaper-metadata";
 import clsx, { ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import newspaperMetadata from "@/constant/newspaper-metadata/newspaperMetadata.json";
-
 export const slugify = (text: string) => {
   return text
     .toString()

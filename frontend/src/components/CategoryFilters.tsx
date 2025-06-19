@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { useDiscovery } from "../contexts/DiscoveryContext";
+import { useDiscovery } from "@/contexts";
 import { Badge } from "./ui/badge";
 import { TopicCategory } from "@/types";
 import { categoryColors, categoryLabels } from "@/utils";

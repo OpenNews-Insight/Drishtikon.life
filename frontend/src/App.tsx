@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Outlet } from "react-router-dom";
 import Footer from "./components/Footer";
-import { DiscoveryProvider } from "./contexts/DiscoveryContext";
+import { DiscoveryProvider } from "@/contexts";
 import Header from "./components/Header";
 
 const queryClient = new QueryClient();

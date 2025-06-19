@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { useDiscovery } from "../contexts/DiscoveryContext";
+import { useDiscovery } from "@/contexts";
 import TopicCard from "./TopicCard";
 import { Skeleton } from "./ui/skeleton";
 import { Button } from "./ui/button";

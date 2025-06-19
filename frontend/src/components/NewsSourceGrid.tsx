@@ -1,7 +1,5 @@
-import React, { useState } from "react";
-import { Scale, Info, Eye, Filter, Globe, TrendingUp } from "lucide-react";
-import { cn } from "@/utils";
-import newspaperMetadata from "@/constant/newspaper-metadata/newspaperMetadata.json";
+import { TrendingUp } from "lucide-react";
+import { newspaperMetadata } from "@/data/newspaper-metadata";
 
 const NewsSourceGrid = () => {
   const sources = Object.entries(newspaperMetadata).map(([name, data]) => ({

@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { useDiscovery } from "../contexts/DiscoveryContext";
+import { useDiscovery } from "@/contexts";
 import { Button } from "./ui/button";
 import { RefreshCw, Eye } from "lucide-react";
 import {
