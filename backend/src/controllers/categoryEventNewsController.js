@@ -3,64 +3,104 @@ const { getModelForCollection } = require("../db");
 exports.getCategoryEventNews = async (req, res) => {
   try {
     const { category } = req.params;
-    const { page = 1, limit = 10 } = req.query;
+    const {
+      page = 1,
+      page_size = 10,
+      is_grouped_data = "false",
+      group_data_size = 10,
+    } = req.query;
 
     const NewsModel = getModelForCollection("google_news_events");
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const skip = (parseInt(page) - 1) * parseInt(page_size);
 
-    // Build aggregation pipeline
+    // 1. Fetch paginated results
     const pipeline = [];
-
-    // Match stage - filter by category if not 'all'
     if (category.toLowerCase() !== "all") {
       pipeline.push({ $match: { category: category } });
     }
-
-    // Sort by latest date
     pipeline.push({ $sort: { last_updated: -1 } });
-
-    // Add pagination
     pipeline.push({ $skip: skip });
-    pipeline.push({ $limit: parseInt(limit) });
+    pipeline.push({ $limit: parseInt(page_size) });
 
-    // Execute aggregation
     const newsEvents = await NewsModel.aggregate(pipeline);
 
-    // Get total count
-    const countPipeline = [...pipeline.slice(0, -2)]; // Remove skip and limit
+    // 2. Get total count for pagination
+    const countPipeline = [];
+    if (category.toLowerCase() !== "all") {
+      countPipeline.push({ $match: { category: category } });
+    }
     countPipeline.push({ $count: "total" });
+
     const countResult = await NewsModel.aggregate(countPipeline);
     const totalCount = countResult.length > 0 ? countResult[0].total : 0;
 
-    // Group by category for additional structure
-    const groupedNews = newsEvents.reduce((acc, event) => {
-      if (!acc[event.category]) {
-        acc[event.category] = [];
-      }
-      acc[event.category].push(event);
-      return acc;
-    }, {});
+    // 3. Pagination URLs
+    const baseUrl = `${req.protocol}://${req.get("host")}${req.baseUrl}${
+      req.path
+    }`;
 
-    res.status(200).json({
-      success: true,
-      data: {
-        results: newsEvents,
-        grouped: groupedNews,
-        pagination: {
-          currentPage: parseInt(page),
-          totalPages: Math.ceil(totalCount / parseInt(limit)),
-          totalItems: totalCount,
-          itemsPerPage: parseInt(limit),
-          hasNextPage: skip + newsEvents.length < totalCount,
-          hasPrevPage: parseInt(page) > 1,
+    const currentPage = parseInt(page);
+    const itemsPerPage = parseInt(page_size);
+    const totalPages = Math.ceil(totalCount / itemsPerPage);
+
+    const nextPage =
+      currentPage < totalPages
+        ? `${baseUrl}?page=${
+            currentPage + 1
+          }&page_size=${itemsPerPage}&is_grouped_data=${is_grouped_data}&group_data_size=${group_data_size}`
+        : null;
+
+    const prevPage =
+      currentPage > 1
+        ? `${baseUrl}?page=${
+            currentPage - 1
+          }&page_size=${itemsPerPage}&is_grouped_data=${is_grouped_data}&group_data_size=${group_data_size}`
+        : null;
+
+    // 4. Fetch grouped data independently if requested and category is "all"
+    let groupedResults = null;
+    if (is_grouped_data === "true" || is_grouped_data === true) {
+      const groupPipeline = [
+        { $sort: { last_updated: -1 } },
+        {
+          $group: {
+            _id: "$category",
+            items: { $push: "$$ROOT" },
+          },
         },
-      },
-    });
+        {
+          $project: {
+            _id: 0,
+            category: "$_id",
+            items: { $slice: ["$items", parseInt(group_data_size)] },
+          },
+        },
+      ];
+      const groupedData = await NewsModel.aggregate(groupPipeline);
+
+      groupedResults = groupedData.reduce((acc, group) => {
+        acc[group.category] = group.items;
+        return acc;
+      }, {});
+    }
+
+    // 5. Build response
+    const response = {
+      count: totalCount,
+      next: nextPage,
+      previous: prevPage,
+      results: newsEvents,
+      ...(groupedResults && { groupedResult: groupedResults }),
+    };
+
+    res.status(200).json(response);
   } catch (error) {
     console.error("Error fetching category news:", error);
     res.status(500).json({
-      success: false,
-      message: "Failed to fetch news events",
+      count: 0,
+      next: null,
+      previous: null,
+      results: [],
       error: error.message,
     });
   }
