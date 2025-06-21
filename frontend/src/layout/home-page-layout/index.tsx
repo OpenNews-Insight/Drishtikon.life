@@ -1,11 +1,15 @@
-import { FC } from "react";
+import { FC, useEffect } from "react";
 import { useNewsArticleDiscovery } from "@/contexts";
 import HomeTopSection from "@/components/feature/home-top-section";
 import CategoryNewsGrid from "@/components/feature/category-news-grid";
 
 const HomePageLayout: FC = () => {
-  const { groupedNewsArticles, isLoading, language } =
+  const { groupedNewsArticles, activeCategory, language, toggleCategory } =
     useNewsArticleDiscovery();
+
+  useEffect(() => {
+    if (activeCategory !== "all") toggleCategory("all");
+  }, [activeCategory]);
 
   return (
     <div className="bg-background min-h-screen container max-w-7xl mx-auto px-4 pb-8">
