@@ -1,15 +1,16 @@
 import { newspaperMetadata } from "@/data/newspaper-metadata";
 import clsx, { ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+
 export const slugify = (text: string) => {
   return text
     .toString()
     .toLowerCase()
-    .replace(/\s+/g, "-") // Replace spaces with -
-    .replace(/[^\w-]+/g, "") // Remove all non-word chars
-    .replace(/--+/g, "-") // Replace multiple - with single -
-    .replace(/^-+/, "") // Trim - from start of text
-    .replace(/-+$/, ""); // Trim - from end of text
+    .replace(/\s+/g, "-")
+    .replace(/[^\p{L}\p{N}-]+/gu, "") // Allow all Unicode letters/numbers and dash
+    .replace(/--+/g, "-")
+    .replace(/^-+/, "")
+    .replace(/-+$/, "");
 };
 
 export const cn = (...inputs: ClassValue[]) => {

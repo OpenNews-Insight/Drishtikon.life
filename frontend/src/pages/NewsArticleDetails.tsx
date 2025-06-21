@@ -222,14 +222,14 @@ const newsData = {
   ],
 };
 
-const NewsDetails: FC = () => {
+const NewsArticleDetails: FC = () => {
   const query = new URLSearchParams(useLocation().search);
   const id = query.get("id");
 
   if (!id) {
     return (
       <div className="container w-full h-screen px-4">
-        <div className="flex h-full flex-col items-center justify-center text-center">
+        <div className="flex h-full flex-col items-center justify-start text-center">
           <EmptyState
             title="Article Details not found"
             description="The article you are looking for does not exist or has been moved."
@@ -266,4 +266,4 @@ const NewsDetails: FC = () => {
   );
 };
 
-export default NewsDetails;
+export default NewsArticleDetails;

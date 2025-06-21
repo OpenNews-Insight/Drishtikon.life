@@ -1,1 +1,1 @@
-export * from "./DiscoveryContext";
+export * from "./NewsArticleContext";

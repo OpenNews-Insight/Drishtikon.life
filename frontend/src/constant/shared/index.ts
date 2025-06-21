@@ -1,13 +1,12 @@
-import { TopicCategory } from "@/types";
+import { TTopicCategory } from "@/types";
 
-export const allCategories: TopicCategory[] = [
-  "technology",
-  "science",
-  "world",
-  "business",
-  "health",
-  "entertainment",
-  "bengali",
+export const allCategories: TTopicCategory[] = [
+  "all",
+  "বাংলাদেশ",
+  "বিশ্ব",
+  "খেলাধূলা",
+  "ব্যবসায়",
+  "বিনোদন",
 ];
 
 export const LANGUAGES = [

@@ -95,7 +95,7 @@ exports.getCategoryEventNews = async (req, res) => {
 
     res.status(200).json(response);
   } catch (error) {
-    console.error("Error fetching category news:", error);
+    console.error("Error fetching category article:", error);
     res.status(500).json({
       count: 0,
       next: null,

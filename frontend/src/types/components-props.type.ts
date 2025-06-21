@@ -1,26 +1,42 @@
-import { DiscoveryTopic, PoliticalBias } from "@/types";
+import { INewsArticle, TGroupedNewsArticles, TTopicCategory } from "@/types";
 import { ReactNode } from "react";
-
-export interface IBiasMeterProps {
-  value: number;
-}
 
 export interface IEmptyStateProps {
   title: string;
   description: string;
 }
 
-export interface IPoliticalBiasMeterProps {
-  bias: PoliticalBias;
-}
-
 export interface ISentimentMeterProps {
   value: number; // -1 to 1 where -1 is negative, 0 is neutral, 1 is positive
 }
-
-export interface ITopicCardProps {
-  topic: DiscoveryTopic;
+export interface INewsCardSmallProps {
+  newsArticle: INewsArticle;
+}
+export interface INewsCardProps {
+  newsArticle: INewsArticle;
+  isFeaturedCard?: boolean;
+  showImage?: boolean;
+  showSummary?: boolean;
+  language?: string;
 }
 export interface IDiscoveryProviderProps {
   children: ReactNode;
+}
+
+export interface IHomeTopSectionProps {
+  groupedNewsArticles: TGroupedNewsArticles;
+  language: string;
+}
+export interface ICategoryNewsGridProps {
+  newsArticle: INewsArticle[];
+  isFeaturedCard?: boolean;
+  hideSeeMore?: boolean;
+}
+
+export interface IInfiniteNewsGridProps {
+  newsArticle: INewsArticle[];
+  hasMoreArticle: boolean;
+  loadMoreArticle: () => void;
+  isLoading: boolean;
+  activeCategory: TTopicCategory;
 }

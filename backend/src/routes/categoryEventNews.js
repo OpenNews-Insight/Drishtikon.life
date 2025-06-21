@@ -6,7 +6,7 @@ const {
 const { validateHttpMethod } = require("../middlewares/auth");
 
 router.get(
-  "/:category/news",
+  "/:category/article",
   validateHttpMethod(["get"]),
   getCategoryEventNews
 );
