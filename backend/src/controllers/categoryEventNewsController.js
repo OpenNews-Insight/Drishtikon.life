@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const { getModelForCollection } = require("../db");
 
 exports.getCategoryEventNews = async (req, res) => {
@@ -101,6 +102,49 @@ exports.getCategoryEventNews = async (req, res) => {
       next: null,
       previous: null,
       results: [],
+      error: error.message,
+    });
+  }
+};
+
+exports.getNewsArticleById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!id) {
+      return res.status(400).json({
+        result: null,
+        error: "No article ID provided in the request.",
+      });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        result: null,
+        error: "Invalid article ID format.",
+      });
+    }
+
+    const NewsModel = getModelForCollection("google_news_events");
+    const articleId = new mongoose.Types.ObjectId(id);
+    const article = await NewsModel.findOne({
+      _id: articleId,
+    });
+
+    if (!article) {
+      return res.status(404).json({
+        result: null,
+        error: "Article not found.",
+      });
+    }
+
+    res.status(200).json({
+      result: article,
+    });
+  } catch (error) {
+    console.error("Error fetching article by ID:", error);
+    res.status(500).json({
+      result: null,
       error: error.message,
     });
   }
