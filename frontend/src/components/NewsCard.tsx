@@ -1,8 +1,8 @@
-import React, { FC, useState } from "react";
+import React, { FC } from "react";
 import { INewsCardProps } from "@/types";
 import { Card, CardContent, CardFooter, CardHeader } from "./ui/card";
 import { Badge } from "./ui/badge";
-import { Link, BarChart } from "lucide-react";
+import { Link } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { categoryColors, categoryLabels, cn, slugify } from "@/utils";
 import { unsplashImages } from "@/constant";

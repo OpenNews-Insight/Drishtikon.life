@@ -1,4 +1,4 @@
-import { Clock, Info, TrendingUp, Users, Globe } from "lucide-react";
+import { Clock, Info, TrendingUp } from "lucide-react";
 import { cn, getBiasDistribution } from "@/utils";
 
 const CoverageDetails = ({ newsData }) => {

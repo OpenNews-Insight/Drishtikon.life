@@ -1,8 +1,7 @@
 import { useRef, useEffect, FC } from "react";
-import { RefreshCw } from "lucide-react";
 import { IInfiniteNewsGridProps } from "@/types";
-import NewsCard from "./NewsCard";
 import NewsCardSmall from "./NewsCardSmall";
+import InfiniteNewsGridSkeleton from "./skeleton-loader/InfiniteNewsGridSkeleton";
 
 const InfiniteNewsGrid: FC<IInfiniteNewsGridProps> = ({
   isLoading,
@@ -62,7 +61,7 @@ const InfiniteNewsGrid: FC<IInfiniteNewsGridProps> = ({
           className="w-full flex justify-center py-8 my-10"
         >
           {isLoading ? (
-            <RefreshCw className="animate-spin h-6 w-6 text-primary" />
+            <InfiniteNewsGridSkeleton count={6} />
           ) : (
             <span className="text-xs text-muted-foreground">আরও দেখুন...</span>
           )}

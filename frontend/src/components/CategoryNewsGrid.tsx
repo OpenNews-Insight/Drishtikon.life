@@ -2,12 +2,13 @@ import { FC } from "react";
 import NewsCard from "./NewsCard";
 import { ICategoryNewsGridProps } from "@/types";
 import { ArrowBigRight } from "lucide-react";
+import CategoryNewsGridSkeleton from "./skeleton-loader/CategoryNewsGridSkeleton";
 
 const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   newsArticle,
   hideSeeMore,
 }) => {
-  if (!newsArticle?.[0]) return;
+  if (!newsArticle?.[0]) return <CategoryNewsGridSkeleton hideSeeMore={true} />;
   return (
     <>
       <div className="flex justify-between items-center gap-3 flex-wrap w-full ">

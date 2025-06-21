@@ -1,12 +1,14 @@
 import { FC } from "react";
 import NewsCard from "./NewsCard";
 import { IHomeTopSectionProps } from "@/types";
+import HomeTopSectionSkeleton from "./skeleton-loader/HomeTopSectionSkeleton";
 
 const HomeTopSection: FC<IHomeTopSectionProps> = ({
   groupedNewsArticles,
   language,
 }) => {
-  if (!groupedNewsArticles) return;
+  if (!groupedNewsArticles) return <HomeTopSectionSkeleton />;
+
   const now = new Date();
 
   const dayName = now.toLocaleDateString("bn-BD", { weekday: "long" });
