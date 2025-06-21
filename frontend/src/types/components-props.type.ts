@@ -39,6 +39,7 @@ export interface IInfiniteNewsGridProps {
   loadMoreArticle: () => void;
   isLoading: boolean;
   activeCategory: TTopicCategory;
+  gridContainerRef?: React.RefObject<HTMLDivElement>;
 }
 export interface IArticleLeftSideLayoutProps {
   newsArticle: INewsArticle;

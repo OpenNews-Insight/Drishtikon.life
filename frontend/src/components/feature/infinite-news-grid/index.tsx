@@ -9,14 +9,16 @@ const InfiniteNewsGrid: FC<IInfiniteNewsGridProps> = ({
   hasMoreArticle,
   loadMoreArticle,
   activeCategory,
+  gridContainerRef,
 }) => {
   const loadMoreRef = useRef(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
-  const gridContainerRef = useRef<HTMLDivElement | null>(null);
+  const prevCategoryRef = useRef<string | undefined>(activeCategory);
 
   useEffect(() => {
-    if (gridContainerRef.current) {
-      gridContainerRef.current.scrollIntoView({ behavior: "smooth" });
+    if (prevCategoryRef.current !== activeCategory) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      prevCategoryRef.current = activeCategory;
     }
   }, [activeCategory]);
 

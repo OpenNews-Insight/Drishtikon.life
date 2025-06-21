@@ -1,4 +1,4 @@
-import { FC, useEffect } from "react";
+import { FC, useEffect, useRef } from "react";
 import { useNewsArticleDiscovery } from "@/contexts";
 import { useParams } from "react-router-dom";
 import { TTopicCategory } from "@/types";
@@ -15,6 +15,7 @@ const CategoryPageLayout: FC = () => {
     activeCategory,
     toggleCategory,
   } = useNewsArticleDiscovery();
+  const gridContainerRef = useRef<HTMLDivElement | null>(null);
 
   const { category } = useParams<{ category: string }>();
 
@@ -25,7 +26,10 @@ const CategoryPageLayout: FC = () => {
   }, [category, activeCategory, toggleCategory]);
 
   return (
-    <div className="bg-background min-h-screen container max-w-7xl mx-auto px-4 pb-8">
+    <div
+      ref={gridContainerRef}
+      className="bg-background min-h-screen container max-w-7xl mx-auto px-4 pb-8"
+    >
       <CategoryNewsGrid newsArticle={newsArticle} hideSeeMore={true} />
 
       {isLoading ? (
@@ -37,6 +41,7 @@ const CategoryPageLayout: FC = () => {
           loadMoreArticle={loadMoreArticle}
           isLoading={isLoading}
           activeCategory={activeCategory}
+          gridContainerRef={gridContainerRef}
         />
       )}
     </div>
