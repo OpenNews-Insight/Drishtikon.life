@@ -1,10 +1,10 @@
 import { FC, useEffect, useState } from "react";
 import { useNewsArticleDiscovery } from "@/contexts";
-import { Badge } from "./ui/badge";
 import { TTopicCategory } from "@/types";
 import { categoryColors, categoryLabels, cn } from "@/utils";
 import { allCategories } from "@/constant";
 import { useNavigate } from "react-router-dom";
+import { Badge } from "@/components/ui/badge";
 
 const CategoryFilters: FC = () => {
   const navigate = useNavigate();

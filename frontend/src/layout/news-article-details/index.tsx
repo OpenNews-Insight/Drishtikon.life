@@ -2,10 +2,10 @@ import { FC } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import EmptyState from "@/components/EmptyState";
 import ArticleLayout from "@/components/ArticleLayout";
 import CoverageDetails from "@/components/CoverageDetails";
 import NewsSourceGrid from "@/components/NewsSourceGrid";
+import EmptyPlaceHolder from "@/components/feature/empty-placeholder";
 
 const newsData = {
   title:
@@ -230,7 +230,7 @@ const NewsArticleDetails: FC = () => {
     return (
       <div className="container w-full h-screen px-4">
         <div className="flex h-full flex-col items-center justify-start text-center">
-          <EmptyState
+          <EmptyPlaceHolder
             title="Article Details not found"
             description="The article you are looking for does not exist or has been moved."
           />

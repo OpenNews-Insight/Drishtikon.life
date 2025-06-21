@@ -1,14 +1,14 @@
 import { FC } from "react";
 import { useNewsArticleDiscovery } from "@/contexts";
-import HomeTopSection from "./HomeTopSection";
-import CategoryNewsGrid from "./CategoryNewsGrid";
+import HomeTopSection from "@/components/feature/home-top-section";
+import CategoryNewsGrid from "@/components/feature/category-news-grid";
 
-const HomePage: FC = () => {
+const HomePageLayout: FC = () => {
   const { groupedNewsArticles, isLoading, language } =
     useNewsArticleDiscovery();
 
   return (
-    <>
+    <div className="bg-background min-h-screen container max-w-7xl mx-auto px-4 pb-8">
       <HomeTopSection
         groupedNewsArticles={groupedNewsArticles}
         language={language}
@@ -19,8 +19,8 @@ const HomePage: FC = () => {
       <CategoryNewsGrid newsArticle={groupedNewsArticles?.["ব্যবসায়"]} />
       <CategoryNewsGrid newsArticle={groupedNewsArticles?.["খেলাধূলা"]} />
       <CategoryNewsGrid newsArticle={groupedNewsArticles?.["বিনোদন"]} />
-    </>
+    </div>
   );
 };
 
-export default HomePage;
+export default HomePageLayout;

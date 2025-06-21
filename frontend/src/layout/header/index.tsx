@@ -1,6 +1,5 @@
 import { FC } from "react";
 import { useNewsArticleDiscovery } from "@/contexts";
-import { Button } from "./ui/button";
 import { RefreshCw, Eye } from "lucide-react";
 import {
   Select,
@@ -8,10 +7,11 @@ import {
   SelectValue,
   SelectContent,
   SelectItem,
-} from "./ui/select";
+} from "@/components/ui/select";
 import { Link } from "react-router-dom";
 import { LANGUAGES } from "@/constant";
-import CategoryFilters from "./CategoryFilters";
+import { Button } from "@/components/ui/button";
+import CategoryFilters from "@/components/feature/category-filters";
 
 const Header: FC = () => {
   const {

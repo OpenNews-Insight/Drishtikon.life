@@ -1,8 +1,8 @@
 import { FC } from "react";
-import NewsCard from "./NewsCard";
 import { ICategoryNewsGridProps } from "@/types";
 import { ArrowBigRight } from "lucide-react";
-import CategoryNewsGridSkeleton from "./skeleton-loader/CategoryNewsGridSkeleton";
+import CategoryNewsGridSkeleton from "@/components/skeleton-loader/CategoryNewsGridSkeleton";
+import NewsCard from "@/components/feature/news-card";
 
 const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   newsArticle,

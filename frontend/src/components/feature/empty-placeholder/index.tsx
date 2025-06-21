@@ -1,8 +1,11 @@
 import { FC } from "react";
 import { Search } from "lucide-react";
-import { IEmptyStateProps } from "@/types";
+import { IEmptyPlaceHolderProps } from "@/types";
 
-const EmptyState: FC<IEmptyStateProps> = ({ title, description }) => {
+const EmptyPlaceHolder: FC<IEmptyPlaceHolderProps> = ({
+  title,
+  description,
+}) => {
   return (
     <div className="text-center py-16">
       <div className="mx-auto rounded-full bg-discovery-soft-gray p-4 w-16 h-16 flex items-center justify-center mb-4">
@@ -14,4 +17,4 @@ const EmptyState: FC<IEmptyStateProps> = ({ title, description }) => {
   );
 };
 
-export default EmptyState;
+export default EmptyPlaceHolder;

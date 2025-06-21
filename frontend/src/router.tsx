@@ -1,9 +1,9 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "./App";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import NewsArticleDetails from "./pages/NewsArticleDetails";
+import HomePage from "./pages/HomePage";
 import CategoryPage from "./pages/CategoryPage";
+import NewsArticlePage from "./pages/NewsArticlePage";
+import NotFound from "./layout/erro-page-layout";
 
 export const router = createBrowserRouter([
   {
@@ -11,11 +11,11 @@ export const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <Index />,
+        element: <HomePage />,
       },
       {
         path: "/article/:year/:month/:day/:slug",
-        element: <NewsArticleDetails />,
+        element: <NewsArticlePage />,
       },
       {
         path: "/category/:category",

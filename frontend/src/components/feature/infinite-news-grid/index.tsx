@@ -1,7 +1,7 @@
 import { useRef, useEffect, FC } from "react";
 import { IInfiniteNewsGridProps } from "@/types";
-import NewsCardSmall from "./NewsCardSmall";
-import InfiniteNewsGridSkeleton from "./skeleton-loader/InfiniteNewsGridSkeleton";
+import NewsCardSmall from "../news-card-small";
+import InfiniteNewsGridSkeleton from "../../skeleton-loader/InfiniteNewsGridSkeleton";
 
 const InfiniteNewsGrid: FC<IInfiniteNewsGridProps> = ({
   isLoading,

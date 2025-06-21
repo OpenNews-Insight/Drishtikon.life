@@ -1,7 +1,7 @@
 import { FC } from "react";
-import NewsCard from "./NewsCard";
 import { IHomeTopSectionProps } from "@/types";
-import HomeTopSectionSkeleton from "./skeleton-loader/HomeTopSectionSkeleton";
+import NewsCard from "@/components/feature/news-card";
+import HomeTopSectionSkeleton from "@/components/skeleton-loader/HomeTopSectionSkeleton";
 
 const HomeTopSection: FC<IHomeTopSectionProps> = ({
   groupedNewsArticles,

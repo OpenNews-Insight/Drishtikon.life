@@ -1,7 +1,7 @@
 import { INewsArticle, TGroupedNewsArticles, TTopicCategory } from "@/types";
 import { ReactNode } from "react";
 
-export interface IEmptyStateProps {
+export interface IEmptyPlaceHolderProps {
   title: string;
   description: string;
 }
