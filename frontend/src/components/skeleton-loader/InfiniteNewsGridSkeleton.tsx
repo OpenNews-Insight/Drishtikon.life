@@ -7,9 +7,6 @@ const InfiniteNewsGridSkeleton = ({ count = 6 }) => (
         <NewsCardSmallSkeleton key={idx} />
       ))}
     </div>
-    <div className="w-full flex justify-center py-8 my-10">
-      <div className="h-6 w-6 rounded-full bg-muted animate-pulse" />
-    </div>
   </div>
 );
 
