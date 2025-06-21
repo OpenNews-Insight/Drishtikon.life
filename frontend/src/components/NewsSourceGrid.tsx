@@ -1,5 +1,5 @@
+import { newspaperMetadata } from "@/constant/newspaper-metadata/old-static";
 import { TrendingUp } from "lucide-react";
-import { newspaperMetadata } from "@/data/newspaper-metadata";
 
 const NewsSourceGrid = () => {
   const sources = Object.entries(newspaperMetadata).map(([name, data]) => ({
@@ -83,49 +83,6 @@ const NewsSourceGrid = () => {
           {rightPercentage > 0 && `R ${rightPercentage}%`}
         </div>
       </div>
-
-      {/* Sources Grid */}
-      {/* <div className="p-6">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-          {filteredSources.map((source, index) => (
-            <div
-              key={index}
-              className={cn(
-                "relative group cursor-pointer transition-all duration-200 hover:scale-105",
-                "border-2 rounded-lg p-3 text-center",
-                getBiasColor(source.bias)
-              )}
-            >
-0             <div
-                className={cn(
-                  "absolute top-1 right-1 w-3 h-3 rounded-full",
-                  getFactualityColor(source.factuality)
-                )}
-              ></div>
-
-              <div className="w-12 h-12 mx-auto mb-2 bg-white rounded-full flex items-center justify-center shadow-sm overflow-hidden">
-                {source.logo ? (
-                  <img
-                    src={source.logo}
-                    alt={source.name}
-                    className="w-10 h-10 object-contain"
-                    onError={(e) => {
-                      e.target.style.display = "none";
-                      e.target.nextSibling.style.display = "block";
-                    }}
-                  />
-                ) : null}
-                <span
-                  className="text-lg font-bold text-gray-600"
-                  style={{ display: source.logo ? "none" : "block" }}
-                >
-                  {source.name.charAt(0)}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div> */}
     </div>
   );
 };

@@ -45,10 +45,6 @@ export const DiscoveryProvider: FC<IDiscoveryProviderProps> = ({
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [hasMoreArticle, setHasMoreArticle] = useState<boolean>(false);
 
-  // useEffect(() => {
-  //   fetchArticlesData();
-  // }, [activeCategory, currentPage]);
-
   useEffect(() => {
     setNewsArticle([]);
     setGroupedNewsArticles(null);
@@ -56,38 +52,6 @@ export const DiscoveryProvider: FC<IDiscoveryProviderProps> = ({
     setHasMoreArticle(false);
     fetchArticlesData(1);
   }, [activeCategory]);
-
-  // const fetchArticlesData = async (page = currentPage) => {
-  //   setIsLoading(true);
-  //   const apiData: ApiDataType = {
-  //     method: "get",
-  //     url: createRequestUrl({
-  //       url: `/${activeCategory}/article/`,
-  //       params: {
-  //         page: currentPage,
-  //         page_size: 11,
-  //         is_grouped_data: activeCategory === "all" ? true : false,
-  //         group_data_size: 11,
-  //       },
-  //     }),
-  //   };
-
-  //   await apiService(apiData, (res: AxiosResponse | null | undefined) => {
-  //     if (res) {
-  //       setHasMoreArticle(res?.data?.next !== null);
-
-  //       const newsArticleResult: INewsArticle[] = res?.data?.results ?? [];
-
-  //       const grpNews: TGroupedNewsArticles | null =
-  //         res?.data?.groupedResult ?? null;
-
-  //       setGroupedNewsArticles(grpNews);
-  //       setNewsArticle((prev) => [...prev, ...newsArticleResult]);
-  //       setLastRefreshed(new Date());
-  //     }
-  //     setIsLoading(false);
-  //   });
-  // };
 
   const fetchArticlesData = async (page = currentPage) => {
     setIsLoading(true);
@@ -114,7 +78,6 @@ export const DiscoveryProvider: FC<IDiscoveryProviderProps> = ({
 
         setGroupedNewsArticles(grpNews);
 
-        // If fetching the first page (after category change), replace, else append
         if (page === 1) {
           setNewsArticle(newsArticleResult);
         } else {

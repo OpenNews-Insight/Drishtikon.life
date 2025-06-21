@@ -40,3 +40,9 @@ export interface IInfiniteNewsGridProps {
   isLoading: boolean;
   activeCategory: TTopicCategory;
 }
+export interface IArticleLeftSideLayoutProps {
+  newsArticle: INewsArticle;
+}
+export interface NewsBiasDashboardProps {
+  sources: string[];
+}

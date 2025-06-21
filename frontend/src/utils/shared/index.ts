@@ -1,4 +1,5 @@
-import { newspaperMetadata } from "@/data/newspaper-metadata";
+import { newspaperMetadata } from "@/constant/newspaper-metadata/old-static";
+import { NewspaperMeta } from "@/types";
 import clsx, { ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -130,4 +131,64 @@ export const getBiasTextColor = (bias) => {
     default:
       return "text-gray-500";
   }
+};
+/**
+ * Get formatted Bengali DateTime for UI styling
+ * @param {Date | string} isoString - isoString time
+ * @returns {string} formatBengaliDateTime
+ */
+export const formatBengaliDateTime = (isoString?: Date | string) => {
+  const now = isoString ? new Date(isoString) : new Date();
+  const dayName = now.toLocaleDateString("bn-BD", { weekday: "long" });
+  const dayNumber = now.toLocaleDateString("bn-BD", { day: "numeric" });
+  const monthName = now.toLocaleDateString("bn-BD", { month: "long" });
+  const yearNumber = now.toLocaleDateString("bn-BD", { year: "numeric" });
+
+  // Helper to convert English digits to Bengali
+  const toBengaliDigits = (str) =>
+    String(str).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+
+  let formattedDate = `${dayName} ${dayNumber} ${monthName}, ${yearNumber}`;
+
+  // If isoString is provided, include time
+  if (isoString) {
+    const hour = toBengaliDigits(now.getHours().toString().padStart(2, "0"));
+    const minute = toBengaliDigits(
+      now.getMinutes().toString().padStart(2, "0")
+    );
+    formattedDate += `, ${hour}:${minute}`;
+  }
+
+  return formattedDate;
+};
+
+/**
+ * Extracts the hostname (without 'www.') from a URL string.
+ * @param url - The URL string to extract the hostname from.
+ * @returns The hostname without 'www.' prefix, or null if invalid.
+ */
+export const getHostname = (url: string): string | null => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Finds the bias metadata entry for a given hostname.
+ * @param hostname - The hostname to search for (without 'www.').
+ * @param biasArray - The array of newspaper metadata.
+ * @returns The matching NewspaperMeta object, or undefined if not found.
+ */
+export const findBiasByHostname = (
+  hostname: string | null,
+  biasArray: NewspaperMeta[]
+): NewspaperMeta | undefined => {
+  if (!hostname) return undefined;
+  if (!Array.isArray(biasArray)) {
+    console.error("Expected array but got:", biasArray);
+    return undefined;
+  }
+  return biasArray.find((item) => getHostname(item.url) === hostname);
 };

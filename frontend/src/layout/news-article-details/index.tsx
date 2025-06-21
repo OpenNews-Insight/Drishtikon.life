@@ -1,11 +1,13 @@
-import { FC } from "react";
+import { FC, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ArticleLayout from "@/components/ArticleLayout";
 import CoverageDetails from "@/components/CoverageDetails";
 import NewsSourceGrid from "@/components/NewsSourceGrid";
 import EmptyPlaceHolder from "@/components/feature/empty-placeholder";
+import { ApiDataType, INewsArticle } from "@/types";
+import { apiService, AxiosResponse, createRequestUrl } from "@/utils";
+import ArticleLeftSideLayout from "@/components/feature/article-details/article-left-side-layout";
 
 const newsData = {
   title:
@@ -225,6 +227,31 @@ const newsData = {
 const NewsArticleDetails: FC = () => {
   const query = new URLSearchParams(useLocation().search);
   const id = query.get("id");
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [newsArticle, setNewsArticle] = useState<INewsArticle | null>(null);
+
+  useEffect(() => {
+    if (!id) return;
+    fetchArticlesData();
+  }, [id]);
+
+  const fetchArticlesData = async () => {
+    setIsLoading(true);
+    const apiData: ApiDataType = {
+      method: "get",
+      url: createRequestUrl({
+        url: `/article/${id}`,
+      }),
+    };
+
+    await apiService(apiData, (res: AxiosResponse | null | undefined) => {
+      if (res) {
+        const newsArticleResult: INewsArticle = res?.data?.result;
+        setNewsArticle(res?.data?.result);
+      }
+      setIsLoading(false);
+    });
+  };
 
   if (!id) {
     return (
@@ -249,7 +276,7 @@ const NewsArticleDetails: FC = () => {
     <div className="bg-background min-h-screen">
       <main className="container max-w-7xl mx-auto px-4 py-8">
         <div className="flex flex-col lg:flex-row gap-x-12 gap-y-8">
-          <ArticleLayout newsData={newsData} />
+          <ArticleLeftSideLayout newsArticle={newsArticle} />
           <aside className="w-full lg:w-1/3">
             <div className="space-y-8">
               <div className="p-4 rounded-sm border border-border bg-card shadow-lg">

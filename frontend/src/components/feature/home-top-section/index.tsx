@@ -2,6 +2,7 @@ import { FC } from "react";
 import { IHomeTopSectionProps } from "@/types";
 import NewsCard from "@/components/feature/news-card";
 import HomeTopSectionSkeleton from "@/components/skeleton-loader/HomeTopSectionSkeleton";
+import { formatBengaliDateTime } from "@/utils";
 
 const HomeTopSection: FC<IHomeTopSectionProps> = ({
   groupedNewsArticles,
@@ -9,20 +10,12 @@ const HomeTopSection: FC<IHomeTopSectionProps> = ({
 }) => {
   if (!groupedNewsArticles) return <HomeTopSectionSkeleton />;
 
-  const now = new Date();
-
-  const dayName = now.toLocaleDateString("bn-BD", { weekday: "long" });
-  const dayNumber = now.toLocaleDateString("bn-BD", { day: "numeric" });
-  const monthName = now.toLocaleDateString("bn-BD", { month: "long" });
-  const yearNumber = now.toLocaleDateString("bn-BD", { year: "numeric" });
-
-  const formattedDate = `${dayName} ${dayNumber} ${monthName}, ${yearNumber}`;
   return (
     <>
       <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-tight text-foreground mt-2">
         আপনার ব্রিফিং
       </h1>
-      <h5 className="mb-2 text-lg"> {formattedDate}</h5>
+      <h5 className="mb-2 text-lg"> {formatBengaliDateTime()}</h5>
 
       <div className="grid grid-cols-1 grid-rows-5 md:grid-cols-8 md:grid-rows-2 bg-secondary gap-4 w-full max-w-7xl mx-auto mb-4 rounded-lg min-h-sm p-4">
         {/* Large center card - FIRST on mobile, CENTER on desktop */}
