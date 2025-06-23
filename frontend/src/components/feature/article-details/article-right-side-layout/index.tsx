@@ -14,17 +14,17 @@ const ArticleRightSideLayout: FC<IArticleRightSideLayoutProps> = ({
     <div className="space-y-8">
       <div className="p-4 rounded-sm border border-border bg-card shadow-lg">
         {isLoading ? (
-          <CoverageDetailsSkeleton />
-        ) : (
-          <CoverageDetails newsArticle={newsArticle} />
-        )}{" "}
-      </div>
-      <div className="p-4 rounded-sm border border-border bg-card shadow-lg">
-        {isLoading ? (
           <DetailsBiasGridSkeleton />
         ) : (
           <DetailsBiasGrid newsArticle={newsArticle} />
         )}
+      </div>
+      <div className="p-4 rounded-sm border border-border bg-card shadow-lg">
+        {isLoading ? (
+          <CoverageDetailsSkeleton />
+        ) : (
+          <CoverageDetails newsArticle={newsArticle} />
+        )}{" "}
       </div>
     </div>
   );
