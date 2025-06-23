@@ -18,11 +18,26 @@ const HomePageLayout: FC = () => {
         language={language}
       />
 
-      <CategoryNewsGrid newsArticle={groupedNewsArticles?.["বাংলাদেশ"]} />
-      <CategoryNewsGrid newsArticle={groupedNewsArticles?.["বিশ্ব"]} />
-      <CategoryNewsGrid newsArticle={groupedNewsArticles?.["ব্যবসায়"]} />
-      <CategoryNewsGrid newsArticle={groupedNewsArticles?.["খেলাধূলা"]} />
-      <CategoryNewsGrid newsArticle={groupedNewsArticles?.["বিনোদন"]} />
+      <CategoryNewsGrid
+        newsArticle={groupedNewsArticles?.["বাংলাদেশ"]}
+        activeCategory={activeCategory}
+      />
+      <CategoryNewsGrid
+        newsArticle={groupedNewsArticles?.["বিশ্ব"]}
+        activeCategory={activeCategory}
+      />
+      <CategoryNewsGrid
+        newsArticle={groupedNewsArticles?.["ব্যবসায়"]}
+        activeCategory={activeCategory}
+      />
+      <CategoryNewsGrid
+        newsArticle={groupedNewsArticles?.["খেলাধূলা"]}
+        activeCategory={"খেলাধূলা"}
+      />
+      <CategoryNewsGrid
+        newsArticle={groupedNewsArticles?.["বিনোদন"]}
+        activeCategory={"বিনোদন"}
+      />
     </div>
   );
 };

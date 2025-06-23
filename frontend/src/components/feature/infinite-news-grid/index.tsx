@@ -53,7 +53,11 @@ const InfiniteNewsGrid: FC<IInfiniteNewsGridProps> = ({
     <div ref={gridContainerRef} className="w-full max-w-7xl mx-auto pb-8">
       <div className="grid grid-cols-1 gap-6 bg-secondary p-4 rounded-lg">
         {newsArticle.map((article, idx) => (
-          <NewsCardSmall key={article._id || idx} newsArticle={article} />
+          <NewsCardSmall
+            key={article._id || idx}
+            newsArticle={article}
+            activeCategory={activeCategory}
+          />
         ))}
       </div>
 

@@ -7,7 +7,10 @@ import { useNavigate } from "react-router-dom";
 import { categoryColors, categoryLabels, cn, slugify } from "@/utils";
 import BiasMeter from "../Bias/bias-meter";
 
-const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle }) => {
+const NewsCardSmall: FC<INewsCardSmallProps> = ({
+  newsArticle,
+  activeCategory,
+}) => {
   const navigate = useNavigate();
   const { title, info, category, _id, last_updated, article_image } =
     newsArticle;
@@ -29,7 +32,7 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle }) => {
   return (
     <Card
       onClick={handleCardClick}
-      className=" w-full h-full overflow-hidden animate-fade-in shadow-sm bg-card border border-border rounded-2xl hover:shadow-md transition-shadow duration-200 flex items-center justify-between gap-x-4 cursor-pointer"
+      className=" w-full h-full overflow-hidden animate-fade-in shadow-sm bg-card border border-border rounded-2xl hover:shadow-md transition-shadow duration-200 flex items-center justify-between gap-x-4 cursor-pointer pb-5"
       role="link"
       tabIndex={0}
       onKeyDown={(e) =>
@@ -65,13 +68,18 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle }) => {
                   {summery}
                 </p>
               )}
-              <BarChart className="h-4 w-4 text-primary" />
-              <span className="text-lg font-semibold text-foreground">
-                পক্ষপাত
-              </span>
-              <div className="max-w-xs">
-                <BiasMeter sources={info?.sources} isFeaturedCard={false} />
-              </div>
+
+              {activeCategory !== "খেলাধূলা" && activeCategory !== "বিনোদন" && (
+                <>
+                  <BarChart className="h-4 w-4 text-primary" />
+                  <span className="text-lg font-semibold text-foreground">
+                    পক্ষপাত
+                  </span>
+                  <div className="max-w-xs">
+                    <BiasMeter sources={info?.sources} isFeaturedCard={false} />
+                  </div>
+                </>
+              )}
             </div>
           </CardContent>
         </div>

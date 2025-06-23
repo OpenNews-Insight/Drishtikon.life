@@ -18,7 +18,7 @@ const BiasBar: FC<{
           title="Untracked: 100%"
           className="h-6 flex justify-center items-center text-gray-700"
         >
-          {toBengaliNumber(100)}%
+          {toBengaliNumber(0)}%
         </div>
       </div>
     );

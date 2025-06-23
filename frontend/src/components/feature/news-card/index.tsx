@@ -22,6 +22,7 @@ const NewsCard: FC<INewsCardProps> = ({
   isFeaturedCard,
   showImage,
   showSummary,
+  activeCategory,
 }) => {
   const navigate = useNavigate();
   const { title, category, _id, info, last_updated, article_image } =
@@ -51,7 +52,7 @@ const NewsCard: FC<INewsCardProps> = ({
   return (
     <Card
       onClick={handleCardClick}
-      className="h-full overflow-hidden animate-fade-in shadow-sm bg-card border border-border rounded-2xl hover:shadow-md transition-shadow duration-200 flex flex-col cursor-pointer"
+      className="h-full overflow-hidden animate-fade-in shadow-sm bg-card border border-border rounded-2xl hover:shadow-md transition-shadow duration-200 flex flex-col cursor-pointer pb-4"
       role="link"
       tabIndex={0}
       onKeyDown={(e) =>
@@ -97,11 +98,19 @@ const NewsCard: FC<INewsCardProps> = ({
             {summery}
           </p>
         )}
-
-        <h1 className="text-lg font-semibold mb-2 text-foreground">পক্ষপাত</h1>
-        <div>
-          <BiasMeter sources={info?.sources} isFeaturedCard={isFeaturedCard} />
-        </div>
+        {activeCategory !== "খেলাধূলা" && activeCategory !== "বিনোদন" && (
+          <>
+            <h1 className="text-lg font-semibold mb-2 text-foreground">
+              পক্ষপাত
+            </h1>
+            <div>
+              <BiasMeter
+                sources={info?.sources}
+                isFeaturedCard={isFeaturedCard}
+              />
+            </div>
+          </>
+        )}
       </CardContent>
 
       {isFeaturedCard && info?.sources && (

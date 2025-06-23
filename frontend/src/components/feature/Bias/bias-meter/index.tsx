@@ -1,4 +1,5 @@
 import {
+  BIAS_COLORS,
   BIAS_LABEL_BN,
   CATEGORY_LABELS,
   GEOPOLITICAL_OPTIONS,
@@ -8,6 +9,10 @@ import {
 import { ISource } from "@/types";
 import { toBengaliNumber } from "@/utils";
 import BiasBar from "@/components/feature/Bias/bias-bar/index";
+interface DistributionItem {
+  label: string;
+  count: number;
+}
 
 const BiasMeter: React.FC<{ sources: ISource[]; isFeaturedCard: boolean }> = ({
   sources,
@@ -73,31 +78,57 @@ const BiasMeter: React.FC<{ sources: ISource[]; isFeaturedCard: boolean }> = ({
 
   return (
     <div className="space-y-4 mb-4">
-      {categories.map(({ name, label, distribution, untracked }) => (
-        <div key={name}>
-          <div className="flex justify-between gap-x-4 gap-y-2 flex-wrap text-xs mb-1">
-            <span className="text-sm">{label}</span>
-            {isFeaturedCard && (
-              <span>
-                {distribution
-                  .map(
-                    (d) =>
-                      `${BIAS_LABEL_BN[d.label] || d.label}: ${toBengaliNumber(
-                        d.count
-                      )}`
-                  )
-                  .join(", ")}
-                {untracked > 0 && (
-                  <span className="ml-2 text-gray-400">
-                    ({BIAS_LABEL_BN.untracked}: {toBengaliNumber(untracked)})
+      {categories.map(({ name, label, distribution, untracked }) => {
+        // Calculate total count
+        const total = distribution.reduce((sum, d) => sum + d.count, 0);
+
+        // Find the max entry
+        const maxEntry = distribution.reduce(
+          (max, curr) => (curr.count > max.count ? curr : max),
+          distribution[0] // Initialize with first element instead of { count: -Infinity }
+        );
+
+        // Calculate max percentage
+        const maxPercent =
+          total > 0 ? Number(((maxEntry.count / total) * 100).toFixed(1)) : 0;
+
+        return (
+          <div key={name}>
+            <div className="flex justify-between gap-x-4 gap-y-2 flex-wrap text-xs mb-1">
+              <span className="text-sm">
+                {label}:
+                {distribution.length > 0 && !!maxPercent && (
+                  <span
+                    className={`ml-2 text-sm`}
+                    style={{ color: BIAS_COLORS[maxEntry?.label] }}
+                  >
+                    {BIAS_LABEL_BN[maxEntry?.label] || maxEntry?.label}(
+                    {toBengaliNumber(maxPercent)}%)
                   </span>
                 )}
               </span>
-            )}
+              {isFeaturedCard && (
+                <span>
+                  {distribution
+                    .map(
+                      (d) =>
+                        `${
+                          BIAS_LABEL_BN[d.label] || d.label
+                        }: ${toBengaliNumber(d.count)}`
+                    )
+                    .join(", ")}
+                  {untracked > 0 && (
+                    <span className="ml-2 text-gray-400">
+                      ({BIAS_LABEL_BN.untracked}: {toBengaliNumber(untracked)})
+                    </span>
+                  )}
+                </span>
+              )}
+            </div>
+            <BiasBar distribution={distribution} />
           </div>
-          <BiasBar distribution={distribution} />
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 };

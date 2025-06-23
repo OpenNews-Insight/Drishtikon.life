@@ -54,6 +54,8 @@ const HomeTopSection: FC<IHomeTopSectionProps> = ({
             <NewsCard
               newsArticle={groupedNewsArticles["খেলাধূলা"][0]}
               showImage={true}
+              activeCategory={"খেলাধূলা"}
+              
             />
           )}
         </div>
@@ -63,6 +65,8 @@ const HomeTopSection: FC<IHomeTopSectionProps> = ({
             <NewsCard
               newsArticle={groupedNewsArticles["বিনোদন"][0]}
               showImage={true}
+              activeCategory={"বিনোদন"}
+
             />
           )}
         </div>

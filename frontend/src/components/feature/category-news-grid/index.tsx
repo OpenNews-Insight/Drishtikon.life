@@ -7,6 +7,7 @@ import NewsCard from "@/components/feature/news-card";
 const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   newsArticle,
   hideSeeMore,
+  activeCategory,
 }) => {
   if (!newsArticle?.[0]) return <CategoryNewsGridSkeleton hideSeeMore={true} />;
   return (
@@ -42,7 +43,11 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[0] && (
-            <NewsCard newsArticle={newsArticle[0]} isFeaturedCard={true} />
+            <NewsCard
+              newsArticle={newsArticle[0]}
+              isFeaturedCard={true}
+              activeCategory={activeCategory}
+            />
           )}
         </div>
         {/* First column: second item (below the first, spans 5 columns) */}
@@ -53,7 +58,12 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
     order-2 md:order-none
   "
         >
-          {newsArticle?.[1] && <NewsCard newsArticle={newsArticle[1]} />}
+          {newsArticle?.[1] && (
+            <NewsCard
+              newsArticle={newsArticle[1]}
+              activeCategory={activeCategory}
+            />
+          )}
         </div>
         {/* First column: third item (below the second, spans 5 columns) */}
         <div
@@ -63,7 +73,12 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
     order-3 md:order-none
   "
         >
-          {newsArticle?.[2] && <NewsCard newsArticle={newsArticle[2]} />}
+          {newsArticle?.[2] && (
+            <NewsCard
+              newsArticle={newsArticle[2]}
+              activeCategory={activeCategory}
+            />
+          )}
         </div>
 
         {/* Second column: four items (each spans 3 columns, stacked) */}
@@ -74,7 +89,12 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
     order-4 md:order-none
   "
         >
-          {newsArticle?.[3] && <NewsCard newsArticle={newsArticle[3]} />}
+          {newsArticle?.[3] && (
+            <NewsCard
+              newsArticle={newsArticle[3]}
+              activeCategory={activeCategory}
+            />
+          )}
         </div>
         <div
           className="
@@ -83,7 +103,12 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
     order-5 md:order-none
   "
         >
-          {newsArticle?.[4] && <NewsCard newsArticle={newsArticle[4]} />}
+          {newsArticle?.[4] && (
+            <NewsCard
+              newsArticle={newsArticle[4]}
+              activeCategory={activeCategory}
+            />
+          )}
         </div>
         <div
           className="
@@ -92,7 +117,12 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
     order-6 md:order-none
   "
         >
-          {newsArticle?.[5] && <NewsCard newsArticle={newsArticle[5]} />}
+          {newsArticle?.[5] && (
+            <NewsCard
+              newsArticle={newsArticle[5]}
+              activeCategory={activeCategory}
+            />
+          )}
         </div>
         <div
           className="
@@ -101,7 +131,12 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
     order-7 md:order-none
   "
         >
-          {newsArticle?.[6] && <NewsCard newsArticle={newsArticle[6]} />}
+          {newsArticle?.[6] && (
+            <NewsCard
+              newsArticle={newsArticle[6]}
+              activeCategory={activeCategory}
+            />
+          )}
         </div>
 
         {/* Third column: four items (each spans 3 columns, stacked) */}
@@ -112,7 +147,12 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
     order-8 md:order-none
   "
         >
-          {newsArticle?.[7] && <NewsCard newsArticle={newsArticle[7]} />}
+          {newsArticle?.[7] && (
+            <NewsCard
+              newsArticle={newsArticle[7]}
+              activeCategory={activeCategory}
+            />
+          )}
         </div>
         <div
           className="
@@ -121,7 +161,12 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
     order-9 md:order-none
   "
         >
-          {newsArticle?.[8] && <NewsCard newsArticle={newsArticle[8]} />}
+          {newsArticle?.[8] && (
+            <NewsCard
+              newsArticle={newsArticle[8]}
+              activeCategory={activeCategory}
+            />
+          )}
         </div>
         <div
           className="
@@ -130,7 +175,12 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
     order-10 md:order-none
   "
         >
-          {newsArticle?.[9] && <NewsCard newsArticle={newsArticle[9]} />}
+          {newsArticle?.[9] && (
+            <NewsCard
+              newsArticle={newsArticle[9]}
+              activeCategory={activeCategory}
+            />
+          )}
         </div>
         <div
           className="
@@ -139,7 +189,12 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
     order-11 md:order-none
   "
         >
-          {newsArticle?.[10] && <NewsCard newsArticle={newsArticle[10]} />}
+          {newsArticle?.[10] && (
+            <NewsCard
+              newsArticle={newsArticle[10]}
+              activeCategory={activeCategory}
+            />
+          )}
         </div>
       </div>
     </>

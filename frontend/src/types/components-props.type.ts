@@ -17,6 +17,7 @@ export interface ISentimentMeterProps {
 }
 export interface INewsCardSmallProps {
   newsArticle: INewsArticle;
+  activeCategory?: TTopicCategory;
 }
 export interface INewsCardProps {
   newsArticle: INewsArticle;
@@ -24,6 +25,7 @@ export interface INewsCardProps {
   showImage?: boolean;
   showSummary?: boolean;
   language?: string;
+  activeCategory?: TTopicCategory;
 }
 export interface IDiscoveryProviderProps {
   children: ReactNode;
@@ -37,6 +39,7 @@ export interface ICategoryNewsGridProps {
   newsArticle: INewsArticle[];
   isFeaturedCard?: boolean;
   hideSeeMore?: boolean;
+  activeCategory?: TTopicCategory;
 }
 
 export interface IInfiniteNewsGridProps {

@@ -30,7 +30,11 @@ const CategoryPageLayout: FC = () => {
       ref={gridContainerRef}
       className="bg-background min-h-screen container max-w-7xl mx-auto px-4 pb-8"
     >
-      <CategoryNewsGrid newsArticle={newsArticle} hideSeeMore={true} />
+      <CategoryNewsGrid
+        newsArticle={newsArticle}
+        hideSeeMore={true}
+        activeCategory={activeCategory}
+      />
 
       {isLoading ? (
         <InfiniteNewsGridSkeleton count={6} />
