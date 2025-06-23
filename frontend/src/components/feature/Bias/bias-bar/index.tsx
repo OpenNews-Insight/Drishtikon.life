@@ -1,4 +1,4 @@
-import { biasColors, biasLabelBn } from "@/constant";
+import { BIAS_COLORS, BIAS_LABEL_BN } from "@/constant";
 import { toBengaliNumber } from "@/utils";
 import { FC } from "react";
 
@@ -13,7 +13,7 @@ const BiasBar: FC<{
         <div
           style={{
             width: "100%",
-            background: biasColors["untracked"] || "#a1a1aa",
+            background: BIAS_COLORS["untracked"] || "#a1a1aa",
           }}
           title="Untracked: 100%"
           className="h-6 flex justify-center items-center text-gray-700"
@@ -34,9 +34,9 @@ const BiasBar: FC<{
             key={label}
             style={{
               width: `${barWidth}%`,
-              background: biasColors[label] || "#a1a1aa",
+              background: BIAS_COLORS[label] || "#a1a1aa",
             }}
-            title={`${biasLabelBn[label] || label}: ${percent}%`}
+            title={`${BIAS_LABEL_BN[label] || label}: ${percent}%`}
             className="h-6 flex justify-center text-xs font-bold items-center text-white"
           >
             {toBengaliNumber(percent)}%

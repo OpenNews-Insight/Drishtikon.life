@@ -2,8 +2,8 @@ import { Sparkles } from "lucide-react";
 import { IArticleLeftSideLayoutProps } from "@/types";
 import { FC } from "react";
 import { formatBengaliDateTime } from "@/utils";
-import NewsBiasDashboard from "@/components/feature/article-details/article-left-side-layout/NewsBiasDashboard";
-import BiasSummerise from "./bias-summerise";
+import BiasSummerise from "@/components/feature/article-details/article-left-side-layout/bias-summerise/index";
+import NewsSourceDashboard from "./news-source-dashboard";
 
 const ArticleLeftSideLayout: FC<IArticleLeftSideLayoutProps> = ({
   newsArticle,
@@ -43,7 +43,7 @@ const ArticleLeftSideLayout: FC<IArticleLeftSideLayoutProps> = ({
       {info?.sources?.length > 0 && (
         <section>
           <h3 className="text-2xl font-semibold mb-6">সূত্র</h3>
-          <NewsBiasDashboard sources={info?.sources} />
+          <NewsSourceDashboard sources={info?.sources} />
         </section>
       )}
     </article>

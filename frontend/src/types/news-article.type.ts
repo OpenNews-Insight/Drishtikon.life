@@ -1,10 +1,3 @@
-export type SourceType = {
-  title: string;
-  url: string;
-  source: string;
-  date?: string;
-};
-
 export type TTopicCategory =
   | "all"
   | "খেলাধূলা"
@@ -27,18 +20,18 @@ export interface IDiscoveryContextProps {
   setLanguage: (val: string) => void;
 }
 
-export type PoliticalBias = "AL" | "BNP" | "Neutral";
-export type GeopoliticalBias = "Neutral" | "India" | "AntiIndia";
-export type SocioCulturalBias = "Neutral" | "Islamic" | "Secular";
+export type TPoliticalBias = "AL" | "BNP" | "Neutral";
+export type TGeopoliticalBias = "Neutral" | "India" | "AntiIndia";
+export type TSocioCulturalBias = "Neutral" | "Islamic" | "Secular";
 
 export interface ISource {
   title: string;
   url: string;
   summary: string;
   bias_label: {
-    political?: PoliticalBias;
-    geopolitical?: GeopoliticalBias;
-    socio_cultural?: SocioCulturalBias;
+    political?: TPoliticalBias;
+    geopolitical?: TGeopoliticalBias;
+    socio_cultural?: TSocioCulturalBias;
   };
 }
 

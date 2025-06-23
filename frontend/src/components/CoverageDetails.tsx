@@ -1,10 +1,10 @@
 import { Clock, Info, TrendingUp } from "lucide-react";
-import { cn, getBiasDistribution } from "@/utils";
+import { cn } from "@/utils";
 
 const CoverageDetails = ({ newsData }) => {
   const { articles, updated_at } = newsData;
 
-  const biasStats = getBiasDistribution(articles);
+  // const biasStats = getBiasDistribution(articles);
 
   // Determine dominant bias
   const getDominantBias = () => {

@@ -280,10 +280,10 @@ const NewsArticleDetails: FC = () => {
           <aside className="w-full lg:w-1/3">
             <div className="space-y-8">
               <div className="p-4 rounded-sm border border-border bg-card shadow-lg">
-                <CoverageDetails newsData={newsData} />
+                {/* <CoverageDetails newsData={newsData} /> */}
               </div>
               <div className="p-4 rounded-sm border border-border bg-card shadow-lg">
-                <NewsSourceGrid />
+                {/* <NewsSourceGrid /> */}
               </div>
             </div>
           </aside>

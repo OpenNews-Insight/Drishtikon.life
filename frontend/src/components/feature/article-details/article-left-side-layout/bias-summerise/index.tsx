@@ -1,17 +1,11 @@
 import { FC, useState } from "react";
 import { cn } from "@/utils";
-import { IBiasSummeriseProps, TBiasKey } from "@/types";
-import { biasLabelBn, CATEGORY_LABELS } from "@/constant";
+import { IBiasSummeriseProps, TSpectrumKey, TBiasKey } from "@/types";
+import { BIAS_CATEGORIES, BIAS_LABEL_BN, CATEGORY_LABELS } from "@/constant";
 
 const BiasSummerise: FC<IBiasSummeriseProps> = ({ summaryData }) => {
-  const biasCategories = [
-    "political",
-    "geopolitical",
-    "socio_cultural",
-  ] as const;
-
   const [selectedCategory, setSelectedCategory] =
-    useState<(typeof biasCategories)[number]>("political");
+    useState<TSpectrumKey>("political");
   const [activeTab, setActiveTab] = useState(0);
   if (!summaryData) return null;
 
@@ -25,7 +19,7 @@ const BiasSummerise: FC<IBiasSummeriseProps> = ({ summaryData }) => {
     .filter(([, val]) => val.summary && val.summary.trim() !== "")
     .map(([key, val]) => ({
       key,
-      label: biasLabelBn[key as TBiasKey] || key,
+      label: BIAS_LABEL_BN[key as TBiasKey] || key,
       summary: val.summary,
     }));
 
@@ -61,13 +55,11 @@ const BiasSummerise: FC<IBiasSummeriseProps> = ({ summaryData }) => {
           className=" focus:outline-none rounded px-3 py-1 text-sm pe-5"
           value={selectedCategory}
           onChange={(e) => {
-            setSelectedCategory(
-              e.target.value as (typeof biasCategories)[number]
-            );
+            setSelectedCategory(e.target.value as TSpectrumKey);
             setActiveTab(0);
           }}
         >
-          {biasCategories.map((cat) => (
+          {BIAS_CATEGORIES.map((cat) => (
             <option key={cat} value={cat}>
               {CATEGORY_LABELS[cat.toLowerCase()]}
             </option>

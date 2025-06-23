@@ -1,30 +1,12 @@
 import {
-  SpectrumValuesMap,
-  SpectrumItem,
-  PoliticalBias,
-  GeopoliticalBias,
-  SocioCulturalBias,
+  TPoliticalBias,
+  TGeopoliticalBias,
+  TSocioCulturalBias,
+  TSpectrumKey,
+  TBiasKey,
 } from "@/types";
 
-export const SPECTRUMS: readonly SpectrumItem[] = [
-  { key: "political", label: "রাজনৈতিক" },
-  { key: "geopolitical", label: "ভূ-রাজনৈতিক" },
-  { key: "socio_cultural", label: "সামাজিক-সাংস্কৃতিক" },
-] as const;
-
-export const SPECTRUM_VALUES: Readonly<SpectrumValuesMap> = {
-  political: [
-    "Leans Awami League",
-    "Centrist/Watchdog",
-    "Leans BNP",
-    "Pro-Awami League",
-    "Pro-BNP",
-  ],
-  geopolitical: ["Neutral/National Interest", "Pro-India", "Anti-India"],
-  socio_cultural: ["Secular/Liberal", "Moderate", "Islamist/Conservative"],
-} as const;
-
-export const biasColors: Record<string, string> = {
+export const BIAS_COLORS: Record<TBiasKey | "untracked", string> = {
   AL: "#802727",
   BNP: "#204986",
   Neutral: "#9ca3af",
@@ -35,7 +17,7 @@ export const biasColors: Record<string, string> = {
   untracked: "#e5e7eb",
 };
 
-export const biasLabelBn: Record<string, string> = {
+export const BIAS_LABEL_BN: Record<TBiasKey | "untracked", string> = {
   AL: "আওয়ামী লীগ",
   BNP: "বিএনপি",
   Neutral: "নিরপেক্ষ",
@@ -45,20 +27,26 @@ export const biasLabelBn: Record<string, string> = {
   Islamic: "ইসলামপন্থী",
   untracked: "অননুমেয়",
 };
-export const politicalOptions: PoliticalBias[] = ["BNP", "Neutral", "AL"];
+export const POLITICAL_OPTIONS: TPoliticalBias[] = ["BNP", "Neutral", "AL"];
 
-export const geopoliticalOptions: GeopoliticalBias[] = [
+export const GEOPOLITICAL_OPTIONS: TGeopoliticalBias[] = [
   "AntiIndia",
   "Neutral",
   "India",
 ];
-export const socioCulturalOptions: SocioCulturalBias[] = [
+export const SOCIAL_CULTURAL_OPTIONS: TSocioCulturalBias[] = [
   "Secular",
   "Neutral",
   "Islamic",
 ];
-export const CATEGORY_LABELS: Record<string, string> = {
+export const CATEGORY_LABELS: Record<TSpectrumKey, string> = {
   political: "রাজনৈতিক",
   geopolitical: "ভৌগোলিক",
   socio_cultural: "সামাজিক-সাংস্কৃতিক",
 };
+
+export const BIAS_CATEGORIES: TSpectrumKey[] = [
+  "political",
+  "geopolitical",
+  "socio_cultural",
+];

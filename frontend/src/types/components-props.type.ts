@@ -1,6 +1,7 @@
 import {
   IBiasSummary,
   INewsArticle,
+  ISource,
   TGroupedNewsArticles,
   TTopicCategory,
 } from "@/types";
@@ -49,9 +50,10 @@ export interface IInfiniteNewsGridProps {
 export interface IArticleLeftSideLayoutProps {
   newsArticle: INewsArticle;
 }
-export interface NewsBiasDashboardProps {
-  sources: string[];
-}
+
 export interface IBiasSummeriseProps {
   summaryData: IBiasSummary;
+}
+export interface INewsSourceDashboardProps {
+  sources: ISource[];
 }

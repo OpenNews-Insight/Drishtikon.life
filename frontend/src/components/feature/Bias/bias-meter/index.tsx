@@ -1,9 +1,9 @@
 import {
-  biasLabelBn,
+  BIAS_LABEL_BN,
   CATEGORY_LABELS,
-  geopoliticalOptions,
-  politicalOptions,
-  socioCulturalOptions,
+  GEOPOLITICAL_OPTIONS,
+  POLITICAL_OPTIONS,
+  SOCIAL_CULTURAL_OPTIONS,
 } from "@/constant";
 import { ISource } from "@/types";
 import { toBengaliNumber } from "@/utils";
@@ -44,17 +44,17 @@ const BiasMeter: React.FC<{ sources: ISource[]; isFeaturedCard: boolean }> = ({
     return { distribution, untracked };
   };
 
-  const political = getDistribution(sources, "political", politicalOptions);
+  const political = getDistribution(sources, "political", POLITICAL_OPTIONS);
   const geopolitical = getDistribution(
     sources,
     "geopolitical",
-    geopoliticalOptions
+    GEOPOLITICAL_OPTIONS
   );
 
   const socioCultural = getDistribution(
     sources,
     "socio_cultural",
-    socioCulturalOptions
+    SOCIAL_CULTURAL_OPTIONS
   );
 
   const categories = [
@@ -82,14 +82,14 @@ const BiasMeter: React.FC<{ sources: ISource[]; isFeaturedCard: boolean }> = ({
                 {distribution
                   .map(
                     (d) =>
-                      `${biasLabelBn[d.label] || d.label}: ${toBengaliNumber(
+                      `${BIAS_LABEL_BN[d.label] || d.label}: ${toBengaliNumber(
                         d.count
                       )}`
                   )
                   .join(", ")}
                 {untracked > 0 && (
                   <span className="ml-2 text-gray-400">
-                    ({biasLabelBn.untracked}: {toBengaliNumber(untracked)})
+                    ({BIAS_LABEL_BN.untracked}: {toBengaliNumber(untracked)})
                   </span>
                 )}
               </span>
