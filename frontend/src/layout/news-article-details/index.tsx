@@ -7,6 +7,7 @@ import { ApiDataType, INewsArticle } from "@/types";
 import { apiService, AxiosResponse, createRequestUrl } from "@/utils";
 import ArticleLeftSideLayout from "@/components/feature/article-details/article-left-side-layout";
 import ArticleRightSideLayout from "@/components/feature/article-details/article-right-side-layout";
+import ArticleLeftSideLayoutSkeleton from "@/components/skeleton-loader/ArticleLeftSideLayoutSkeleton";
 
 const NewsArticleDetails: FC = () => {
   const query = new URLSearchParams(useLocation().search);
@@ -60,7 +61,11 @@ const NewsArticleDetails: FC = () => {
     <div className="bg-background min-h-screen">
       <main className="container max-w-7xl mx-auto px-4 py-8">
         <div className="flex flex-col lg:flex-row gap-x-12 gap-y-8">
-          <ArticleLeftSideLayout newsArticle={newsArticle} />
+          {isLoading ? (
+            <ArticleLeftSideLayoutSkeleton />
+          ) : (
+            <ArticleLeftSideLayout newsArticle={newsArticle} />
+          )}
           <aside className="w-full lg:w-1/3">
             <ArticleRightSideLayout newsArticle={newsArticle} />
           </aside>

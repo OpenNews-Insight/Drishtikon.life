@@ -8,6 +8,7 @@ import {
 } from "@/types";
 import { BIAS_CATEGORIES, BIAS_LABEL_BN, CATEGORY_LABELS } from "@/constant";
 import MarkDown from "@/components/ui/MarkDown";
+import { Link } from "lucide-react";
 
 const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
   const [selectedCategory, setSelectedCategory] =
@@ -111,30 +112,52 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
               </h4>
               <ul className="space-y-2">
                 {currentTab.group.map((src, i) => (
-                  <li key={i} className="border-b pb-2">
-                    <a
-                      href={src.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline"
-                    >
-                      {src.title}
-                    </a>
-                    {src?.summary && (
-                      <div className="text-xs text-gray-600 mt-1 leading-relaxed line-clamp-3">
-                        <MarkDown string={src.summary} />
-                      </div>
-                    )}
-                    {/* Read Full Article in Bangla */}
-                    <div className="mt-1.5 underline flex justify-end">
+                  <li
+                    key={i}
+                    className="border-b mb-2 bg-secondary p-4 rounded-lg"
+                  >
+                    <div className="bg-white rounded-lg p-4 ">
                       <a
                         href={src.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-primary hover:underline font-medium"
+                        className="text-blue-600 hover:underline"
                       >
-                        সম্পূর্ণ প্রতিবেদন পড়ুন
+                        {src.title}
                       </a>
+                      {src?.summary && (
+                        <div className="text-xs text-gray-600 mt-1 leading-relaxed line-clamp-3">
+                          <MarkDown string={src.summary} />
+                        </div>
+                      )}
+                      <div className="flex justify-between items-center gap-3 tr">
+                        <div className="flex justify-normal items-center mt-1">
+                          <Link
+                            fontSize={1}
+                            className="h-4 w-4 flex-shrink-0"
+                          />
+                          <a
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary hover:underline  text-xs max-w-[600px] line-clamp-1 underline"
+                          >
+                            <span className="ml-1 text-foreground">
+                              {src.url}
+                            </span>
+                          </a>
+                        </div>
+                        <div className="mt-1.5 underline flex justify-end">
+                          <a
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs text-primary hover:underline font-medium whitespace-nowrap"
+                          >
+                            সম্পূর্ণ প্রতিবেদন পড়ুন
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </li>
                 ))}
