@@ -4,39 +4,6 @@ import { cn } from "@/utils";
 const CoverageDetails = ({ newsData }) => {
   const { articles, updated_at } = newsData;
 
-  // const biasStats = getBiasDistribution(articles);
-
-  // Determine dominant bias
-  const getDominantBias = () => {
-    const max = Math.max(
-      biasStats?.left.percentage,
-      biasStats?.right.percentage,
-      biasStats?.center.percentage
-    );
-    if (max === biasStats?.left.percentage)
-      return {
-        type: "Left",
-        color: "text-blue-600",
-        bgColor: "bg-blue-100",
-        max,
-      };
-    if (max === biasStats?.right.percentage)
-      return {
-        type: "Right",
-        color: "text-red-600",
-        bgColor: "bg-red-100",
-        max,
-      };
-    return {
-      type: "Center",
-      color: "text-gray-600",
-      bgColor: "bg-gray-100",
-      max,
-    };
-  };
-
-  const dominantBias = getDominantBias();
-
   return (
     <div className=" text-gray-800 ">
       {/* Header */}
@@ -61,21 +28,21 @@ const CoverageDetails = ({ newsData }) => {
             <div className="flex items-center gap-2">
               <span className="">Left</span>
             </div>
-            <span className="font-semibold">{biasStats.left.count}</span>
+            <span className="font-semibold"></span>
           </div>
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="">Right</span>
             </div>
-            <span className="font-semibold">{biasStats.right.count}</span>
+            <span className="font-semibold"></span>
           </div>
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="">Center</span>
             </div>
-            <span className="font-semibold">{biasStats.center.count}</span>
+            <span className="font-semibold"></span>
           </div>
         </div>
 

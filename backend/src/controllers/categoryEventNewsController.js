@@ -19,6 +19,13 @@ exports.getCategoryEventNews = async (req, res) => {
     if (category.toLowerCase() !== "all") {
       pipeline.push({ $match: { category: category } });
     }
+    // Only include docs where info exists, is not null, and is not empty
+    pipeline.push({
+      $match: {
+        info: { $exists: true, $ne: null },
+        $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
+      },
+    });
     pipeline.push({ $sort: { last_updated: -1 } });
     pipeline.push({ $skip: skip });
     pipeline.push({ $limit: parseInt(page_size) });
@@ -30,6 +37,11 @@ exports.getCategoryEventNews = async (req, res) => {
     if (category.toLowerCase() !== "all") {
       countPipeline.push({ $match: { category: category } });
     }
+    countPipeline.push({
+      $match: {
+        info: { $exists: true, $ne: null },
+      },
+    });
     countPipeline.push({ $count: "total" });
 
     const countResult = await NewsModel.aggregate(countPipeline);
@@ -62,11 +74,20 @@ exports.getCategoryEventNews = async (req, res) => {
     let groupedResults = null;
     if (is_grouped_data === "true" || is_grouped_data === true) {
       const groupPipeline = [
+        // Only include docs where info exists, is not null, and is not empty
+        {
+          $match: {
+            info: { $exists: true, $ne: null },
+            $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
+          },
+        },
         { $sort: { last_updated: -1 } },
         {
           $group: {
             _id: "$category",
-            items: { $push: "$$ROOT" },
+            items: {
+              $firstN: { input: "$$ROOT", n: parseInt(group_data_size) },
+            },
           },
         },
         {
