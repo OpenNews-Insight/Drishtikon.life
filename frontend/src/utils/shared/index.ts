@@ -192,3 +192,26 @@ export const findBiasByHostname = (
   }
   return biasArray.find((item) => getHostname(item.url) === hostname);
 };
+
+/**
+ * Converts an Arabic numeral (Western digits) to its Bengali numeral representation.
+ *
+ * @param {number} num - The number to convert to Bengali numerals.
+ * @returns {string} The input number represented using Bengali digits.
+ *
+ * @example
+ * toBengaliNumber(123); // returns "১২৩"
+ * toBengaliNumber(2025); // returns "২০২৫"
+ *
+ * // Handles negative numbers and decimals as well:
+ * toBengaliNumber(-98.7); // returns "-৯৮.৭"
+ */
+
+export const toBengaliNumber = (num: number) => {
+  const bengaliDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  return num
+    .toString()
+    .split("")
+    .map((digit) => (/\d/.test(digit) ? bengaliDigits[parseInt(digit)] : digit))
+    .join("");
+};

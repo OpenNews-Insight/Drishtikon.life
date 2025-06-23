@@ -1,9 +1,13 @@
 import React, { FC } from "react";
-import { INewsCardProps } from "@/types";
-import { Link } from "lucide-react";
+import { INewsCardProps, ISource } from "@/types";
 import { useNavigate } from "react-router-dom";
-import { categoryColors, categoryLabels, cn, slugify } from "@/utils";
-import { unsplashImages } from "@/constant";
+import {
+  categoryColors,
+  categoryLabels,
+  cn,
+  slugify,
+  toBengaliNumber,
+} from "@/utils";
 import {
   Card,
   CardContent,
@@ -11,24 +15,19 @@ import {
   CardHeader,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import BiasMeter from "../Bias/bias-meter";
 
 const NewsCard: FC<INewsCardProps> = ({
   newsArticle,
   isFeaturedCard,
   showImage,
   showSummary,
-  language,
 }) => {
   const navigate = useNavigate();
-  const { title, category, _id, info, last_updated } = newsArticle;
+  const { title, category, _id, info, last_updated, article_image } =
+    newsArticle;
 
-  // const { image } = info;
-
-  const summery = info?.summary?.main?.language?.[language];
-
-  const image = `https://images.unsplash.com/${
-    unsplashImages[parseInt(_id, 36) % unsplashImages?.length]
-  }?auto=format&fit=facearea&w=500&h=220&q=80`;
+  const summery = info?.source_summary?.replace(/-/g, "");
 
   const handleCardClick = () => {
     const dateObj = new Date(last_updated);
@@ -45,6 +44,9 @@ const NewsCard: FC<INewsCardProps> = ({
   const handleInteractiveClick = (e: React.MouseEvent) => {
     e.stopPropagation();
   };
+  const maxDisplay = 5;
+  const displayedSources = info?.sources?.slice(0, maxDisplay);
+  const remainingCount = info?.sources?.length - displayedSources?.length;
 
   return (
     <Card
@@ -56,16 +58,16 @@ const NewsCard: FC<INewsCardProps> = ({
         (e.key === "Enter" || e.key === " ") && handleCardClick()
       }
     >
-      {image && (showImage || isFeaturedCard) && (
+      {/* {article_image && (showImage || isFeaturedCard) && (
         <div className="w-full">
           <img
-            src={image}
+            src={article_image}
             alt={title}
             className="w-full object-cover object-center select-none aspect-video"
             draggable={false}
           />
         </div>
-      )}
+      )} */}
 
       <CardHeader className="pb-2">
         <div className="flex justify-between items-start mb-2">
@@ -85,20 +87,20 @@ const NewsCard: FC<INewsCardProps> = ({
       </CardHeader>
 
       <CardContent className="pb-1">
-        {summery && showSummary && (
-          <p className="text-foreground text-sm leading-relaxed line-clamp-2">
+        {summery && (
+          <p
+            className={cn(
+              "text-foreground text-sm leading-relaxed line-clamp-2",
+              showSummary && "line-clamp-4"
+            )}
+          >
             {summery}
           </p>
         )}
 
-        <div className="flex items-center justify-between mt-4 gap-2">
-          <div className="w-1/2">
-            <div className="flex items-center gap-2 mb-1">
-              <div className="text-lg font-semibold mb-2 text-foreground/80">
-                পক্ষপাত
-              </div>
-            </div>
-          </div>
+        <h1 className="text-lg font-semibold mb-2 text-foreground">পক্ষপাত</h1>
+        <div>
+          <BiasMeter sources={info?.sources} isFeaturedCard={isFeaturedCard} />
         </div>
       </CardContent>
 
@@ -107,26 +109,35 @@ const NewsCard: FC<INewsCardProps> = ({
           className="flex flex-col items-start pt-2"
           onClick={handleInteractiveClick}
         >
-          <div className="text-lg font-semibold mb-2 text-foreground/80">
-            সূত্র
-          </div>
-          <ul className="space-y-1 w-full">
-            {info?.sources
-              ?.slice(0, 3)
-              ?.map((source: string, index: number) => (
-                <li key={index} className="flex items-start gap-2 text-xs">
-                  <Link className="h-3.5 w-3.5 flex-shrink-0 mt-0.5 text-primary" />
+          <div>
+            <h1 className="text-lg font-semibold mb-2 text-foreground">
+              সূত্র
+            </h1>
+            <ul className="space-y-1 w-full">
+              {displayedSources?.map((source: ISource, index: number) => (
+                <li key={index} className="flex items-start gap-2 text-sm">
+                  <span className="h-3.5 w-3.5 flex-shrink-0 mt-0.5 text-primary">
+                    🔗
+                  </span>
                   <a
-                    href={source}
+                    href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-primary hover:underline flex-grow"
                   >
-                    <span className="ml-1 text-foreground">({source})</span>
+                    <span className="ml-1 text-foreground">
+                      {source.title ? source.title : source.url}
+                    </span>
                   </a>
                 </li>
               ))}
-          </ul>
+            </ul>
+            {remainingCount > 0 && (
+              <span className="block mt-3 text-sm font-semibold text-foreground/80 underline">
+                আরও {toBengaliNumber(remainingCount)} খবর
+              </span>
+            )}
+          </div>
         </CardFooter>
       )}
     </Card>

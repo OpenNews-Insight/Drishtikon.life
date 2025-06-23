@@ -11,7 +11,7 @@ const ArticleLeftSideLayout: FC<IArticleLeftSideLayoutProps> = ({
   console.log(newsArticle);
 
   if (!newsArticle) return;
-  const { title, info, last_updated } = newsArticle;
+  const { title, info, last_updated, article_image } = newsArticle;
   return (
     <article className="w-full space-y-8">
       <nav>
@@ -22,10 +22,10 @@ const ArticleLeftSideLayout: FC<IArticleLeftSideLayoutProps> = ({
           {title}
         </h1>
       </header>
-      {info?.image && (
+      {article_image && (
         <div className="w-full aspect-video bg-muted rounded-2xl overflow-hidden">
           <img
-            src={info?.image}
+            src={article_image}
             alt={"News Thumbnail"}
             className="w-full h-full object-cover"
           />

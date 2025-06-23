@@ -1,0 +1,105 @@
+import {
+  biasLabelBn,
+  categoryLabelBn,
+  geopoliticalOptions,
+  politicalOptions,
+  socioCulturalOptions,
+} from "@/constant";
+import { ISource } from "@/types";
+import { toBengaliNumber } from "@/utils";
+import BiasBar from "@/components/feature/Bias/bias-bar/index";
+
+const BiasMeter: React.FC<{ sources: ISource[]; isFeaturedCard: boolean }> = ({
+  sources,
+  isFeaturedCard,
+}) => {
+  const total = sources?.length;
+  if (!total) return null;
+
+  const getDistribution = <T extends string>(
+    sources: ISource[],
+    category: "political" | "geopolitical" | "socio_cultural",
+    options: T[]
+  ): {
+    distribution: { label: T; count: number }[];
+    untracked: number;
+  } => {
+    const counts: Record<string, number> = {};
+    let untracked = 0;
+
+    for (const source of sources) {
+      const value = source.bias_label?.[category];
+      if (value && options.includes(value as T)) {
+        counts[value] = (counts[value] || 0) + 1;
+      } else {
+        untracked++;
+      }
+    }
+
+    const distribution = options.map((option) => ({
+      label: option,
+      count: counts[option] || 0,
+    }));
+
+    return { distribution, untracked };
+  };
+
+  const political = getDistribution(sources, "political", politicalOptions);
+  const geopolitical = getDistribution(
+    sources,
+    "geopolitical",
+    geopoliticalOptions
+  );
+
+  const socioCultural = getDistribution(
+    sources,
+    "socio_cultural",
+    socioCulturalOptions
+  );
+
+  const categories = [
+    { name: "Political", label: categoryLabelBn["Political"], ...political },
+    {
+      name: "Geopolitical",
+      label: categoryLabelBn["Geopolitical"],
+      ...geopolitical,
+    },
+    {
+      name: "Socio-cultural",
+      label: categoryLabelBn["Socio-cultural"],
+      ...socioCultural,
+    },
+  ];
+
+  return (
+    <div className="space-y-4 mb-4">
+      {categories.map(({ name, label, distribution, untracked }) => (
+        <div key={name}>
+          <div className="flex justify-between gap-x-4 gap-y-2 flex-wrap text-xs mb-1">
+            <span className="text-sm">{label}</span>
+            {isFeaturedCard && (
+              <span>
+                {distribution
+                  .map(
+                    (d) =>
+                      `${biasLabelBn[d.label] || d.label}: ${toBengaliNumber(
+                        d.count
+                      )}`
+                  )
+                  .join(", ")}
+                {untracked > 0 && (
+                  <span className="ml-2 text-gray-400">
+                    ({biasLabelBn.untracked}: {toBengaliNumber(untracked)})
+                  </span>
+                )}
+              </span>
+            )}
+          </div>
+          <BiasBar distribution={distribution} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default BiasMeter;
