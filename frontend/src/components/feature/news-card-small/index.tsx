@@ -76,7 +76,7 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle }) => {
           </CardContent>
         </div>
       </div>
-      {article_image && (
+      {/* {article_image && (
         <div className="me-5 h-[150px] w-[150px]">
           <img
             src={article_image}
@@ -85,7 +85,7 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle }) => {
             draggable={false}
           />
         </div>
-      )}
+      )} */}
     </Card>
   );
 };
