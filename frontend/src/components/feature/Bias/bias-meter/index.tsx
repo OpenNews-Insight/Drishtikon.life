@@ -1,6 +1,6 @@
 import {
   biasLabelBn,
-  categoryLabelBn,
+  CATEGORY_LABELS,
   geopoliticalOptions,
   politicalOptions,
   socioCulturalOptions,
@@ -58,15 +58,15 @@ const BiasMeter: React.FC<{ sources: ISource[]; isFeaturedCard: boolean }> = ({
   );
 
   const categories = [
-    { name: "Political", label: categoryLabelBn["Political"], ...political },
+    { name: "Political", label: CATEGORY_LABELS["political"], ...political },
     {
       name: "Geopolitical",
-      label: categoryLabelBn["Geopolitical"],
+      label: CATEGORY_LABELS["geopolitical"],
       ...geopolitical,
     },
     {
       name: "Socio-cultural",
-      label: categoryLabelBn["Socio-cultural"],
+      label: CATEGORY_LABELS["socio_cultural"],
       ...socioCultural,
     },
   ];

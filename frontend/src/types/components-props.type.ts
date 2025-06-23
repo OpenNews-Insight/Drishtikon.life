@@ -1,4 +1,9 @@
-import { INewsArticle, TGroupedNewsArticles, TTopicCategory } from "@/types";
+import {
+  IBiasSummary,
+  INewsArticle,
+  TGroupedNewsArticles,
+  TTopicCategory,
+} from "@/types";
 import { ReactNode } from "react";
 
 export interface IEmptyPlaceHolderProps {
@@ -46,4 +51,7 @@ export interface IArticleLeftSideLayoutProps {
 }
 export interface NewsBiasDashboardProps {
   sources: string[];
+}
+export interface IBiasSummeriseProps {
+  summaryData: IBiasSummary;
 }

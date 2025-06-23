@@ -1,9 +1,9 @@
 import { Sparkles } from "lucide-react";
-import BiasSummerise from "@/components/BiasSummerise";
 import { IArticleLeftSideLayoutProps } from "@/types";
 import { FC } from "react";
 import { formatBengaliDateTime } from "@/utils";
 import NewsBiasDashboard from "@/components/feature/article-details/article-left-side-layout/NewsBiasDashboard";
+import BiasSummerise from "./bias-summerise";
 
 const ArticleLeftSideLayout: FC<IArticleLeftSideLayoutProps> = ({
   newsArticle,
@@ -32,7 +32,7 @@ const ArticleLeftSideLayout: FC<IArticleLeftSideLayoutProps> = ({
         </div>
       )}
 
-      {/* <BiasSummerise summeriseData={summeriseData} /> */}
+      <BiasSummerise summaryData={info?.bias_summary} />
 
       <div className="flex items-center gap-2">
         <Sparkles size={16} className="text-purple-600" />

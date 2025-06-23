@@ -57,8 +57,8 @@ export const socioCulturalOptions: SocioCulturalBias[] = [
   "Neutral",
   "Islamic",
 ];
-export const categoryLabelBn: Record<string, string> = {
-  Political: "রাজনৈতিক",
-  Geopolitical: "ভৌগোলিক",
-  "Socio-cultural": "সামাজিক-সাংস্কৃতিক",
+export const CATEGORY_LABELS: Record<string, string> = {
+  political: "রাজনৈতিক",
+  geopolitical: "ভৌগোলিক",
+  socio_cultural: "সামাজিক-সাংস্কৃতিক",
 };
