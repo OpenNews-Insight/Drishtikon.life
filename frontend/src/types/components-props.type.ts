@@ -50,6 +50,9 @@ export interface IInfiniteNewsGridProps {
 export interface IArticleLeftSideLayoutProps {
   newsArticle: INewsArticle;
 }
+export interface IArticleRightSideLayoutProps {
+  newsArticle: INewsArticle;
+}
 
 export interface IBiasSummeriseProps {
   summaryData: IBiasSummary;

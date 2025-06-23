@@ -40,7 +40,7 @@ const BiasSummerise: FC<IBiasSummeriseProps> = ({ summaryData }) => {
                 <button
                   onClick={() => setActiveTab(idx)}
                   className={cn(
-                    "mx-2 inline-block py-1.5 px-4 text-sm font-medium text-center rounded-sm transition-all duration-200 hover:text-white hover:bg-blue-600/80",
+                    "mx-2 inline-block py-1.5 px-4 text-sm font-medium text-center rounded-sm transition-all duration-200 hover:text-white hover:bg-blue-600/80 focus:outline-none",
                     activeTab === idx &&
                       "bg-blue-600 text-white shadow-md transform scale-105"
                   )}
