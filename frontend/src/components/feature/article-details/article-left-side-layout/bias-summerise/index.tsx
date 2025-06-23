@@ -2,6 +2,7 @@ import { FC, useState } from "react";
 import { cn } from "@/utils";
 import { IBiasSummeriseProps, TSpectrumKey, TBiasKey } from "@/types";
 import { BIAS_CATEGORIES, BIAS_LABEL_BN, CATEGORY_LABELS } from "@/constant";
+import MarkDown from "@/components/ui/MarkDown";
 
 const BiasSummerise: FC<IBiasSummeriseProps> = ({ summaryData }) => {
   const [selectedCategory, setSelectedCategory] =
@@ -72,10 +73,7 @@ const BiasSummerise: FC<IBiasSummeriseProps> = ({ summaryData }) => {
         <div className="text-lg text-foreground leading-relaxed space-y-4">
           {activeTab >= 0 && tabs[activeTab]?.summary && (
             <div className="flex items-start gap-3 justify-start">
-              <span className="w-1.5 h-1.5 bg-black rounded-full flex-shrink-0 mt-3"></span>
-              <p className="flex-1">
-                {tabs[activeTab]?.summary?.replace(/-/g, "")}
-              </p>
+              <MarkDown string={tabs[activeTab]?.summary} />
             </div>
           )}
         </div>

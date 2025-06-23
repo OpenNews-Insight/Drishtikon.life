@@ -1,4 +1,4 @@
-import CoverageDetails from "@/components/CoverageDetails";
+import CoverageDetails from "@/components/feature/article-details/article-right-side-layout/coverage-details";
 import { IArticleRightSideLayoutProps } from "@/types";
 import React, { FC } from "react";
 

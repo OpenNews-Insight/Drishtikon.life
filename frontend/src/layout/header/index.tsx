@@ -47,7 +47,7 @@ const Header: FC = () => {
         </div>
         <div className="flex items-center gap-4 flex-wrap">
           <div>
-            <Select value={language} onValueChange={(val) => setLanguage(val)}>
+            {/* <Select value={language} onValueChange={(val) => setLanguage(val)}>
               <SelectTrigger className="w-[120px] bg-background border">
                 <SelectValue placeholder="ভাষা নির্বাচন করুন" />
               </SelectTrigger>
@@ -58,7 +58,7 @@ const Header: FC = () => {
                   </SelectItem>
                 ))}
               </SelectContent>
-            </Select>
+            </Select> */}
           </div>
           {lastRefreshed && (
             <p className="text-xs text-muted-foreground">

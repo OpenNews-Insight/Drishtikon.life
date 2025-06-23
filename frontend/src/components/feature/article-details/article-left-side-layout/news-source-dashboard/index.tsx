@@ -7,6 +7,7 @@ import {
   TBiasKey,
 } from "@/types";
 import { BIAS_CATEGORIES, BIAS_LABEL_BN, CATEGORY_LABELS } from "@/constant";
+import MarkDown from "@/components/ui/MarkDown";
 
 const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
   const [selectedCategory, setSelectedCategory] =
@@ -121,7 +122,7 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
                     </a>
                     {src?.summary && (
                       <div className="text-xs text-gray-600 mt-1 leading-relaxed line-clamp-3">
-                        {src.summary?.replace(/-/g, "")}
+                        <MarkDown string={src.summary} />
                       </div>
                     )}
                     {/* Read Full Article in Bangla */}
