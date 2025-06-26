@@ -9,6 +9,13 @@ import {
 import { BIAS_CATEGORIES, BIAS_LABEL_BN, CATEGORY_LABELS } from "@/constant";
 import MarkDown from "@/components/ui/MarkDown";
 import { Link } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
   const [selectedCategory, setSelectedCategory] =
@@ -58,7 +65,7 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
 
   return (
     <div className="w-full">
-      <div className="flex justify-between mb-4 gap-6 flex-wrap">
+      <div className="flex justify-between mb-4 gap-6 flex-wrap lg:flex-nowrap">
         {/* Tabs */}
         <div className="w-full flex items-center gap-6 flex-wrap">
           <ul className="flex flex-wrap bg-gray-200 w-max rounded-sm p-1.5 shadow-sm">
@@ -85,20 +92,24 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
             ))}
           </ul>
         </div>
-        <select
-          className="focus:outline-none rounded px-3 py-2 text-sm pe-5"
+        <Select
           value={selectedCategory}
-          onChange={(e) => {
-            setSelectedCategory(e.target.value as TSpectrumKey);
+          onValueChange={(val) => {
+            setSelectedCategory(val as TSpectrumKey);
             setActiveTab(0);
           }}
         >
-          {BIAS_CATEGORIES.map((cat) => (
-            <option key={cat} value={cat}>
-              {CATEGORY_LABELS[cat]}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger className="flex-shrink rounded px-3 py-2 text-sm pe-5 border focus:ring-0 ring-ring ring-offset-2 max-w-[200px] bg-gray-200">
+            <SelectValue placeholder="সূত্র নির্বাচন করুন" />
+          </SelectTrigger>
+          <SelectContent>
+            {BIAS_CATEGORIES.map((cat) => (
+              <SelectItem key={cat} value={cat}>
+                {CATEGORY_LABELS[cat.toLowerCase()]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       {/* Tab Content */}
