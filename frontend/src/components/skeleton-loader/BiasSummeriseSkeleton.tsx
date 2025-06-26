@@ -6,7 +6,7 @@ const BiasSummeriseSkeleton = () => (
       {/* Tabs Skeleton */}
       <div className="w-full flex items-center gap-6">
         <ul className="flex flex-wrap bg-gray-200 w-max rounded-sm p-1.5 shadow-sm animate-pulse">
-          {[...Array(3)].map((_, idx) => (
+          {[...Array(2)].map((_, idx) => (
             <li
               key={idx}
               className={`border-black border-r-2 ${

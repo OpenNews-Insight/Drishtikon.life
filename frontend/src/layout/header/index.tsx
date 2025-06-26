@@ -24,8 +24,9 @@ const Header: FC = () => {
 
   return (
     <>
-      <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mt-8 bg-card py-4 rounded-xl shadow-sm border border-border container max-w-7xl mx-auto px-6">
-        <div className="flex items-center gap-3">
+      <header className=" w-full flex flex-col md:flex-row justify-between items-start md:items-center gap-4 sm:mt-8 bg-card py-4 rounded-xl shadow-sm border border-border container max-w-7xl mx-auto px-6">
+        <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-max flex-shrink-0">
+          {/* Logo */}
           <span className="inline-flex rounded-full bg-primary/10 p-2 mr-2">
             <Link to="/">
               <Eye
@@ -34,18 +35,31 @@ const Header: FC = () => {
               />
             </Link>
           </span>
-          <div>
+          {/* Title and Subtitle */}
+          <div className="flex flex-col">
             <Link to="/">
-              <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-tight text-primary">
+              <h1 className="flex items-center gap-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
                 দৃষ্টিকোণ
               </h1>
             </Link>
-            <p className="text-muted-foreground mt-1 text-sm">
+            <p className="text-muted-foreground mt-1 text-xs sm:text-sm hidden sm:block">
               এআই দ্বারা চালিত ট্রেন্ডিং টপিক, প্রশ্ন এবং বিশ্লেষণ
             </p>
           </div>
+          {/* Mobile-only Refresh Button */}
+          <Button
+            onClick={refreshArticleData}
+            className="bg-primary text-primary-foreground hover:bg-primary/80 transition flex sm:hidden ml-auto"
+            disabled={isLoading}
+          >
+            <RefreshCw
+              className={`h-4 w-4 mr-2 ${isLoading ? "animate-spin" : ""}`}
+            />
+            রিফ্রেশ
+          </Button>
         </div>
-        <div className="flex items-center gap-4 flex-wrap">
+
+        <div className="hidden sm:flex items-center gap-4 flex-wrap">
           <div>
             {/* <Select value={language} onValueChange={(val) => setLanguage(val)}>
               <SelectTrigger className="w-[120px] bg-background border">
@@ -61,7 +75,7 @@ const Header: FC = () => {
             </Select> */}
           </div>
           {lastRefreshed && (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground ">
               সর্বশেষ আপডেট{" "}
               <span className="font-medium">{`${lastRefreshed.toLocaleTimeString(
                 [],

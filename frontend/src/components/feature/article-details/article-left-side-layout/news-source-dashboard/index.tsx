@@ -58,9 +58,9 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
 
   return (
     <div className="w-full">
-      <div className="flex justify-between mb-4">
+      <div className="flex justify-between mb-4 gap-6 flex-wrap">
         {/* Tabs */}
-        <div className="w-full flex items-center gap-6">
+        <div className="w-full flex items-center gap-6 flex-wrap">
           <ul className="flex flex-wrap bg-gray-200 w-max rounded-sm p-1.5 shadow-sm">
             {allTabs.map((tab, idx) => (
               <li
@@ -86,7 +86,7 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
           </ul>
         </div>
         <select
-          className="focus:outline-none rounded px-3 py-1 text-sm pe-5"
+          className="focus:outline-none rounded px-3 py-2 text-sm pe-5"
           value={selectedCategory}
           onChange={(e) => {
             setSelectedCategory(e.target.value as TSpectrumKey);
@@ -130,7 +130,7 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
                           <MarkDown string={src.summary} />
                         </div>
                       )}
-                      <div className="flex justify-between items-center gap-3 tr">
+                      <div className="flex justify-between items-center gap-3 flex-wrap">
                         <div className="flex justify-normal items-center mt-1">
                           <Link
                             fontSize={1}
@@ -140,7 +140,7 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
                             href={src.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-primary hover:underline  text-xs max-w-[600px] line-clamp-1 underline"
+                            className="text-primary hover:underline  text-xs max-w-[270px] sm:max-w-[400px] lg:max-w-[600px] line-clamp-1 underline"
                           >
                             <span className="ml-1 text-foreground">
                               {src.url}

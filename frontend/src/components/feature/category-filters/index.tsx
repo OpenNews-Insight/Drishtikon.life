@@ -12,9 +12,7 @@ const CategoryFilters: FC = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 70);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 70);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -28,27 +26,35 @@ const CategoryFilters: FC = () => {
   return (
     <div
       className={cn(
-        `sticky top-3 z-10 backdrop-blur-[50px] transition-all py-6 container max-w-[82rem] mx-auto `,
-        scrolled && "px-6 rounded-lg py-4 max-w-[78.5rem]"
+        "sticky top-3 z-10 backdrop-blur-[50px] transition-all py-4 container max-w-[82rem] mx-auto",
+        scrolled && "px-2 rounded-lg py-3 max-w-[78.5rem]"
       )}
     >
-      <div className="flex flex-wrap gap-2 ">
-        {allCategories.map((category: TTopicCategory) => {
-          return (
-            <Badge
-              key={category}
-              className={cn(
-                `cursor-pointer px-4 py-1.5 rounded-full font-medium shadow-sm transition-all hover:bg-primary/10 hover:text-primary text-lg`,
-                categoryColors[category],
-                activeCategory.includes(category) &&
-                  "bg-primary text-primary-foreground border-2 border-primary scale-105"
-              )}
-              onClick={() => handleCategoryToggle(category)}
-            >
-              {categoryLabels[category]}
-            </Badge>
-          );
-        })}
+      <div
+        className={cn(
+          "flex gap-2 overflow-x-auto scrollbar-hide flex-nowrap sm:flex-wrap",
+          "pb-2"
+        )}
+        style={{ WebkitOverflowScrolling: "touch" }}
+        role="tablist"
+        aria-label="Category Filters"
+      >
+        {allCategories.map((category: TTopicCategory) => (
+          <Badge
+            key={category}
+            className={cn(
+              "cursor-pointer px-4 py-1.5 rounded-full font-medium shadow-sm transition-all hover:bg-primary/10 hover:text-primary text-base sm:text-lg whitespace-nowrap",
+              categoryColors[category],
+              activeCategory.includes(category) &&
+                "bg-primary text-primary-foreground border-2 border-primary scale-105"
+            )}
+            onClick={() => handleCategoryToggle(category)}
+            aria-selected={activeCategory.includes(category)}
+            tabIndex={0}
+          >
+            {categoryLabels[category]}
+          </Badge>
+        ))}
       </div>
     </div>
   );

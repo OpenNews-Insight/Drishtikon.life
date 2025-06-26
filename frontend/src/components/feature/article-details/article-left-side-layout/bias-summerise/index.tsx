@@ -26,7 +26,7 @@ const BiasSummerise: FC<IBiasSummeriseProps> = ({ summaryData }) => {
 
   return (
     <div className="w-full">
-      <div className="flex justify-between mb-4">
+      <div className="flex justify-between mb-4 flex-wrap gap-6">
         {/* Tabs */}
         <div className="w-full flex items-center gap-6">
           <ul className="flex flex-wrap bg-gray-200 w-max rounded-sm p-1.5 shadow-sm">
@@ -53,7 +53,7 @@ const BiasSummerise: FC<IBiasSummeriseProps> = ({ summaryData }) => {
           </ul>
         </div>
         <select
-          className=" focus:outline-none rounded px-3 py-1 text-sm pe-5"
+          className=" focus:outline-none rounded px-3 py-2 text-sm pe-5"
           value={selectedCategory}
           onChange={(e) => {
             setSelectedCategory(e.target.value as TSpectrumKey);

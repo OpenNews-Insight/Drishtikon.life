@@ -60,13 +60,13 @@ const NewsArticleDetails: FC = () => {
   return (
     <div className="bg-background min-h-screen">
       <main className="container max-w-7xl mx-auto px-4 py-8">
-        <div className="flex flex-col lg:flex-row gap-x-12 gap-y-8">
+        <div className="flex flex-col md:flex-row gap-x-12 gap-y-8">
           {isLoading ? (
             <ArticleLeftSideLayoutSkeleton />
           ) : (
             <ArticleLeftSideLayout newsArticle={newsArticle} />
           )}
-          <aside className="w-full lg:w-1/3">
+          <aside className="w-full md:w-1/3">
             <ArticleRightSideLayout newsArticle={newsArticle} />
           </aside>
         </div>
