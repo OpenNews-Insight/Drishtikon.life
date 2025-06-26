@@ -1,4 +1,5 @@
 import {
+  AnswerHistoryItem,
   IBiasSummary,
   INewsArticle,
   ISource,
@@ -62,4 +63,17 @@ export interface IBiasSummeriseProps {
 }
 export interface INewsSourceDashboardProps {
   sources: ISource[];
+}
+
+export interface INewsArticleFollowupProps {
+  newsArticle: INewsArticle;
+}
+
+export interface NewsFollowupPanelProps {
+  onSend: (query: string) => void;
+  answerHistory: AnswerHistoryItem[];
+  answerLoading: boolean;
+  panelOpen: boolean;
+  setPanelOpen: (open: boolean) => void;
+  relatedQuestions?: string[];
 }
