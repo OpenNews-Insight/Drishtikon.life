@@ -39,7 +39,9 @@ const NewsCard: FC<INewsCardProps> = ({
 
     const slug = slugify(title);
 
-    navigate(`/article/${year}/${month}/${day}/${slug}?id=${_id}`);
+    navigate(
+      `/article/${year}/${month}/${day}/${encodeURIComponent(slug)}?id=${_id}`
+    );
   };
 
   const handleInteractiveClick = (e: React.MouseEvent) => {

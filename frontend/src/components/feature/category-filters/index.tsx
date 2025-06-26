@@ -33,7 +33,7 @@ const CategoryFilters: FC = () => {
       <div
         className={cn(
           "flex gap-2 overflow-x-auto scrollbar-hide flex-nowrap sm:flex-wrap",
-          "pb-2"
+          "py-1"
         )}
         style={{ WebkitOverflowScrolling: "touch" }}
         role="tablist"
@@ -46,7 +46,7 @@ const CategoryFilters: FC = () => {
               "cursor-pointer px-4 py-1.5 rounded-full font-medium shadow-sm transition-all hover:bg-primary/10 hover:text-primary text-base sm:text-lg whitespace-nowrap",
               categoryColors[category],
               activeCategory.includes(category) &&
-                "bg-primary text-primary-foreground border-2 border-primary scale-105"
+                "bg-primary text-primary-foreground border-2 border-primary"
             )}
             onClick={() => handleCategoryToggle(category)}
             aria-selected={activeCategory.includes(category)}

@@ -1,12 +1,11 @@
 import clsx, { ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-
 export const slugify = (text: string) => {
   return text
     .toString()
     .toLowerCase()
-    .replace(/\s+/g, "-")
-    .replace(/[^\p{L}\p{N}-]+/gu, "") // Allow all Unicode letters/numbers and dash
+    .replace(/[._\s]+/g, "-")
+    .replace(/[^\p{L}\p{M}\p{N}-]+/gu, "") // Allow letters, marks, numbers, dash
     .replace(/--+/g, "-")
     .replace(/^-+/, "")
     .replace(/-+$/, "");
