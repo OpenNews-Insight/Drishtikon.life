@@ -47,6 +47,7 @@ const HomeTopSection: FC = () => {
               showImage={true}
               isFeaturedCard={true}
               showSummary={true}
+              category={"বাংলাদেশ"}
             />
           )}
         </div>
@@ -56,6 +57,7 @@ const HomeTopSection: FC = () => {
             <NewsCard
               newsArticle={featuredNewsArticles["বিশ্ব"][0]}
               showImage={true}
+              category={"বিশ্ব"}
             />
           )}
         </div>
@@ -65,6 +67,7 @@ const HomeTopSection: FC = () => {
             <NewsCard
               newsArticle={featuredNewsArticles["ব্যবসায়"][0]}
               showImage={true}
+              category={"ব্যবসায়"}
             />
           )}
         </div>
