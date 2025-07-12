@@ -1,3 +1,5 @@
+import { AxiosResponse } from "axios";
+
 export type InstanceModel = "custom";
 
 export interface GetInstanceProps {
@@ -31,3 +33,5 @@ export interface IRequestUrlProps {
   url: string;
   params?: TRequestUrlParams;
 }
+
+export type ResponseType = AxiosResponse | null | undefined;

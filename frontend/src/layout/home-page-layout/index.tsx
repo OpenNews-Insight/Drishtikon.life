@@ -1,43 +1,17 @@
-import { FC, useEffect } from "react";
-import { useNewsArticleDiscovery } from "@/contexts";
+import { FC } from "react";
 import HomeTopSection from "@/components/feature/home-top-section";
-import CategoryNewsGrid from "@/components/feature/category-news-grid";
+import HomePageCategoryNewsGrid from "@/components/feature/homepage-category-news-grid";
 
 const HomePageLayout: FC = () => {
-  const { groupedNewsArticles, activeCategory, language, toggleCategory } =
-    useNewsArticleDiscovery();
-
-  useEffect(() => {
-    if (activeCategory !== "all") toggleCategory("all");
-  }, [activeCategory]);
-
   return (
     <div className="bg-background min-h-screen container max-w-7xl mx-auto px-4 pb-8">
-      <HomeTopSection
-        groupedNewsArticles={groupedNewsArticles}
-        language={language}
-      />
+      <HomeTopSection />
 
-      <CategoryNewsGrid
-        newsArticle={groupedNewsArticles?.["বাংলাদেশ"]}
-        activeCategory={activeCategory}
-      />
-      <CategoryNewsGrid
-        newsArticle={groupedNewsArticles?.["বিশ্ব"]}
-        activeCategory={activeCategory}
-      />
-      <CategoryNewsGrid
-        newsArticle={groupedNewsArticles?.["ব্যবসায়"]}
-        activeCategory={activeCategory}
-      />
-      <CategoryNewsGrid
-        newsArticle={groupedNewsArticles?.["খেলাধূলা"]}
-        activeCategory={"খেলাধূলা"}
-      />
-      <CategoryNewsGrid
-        newsArticle={groupedNewsArticles?.["বিনোদন"]}
-        activeCategory={"বিনোদন"}
-      />
+      <HomePageCategoryNewsGrid category={"বাংলাদেশ"} />
+      <HomePageCategoryNewsGrid category={"বিশ্ব"} />
+      <HomePageCategoryNewsGrid category={"ব্যবসায়"} />
+      <HomePageCategoryNewsGrid category={"খেলাধূলা"} />
+      <HomePageCategoryNewsGrid category={"বিনোদন"} />
     </div>
   );
 };

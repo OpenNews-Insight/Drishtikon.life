@@ -3,8 +3,10 @@ const router = express.Router();
 const {
   getCategoryEventNews,
   getNewsArticleById,
+  getFeaturedNews,
 } = require("../controllers/categoryEventNewsController");
 const { validateHttpMethod } = require("../middlewares/auth");
+router.get("/featured", getFeaturedNews);
 
 router.get(
   "/:category/article",

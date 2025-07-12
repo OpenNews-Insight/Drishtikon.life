@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const { getModelForCollection } = require("../db");
+const NewsModel = getModelForCollection("google_news_events");
 
 exports.getCategoryEventNews = async (req, res) => {
   try {
@@ -11,7 +12,6 @@ exports.getCategoryEventNews = async (req, res) => {
       group_data_size = 10,
     } = req.query;
 
-    const NewsModel = getModelForCollection("google_news_events");
     const skip = (parseInt(page) - 1) * parseInt(page_size);
 
     // 1. Fetch paginated results
@@ -146,7 +146,6 @@ exports.getNewsArticleById = async (req, res) => {
       });
     }
 
-    const NewsModel = getModelForCollection("google_news_events");
     const articleId = new mongoose.Types.ObjectId(id);
     const article = await NewsModel.findOne({
       _id: articleId,
@@ -167,6 +166,45 @@ exports.getNewsArticleById = async (req, res) => {
     res.status(500).json({
       result: null,
       error: error.message,
+    });
+  }
+};
+
+exports.getFeaturedNews = async (req, res) => {
+  try {
+    const categories = ["বাংলাদেশ", "বিশ্ব", "ব্যবসায়", "খেলাধূলা", "বিনোদন"];
+
+    const featuredPromises = categories.map(async (category) => {
+      const article = await NewsModel.findOne({
+        category,
+        info: { $exists: true, $ne: null },
+        $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
+      })
+        .sort({ last_updated: -1 })
+        .lean();
+      return { category, article };
+    });
+
+    const results = await Promise.all(featuredPromises);
+
+    const grouped = results.reduce((acc, { category, article }) => {
+      if (article) {
+        acc[category] = [article];
+      }
+      return acc;
+    }, {});
+
+    res.status(200).json({
+      success: true,
+      data: grouped,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error("Error fetching featured news:", error);
+    res.status(500).json({
+      success: false,
+      error: error.message,
+      data: {},
     });
   }
 };

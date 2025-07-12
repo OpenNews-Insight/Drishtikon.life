@@ -3,7 +3,6 @@ import {
   IBiasSummary,
   INewsArticle,
   ISource,
-  TGroupedNewsArticles,
   TTopicCategory,
 } from "@/types";
 import { ReactNode } from "react";
@@ -28,19 +27,16 @@ export interface INewsCardProps {
   language?: string;
   activeCategory?: TTopicCategory;
 }
-export interface IDiscoveryProviderProps {
-  children: ReactNode;
-}
 
-export interface IHomeTopSectionProps {
-  groupedNewsArticles: TGroupedNewsArticles;
-  language: string;
-}
 export interface ICategoryNewsGridProps {
   newsArticle: INewsArticle[];
   isFeaturedCard?: boolean;
   hideSeeMore?: boolean;
   activeCategory?: TTopicCategory;
+}
+
+export interface IHomePageCategoryNewsGridProps {
+  category: TTopicCategory;
 }
 
 export interface IInfiniteNewsGridProps {

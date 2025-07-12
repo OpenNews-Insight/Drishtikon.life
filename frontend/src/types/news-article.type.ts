@@ -6,20 +6,6 @@ export type TTopicCategory =
   | "বিশ্ব"
   | "ব্যবসায়";
 
-export interface IDiscoveryContextProps {
-  newsArticle: INewsArticle[];
-  groupedNewsArticles: TGroupedNewsArticles;
-  isLoading: boolean;
-  lastRefreshed: Date | null;
-  activeCategory: TTopicCategory;
-  hasMoreArticle: boolean;
-  refreshArticleData: () => void;
-  toggleCategory: (category: TTopicCategory) => void;
-  loadMoreArticle: () => void;
-  language: string;
-  setLanguage: (val: string) => void;
-}
-
 export type TPoliticalBias = "AL" | "BNP" | "Neutral";
 export type TGeopoliticalBias = "Neutral" | "India" | "AntiIndia";
 export type TSocioCulturalBias = "Neutral" | "Islamic" | "Secular";
@@ -76,5 +62,3 @@ export interface INewsArticle {
   article_image: string;
   info: IInfo;
 }
-
-export type TGroupedNewsArticles = Record<string, INewsArticle[]>;

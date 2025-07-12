@@ -1,32 +1,25 @@
-import { FC } from "react";
-import { useNewsArticleDiscovery } from "@/contexts";
+import { FC, useEffect, useState } from "react";
 import { RefreshCw, Eye } from "lucide-react";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from "@/components/ui/select";
 import { Link } from "react-router-dom";
-import { LANGUAGES } from "@/constant";
 import { Button } from "@/components/ui/button";
 import CategoryFilters from "@/components/feature/category-filters";
 
 const Header: FC = () => {
-  const {
-    refreshArticleData,
-    lastRefreshed,
-    isLoading,
-    language,
-    setLanguage,
-  } = useNewsArticleDiscovery();
+  const [lastRefreshed, setLastRefreshed] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setLastRefreshed(new Date());
+  }, []);
+
+  const handleRefresh = () => {
+    setLastRefreshed(null);
+    window.location.reload();
+  };
 
   return (
     <>
-      <header className=" w-full flex flex-col md:flex-row justify-between items-start md:items-center gap-4 sm:mt-8 bg-card py-4 rounded-xl shadow-sm border border-border container max-w-7xl mx-auto px-6">
+      <header className=" w-[98%] sm:w-full flex flex-wrap justify-between items-center gap-2 mt-1 sm:mt-8 bg-card py-2 sm:py-4 rounded-xl shadow-sm border border-border container max-w-7xl mx-auto px-6">
         <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-max flex-shrink-0">
-          {/* Logo */}
           <span className="inline-flex rounded-full bg-primary/10 p-2 mr-2">
             <Link to="/">
               <Eye
@@ -35,7 +28,6 @@ const Header: FC = () => {
               />
             </Link>
           </span>
-          {/* Title and Subtitle */}
           <div className="flex flex-col">
             <Link to="/">
               <h1 className="flex items-center gap-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
@@ -48,34 +40,20 @@ const Header: FC = () => {
           </div>
           {/* Mobile-only Refresh Button */}
           <Button
-            onClick={refreshArticleData}
+            onClick={handleRefresh}
             className="bg-primary text-primary-foreground hover:bg-primary/80 transition flex sm:hidden ml-auto"
-            disabled={isLoading}
+            disabled={!lastRefreshed}
           >
             <RefreshCw
-              className={`h-4 w-4 mr-2 ${isLoading ? "animate-spin" : ""}`}
+              className={`h-4 w-4 mr-2 ${!lastRefreshed ? "animate-spin" : ""}`}
             />
             রিফ্রেশ
           </Button>
         </div>
 
         <div className="hidden sm:flex items-center gap-4 flex-wrap">
-          <div>
-            {/* <Select value={language} onValueChange={(val) => setLanguage(val)}>
-              <SelectTrigger className="w-[120px] bg-background border">
-                <SelectValue placeholder="ভাষা নির্বাচন করুন" />
-              </SelectTrigger>
-              <SelectContent>
-                {LANGUAGES?.map((lang) => (
-                  <SelectItem key={lang.value} value={lang.value}>
-                    {lang.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select> */}
-          </div>
           {lastRefreshed && (
-            <p className="text-xs text-muted-foreground ">
+            <p className="text-xs sm:text-base text-muted-foreground ">
               সর্বশেষ আপডেট{" "}
               <span className="font-medium">{`${lastRefreshed.toLocaleTimeString(
                 [],
@@ -84,12 +62,12 @@ const Header: FC = () => {
             </p>
           )}
           <Button
-            onClick={refreshArticleData}
+            onClick={handleRefresh}
             className="bg-primary text-primary-foreground hover:bg-primary/80 transition"
-            disabled={isLoading}
+            disabled={!lastRefreshed}
           >
             <RefreshCw
-              className={`h-4 w-4 mr-2 ${isLoading ? "animate-spin" : ""}`}
+              className={`h-4 w-4 mr-2 ${!lastRefreshed ? "animate-spin" : ""}`}
             />
             রিফ্রেশ
           </Button>
