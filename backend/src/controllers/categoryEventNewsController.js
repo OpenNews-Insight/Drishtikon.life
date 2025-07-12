@@ -6,41 +6,32 @@ exports.getCategoryEventNews = async (req, res) => {
   try {
     const { category } = req.params;
     const { page = 1, page_size = 10 } = req.query;
-
     const skip = (parseInt(page) - 1) * parseInt(page_size);
 
-    // 1. Fetch paginated results
-    const pipeline = [];
-    if (category.toLowerCase() !== "all") {
-      pipeline.push({ $match: { category: category } });
-    }
-    // Only include docs where info exists, is not null, and is not empty
-    pipeline.push({
-      $match: {
-        info: { $exists: true, $ne: null },
-        $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
+    const baseMatch = {
+      category: category,
+      info: { $exists: true, $ne: null },
+      $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
+    };
+
+    const pipeline = [
+      { $match: baseMatch },
+
+      {
+        $sort: {
+          last_updated: -1,
+          "info.bias_summary": -1,
+          "info.total_sources": -1,
+        },
       },
-    });
-    pipeline.push({ $sort: { last_updated: -1 } });
-    pipeline.push({ $skip: skip });
-    pipeline.push({ $limit: parseInt(page_size) });
+      { $skip: skip },
+      { $limit: parseInt(page_size) },
+    ];
 
-    const newsEvents = await NewsModel.aggregate(pipeline);
+    const paginatedResults = await NewsModel.aggregate(pipeline);
 
-    // 2. Get total count for pagination
-    const countPipeline = [];
-    countPipeline.push({ $match: { category: category } });
-    countPipeline.push({
-      $match: {
-        info: { $exists: true, $ne: null },
-      },
-    });
-    countPipeline.push({ $count: "total" });
+    const totalCount = await NewsModel.countDocuments(baseMatch);
 
-    const countResult = await NewsModel.aggregate(countPipeline);
-    const totalCount = countResult.length > 0 ? countResult[0].total : 0;
-
-    // 3. Pagination URLs
     const baseUrl = `${req.protocol}://${req.get("host")}${req.baseUrl}${
       req.path
     }`;
@@ -59,12 +50,12 @@ exports.getCategoryEventNews = async (req, res) => {
         ? `${baseUrl}?page=${currentPage - 1}&page_size=${itemsPerPage}`
         : null;
 
-    // 5. Build response
+    // Build response
     const response = {
       count: totalCount,
       next: nextPage,
       previous: prevPage,
-      results: newsEvents,
+      results: paginatedResults,
     };
 
     res.status(200).json(response);
@@ -127,30 +118,16 @@ exports.getFeaturedNews = async (req, res) => {
     const categories = ["বাংলাদেশ", "বিশ্ব", "ব্যবসায়", "খেলাধূলা", "বিনোদন"];
 
     const featuredPromises = categories.map(async (category) => {
-      // 1. Find the latest last_updated timestamp for this category
+      // Find the latest article with a bias summary
       const latestArticle = await NewsModel.findOne({
         category,
         "info.bias_summary": { $exists: true, $ne: null },
         $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
       })
-        .sort({ last_updated: -1 })
+        .sort({ last_updated: -1, "info.total_sources": -1 })
         .lean();
 
-      if (!latestArticle) return { category, article: null };
-
-      const latestTimestamp = latestArticle.last_updated;
-
-      // 2. Among articles with this timestamp, find the most popular
-      const mostPopularArticle = await NewsModel.findOne({
-        category,
-        last_updated: latestTimestamp,
-        "info.bias_summary": { $exists: true, $ne: null },
-        $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
-      })
-        .sort({ "info.total_sources": -1 })
-        .lean();
-
-      return { category, article: mostPopularArticle || null };
+      return { category, article: latestArticle || null };
     });
 
     const results = await Promise.all(featuredPromises);
@@ -167,7 +144,6 @@ exports.getFeaturedNews = async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
-    console.error("Error fetching featured news:", error);
     res.status(500).json({
       success: false,
       error: error.message,
