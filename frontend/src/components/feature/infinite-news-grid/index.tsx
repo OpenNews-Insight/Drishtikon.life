@@ -8,19 +8,19 @@ const InfiniteNewsGrid: FC<IInfiniteNewsGridProps> = ({
   newsArticle,
   hasMoreArticle,
   loadMoreArticle,
-  activeCategory,
+  category,
   gridContainerRef,
 }) => {
   const loadMoreRef = useRef(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
-  const prevCategoryRef = useRef<string | undefined>(activeCategory);
+  const prevCategoryRef = useRef<string | undefined>(category);
 
   useEffect(() => {
-    if (prevCategoryRef.current !== activeCategory) {
+    if (prevCategoryRef.current !== category) {
       window.scrollTo({ top: 0, behavior: "smooth" });
-      prevCategoryRef.current = activeCategory;
+      prevCategoryRef.current = category;
     }
-  }, [activeCategory]);
+  }, [category]);
 
   useEffect(() => {
     if (observerRef.current) {
@@ -47,7 +47,7 @@ const InfiniteNewsGrid: FC<IInfiniteNewsGridProps> = ({
         observerRef.current.disconnect();
       }
     };
-  }, [hasMoreArticle, isLoading, loadMoreArticle, activeCategory]);
+  }, [hasMoreArticle, isLoading, loadMoreArticle, category]);
 
   return (
     <div ref={gridContainerRef} className="w-full max-w-7xl mx-auto pb-8">
@@ -56,7 +56,7 @@ const InfiniteNewsGrid: FC<IInfiniteNewsGridProps> = ({
           <NewsCardSmall
             key={article._id || idx}
             newsArticle={article}
-            activeCategory={activeCategory}
+            category={category}
           />
         ))}
       </div>

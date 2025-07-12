@@ -74,7 +74,7 @@ const HomeTopSection: FC = () => {
             <NewsCard
               newsArticle={featuredNewsArticles["খেলাধূলা"][0]}
               showImage={true}
-              activeCategory={"খেলাধূলা"}
+              category={"খেলাধূলা"}
             />
           )}
         </div>
@@ -84,7 +84,7 @@ const HomeTopSection: FC = () => {
             <NewsCard
               newsArticle={featuredNewsArticles["বিনোদন"][0]}
               showImage={true}
-              activeCategory={"বিনোদন"}
+              category={"বিনোদন"}
             />
           )}
         </div>

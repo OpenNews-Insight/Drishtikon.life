@@ -75,7 +75,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
             <NewsCard
               newsArticle={newsArticle[0]}
               isFeaturedCard={true}
-              activeCategory={category}
+              category={category}
             />
           )}
         </div>
@@ -88,7 +88,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[1] && (
-            <NewsCard newsArticle={newsArticle[1]} activeCategory={category} />
+            <NewsCard newsArticle={newsArticle[1]} category={category} />
           )}
         </div>
         {/* First column: third item (below the second, spans 5 columns) */}
@@ -100,7 +100,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[2] && (
-            <NewsCard newsArticle={newsArticle[2]} activeCategory={category} />
+            <NewsCard newsArticle={newsArticle[2]} category={category} />
           )}
         </div>
 
@@ -113,7 +113,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[3] && (
-            <NewsCard newsArticle={newsArticle[3]} activeCategory={category} />
+            <NewsCard newsArticle={newsArticle[3]} category={category} />
           )}
         </div>
         <div
@@ -124,7 +124,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[4] && (
-            <NewsCard newsArticle={newsArticle[4]} activeCategory={category} />
+            <NewsCard newsArticle={newsArticle[4]} category={category} />
           )}
         </div>
         <div
@@ -135,7 +135,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[5] && (
-            <NewsCard newsArticle={newsArticle[5]} activeCategory={category} />
+            <NewsCard newsArticle={newsArticle[5]} category={category} />
           )}
         </div>
         <div
@@ -146,7 +146,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[6] && (
-            <NewsCard newsArticle={newsArticle[6]} activeCategory={category} />
+            <NewsCard newsArticle={newsArticle[6]} category={category} />
           )}
         </div>
 
@@ -159,7 +159,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[7] && (
-            <NewsCard newsArticle={newsArticle[7]} activeCategory={category} />
+            <NewsCard newsArticle={newsArticle[7]} category={category} />
           )}
         </div>
         <div
@@ -170,7 +170,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[8] && (
-            <NewsCard newsArticle={newsArticle[8]} activeCategory={category} />
+            <NewsCard newsArticle={newsArticle[8]} category={category} />
           )}
         </div>
         <div
@@ -181,7 +181,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[9] && (
-            <NewsCard newsArticle={newsArticle[9]} activeCategory={category} />
+            <NewsCard newsArticle={newsArticle[9]} category={category} />
           )}
         </div>
         <div
@@ -192,7 +192,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[10] && (
-            <NewsCard newsArticle={newsArticle[10]} activeCategory={category} />
+            <NewsCard newsArticle={newsArticle[10]} category={category} />
           )}
         </div>
       </div>

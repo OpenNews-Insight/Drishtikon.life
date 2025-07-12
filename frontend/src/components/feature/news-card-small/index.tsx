@@ -7,13 +7,9 @@ import { useNavigate } from "react-router-dom";
 import { categoryColors, categoryLabels, cn, slugify } from "@/utils";
 import BiasMeter from "../Bias/bias-meter";
 
-const NewsCardSmall: FC<INewsCardSmallProps> = ({
-  newsArticle,
-  activeCategory,
-}) => {
+const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle, category }) => {
   const navigate = useNavigate();
-  const { title, info, category, _id, last_updated, article_image } =
-    newsArticle;
+  const { title, info, _id, last_updated, article_image } = newsArticle;
 
   const summery = info?.source_summary?.replace(/-/g, "");
 
@@ -69,7 +65,7 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({
                 </p>
               )}
 
-              {activeCategory !== "খেলাধূলা" && activeCategory !== "বিনোদন" && (
+              {category !== "খেলাধূলা" && category !== "বিনোদন" && (
                 <>
                   <BarChart className="h-4 w-4 text-primary" />
                   <span className="text-lg font-semibold text-foreground">

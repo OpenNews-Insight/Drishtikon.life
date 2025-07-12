@@ -20,13 +20,11 @@ import BiasMeter from "../Bias/bias-meter";
 const NewsCard: FC<INewsCardProps> = ({
   newsArticle,
   isFeaturedCard,
-  showImage,
   showSummary,
-  activeCategory,
+  category,
 }) => {
   const navigate = useNavigate();
-  const { title, category, _id, info, last_updated, article_image } =
-    newsArticle;
+  const { title, _id, info, last_updated, article_image } = newsArticle;
 
   const summery = info?.source_summary?.replace(/-/g, "");
 
@@ -100,7 +98,7 @@ const NewsCard: FC<INewsCardProps> = ({
             {summery}
           </p>
         )}
-        {activeCategory !== "খেলাধূলা" && activeCategory !== "বিনোদন" && (
+        {category !== "খেলাধূলা" && category !== "বিনোদন" && (
           <>
             <h1 className="text-lg font-semibold mb-2 text-foreground">
               পক্ষপাত

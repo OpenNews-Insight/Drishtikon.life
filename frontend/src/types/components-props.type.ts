@@ -17,7 +17,7 @@ export interface ISentimentMeterProps {
 }
 export interface INewsCardSmallProps {
   newsArticle: INewsArticle;
-  activeCategory?: TTopicCategory;
+  category?: TTopicCategory;
 }
 export interface INewsCardProps {
   newsArticle: INewsArticle;
@@ -25,14 +25,14 @@ export interface INewsCardProps {
   showImage?: boolean;
   showSummary?: boolean;
   language?: string;
-  activeCategory?: TTopicCategory;
+  category?: TTopicCategory;
 }
 
 export interface ICategoryNewsGridProps {
   newsArticle: INewsArticle[];
   isFeaturedCard?: boolean;
   hideSeeMore?: boolean;
-  activeCategory?: TTopicCategory;
+  category?: TTopicCategory;
 }
 
 export interface IHomePageCategoryNewsGridProps {
@@ -44,7 +44,7 @@ export interface IInfiniteNewsGridProps {
   hasMoreArticle: boolean;
   loadMoreArticle: () => void;
   isLoading: boolean;
-  activeCategory: TTopicCategory;
+  category: TTopicCategory;
   gridContainerRef?: React.RefObject<HTMLDivElement>;
 }
 export interface IArticleLeftSideLayoutProps {

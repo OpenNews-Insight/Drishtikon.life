@@ -7,7 +7,7 @@ import NewsCard from "@/components/feature/news-card";
 const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   newsArticle,
   hideSeeMore,
-  activeCategory,
+  category,
 }) => {
   if (!newsArticle?.[0]) return <CategoryNewsGridSkeleton hideSeeMore={true} />;
   return (
@@ -46,7 +46,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
             <NewsCard
               newsArticle={newsArticle[0]}
               isFeaturedCard={true}
-              activeCategory={activeCategory}
+              category={category}
             />
           )}
         </div>
@@ -59,10 +59,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[1] && (
-            <NewsCard
-              newsArticle={newsArticle[1]}
-              activeCategory={activeCategory}
-            />
+            <NewsCard newsArticle={newsArticle[1]} category={category} />
           )}
         </div>
         {/* First column: third item (below the second, spans 5 columns) */}
@@ -74,10 +71,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[2] && (
-            <NewsCard
-              newsArticle={newsArticle[2]}
-              activeCategory={activeCategory}
-            />
+            <NewsCard newsArticle={newsArticle[2]} category={category} />
           )}
         </div>
 
@@ -90,10 +84,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[3] && (
-            <NewsCard
-              newsArticle={newsArticle[3]}
-              activeCategory={activeCategory}
-            />
+            <NewsCard newsArticle={newsArticle[3]} category={category} />
           )}
         </div>
         <div
@@ -104,10 +95,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[4] && (
-            <NewsCard
-              newsArticle={newsArticle[4]}
-              activeCategory={activeCategory}
-            />
+            <NewsCard newsArticle={newsArticle[4]} category={category} />
           )}
         </div>
         <div
@@ -118,10 +106,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[5] && (
-            <NewsCard
-              newsArticle={newsArticle[5]}
-              activeCategory={activeCategory}
-            />
+            <NewsCard newsArticle={newsArticle[5]} category={category} />
           )}
         </div>
         <div
@@ -132,10 +117,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[6] && (
-            <NewsCard
-              newsArticle={newsArticle[6]}
-              activeCategory={activeCategory}
-            />
+            <NewsCard newsArticle={newsArticle[6]} category={category} />
           )}
         </div>
 
@@ -148,10 +130,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[7] && (
-            <NewsCard
-              newsArticle={newsArticle[7]}
-              activeCategory={activeCategory}
-            />
+            <NewsCard newsArticle={newsArticle[7]} category={category} />
           )}
         </div>
         <div
@@ -162,10 +141,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[8] && (
-            <NewsCard
-              newsArticle={newsArticle[8]}
-              activeCategory={activeCategory}
-            />
+            <NewsCard newsArticle={newsArticle[8]} category={category} />
           )}
         </div>
         <div
@@ -176,10 +152,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[9] && (
-            <NewsCard
-              newsArticle={newsArticle[9]}
-              activeCategory={activeCategory}
-            />
+            <NewsCard newsArticle={newsArticle[9]} category={category} />
           )}
         </div>
         <div
@@ -190,10 +163,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   "
         >
           {newsArticle?.[10] && (
-            <NewsCard
-              newsArticle={newsArticle[10]}
-              activeCategory={activeCategory}
-            />
+            <NewsCard newsArticle={newsArticle[10]} category={category} />
           )}
         </div>
       </div>

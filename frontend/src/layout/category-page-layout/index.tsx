@@ -68,7 +68,7 @@ const CategoryPageLayout: FC = () => {
       <CategoryNewsGrid
         newsArticle={newsArticle}
         hideSeeMore={true}
-        activeCategory={category}
+        category={category}
       />
 
       {isLoading ? (
@@ -79,7 +79,7 @@ const CategoryPageLayout: FC = () => {
           hasMoreArticle={hasMoreArticle}
           loadMoreArticle={loadMoreArticle}
           isLoading={isLoading}
-          activeCategory={category}
+          category={category}
           gridContainerRef={gridContainerRef}
         />
       )}
