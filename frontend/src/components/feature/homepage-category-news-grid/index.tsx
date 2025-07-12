@@ -76,6 +76,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
               newsArticle={newsArticle[0]}
               isFeaturedCard={true}
               category={category}
+              showImage={true}
             />
           )}
         </div>

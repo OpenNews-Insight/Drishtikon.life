@@ -47,6 +47,7 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
               newsArticle={newsArticle[0]}
               isFeaturedCard={true}
               category={category}
+              showImage={true}
             />
           )}
         </div>

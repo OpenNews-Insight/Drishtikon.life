@@ -6,6 +6,7 @@ import { BarChart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { categoryColors, categoryLabels, cn, slugify } from "@/utils";
 import BiasMeter from "../Bias/bias-meter";
+import ProxiedImage from "../proxied-image;";
 
 const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle, category }) => {
   const navigate = useNavigate();
@@ -80,16 +81,15 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle, category }) => {
           </CardContent>
         </div>
       </div>
-      {/* {article_image && (
+      {article_image && (
         <div className="me-5 h-[150px] w-[150px]">
-          <img
+          <ProxiedImage
             src={article_image}
             alt={title}
             className="h-[150px] w-[150px] rounded-2xl"
-            draggable={false}
           />
         </div>
-      )} */}
+      )}
     </Card>
   );
 };

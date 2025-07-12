@@ -14,9 +14,11 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 const categoryEventNewsRoutes = require("./routes/categoryEventNews");
+const imageRoutes = require("./routes/image");
 
 // Use routes
 app.use("/api", categoryEventNewsRoutes);
+app.use("/api", imageRoutes);
 
 // and start server
 const startServer = async () => {

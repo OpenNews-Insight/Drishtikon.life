@@ -16,12 +16,14 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import BiasMeter from "../Bias/bias-meter";
+import ProxiedImage from "../proxied-image;";
 
 const NewsCard: FC<INewsCardProps> = ({
   newsArticle,
   isFeaturedCard,
   showSummary,
   category,
+  showImage,
 }) => {
   const navigate = useNavigate();
   const { title, _id, info, last_updated, article_image } = newsArticle;
@@ -59,16 +61,15 @@ const NewsCard: FC<INewsCardProps> = ({
         (e.key === "Enter" || e.key === " ") && handleCardClick()
       }
     >
-      {/* {article_image && (showImage || isFeaturedCard) && (
+      {article_image && (showImage || isFeaturedCard) && (
         <div className="w-full">
-          <img
+          <ProxiedImage
             src={article_image}
             alt={title}
             className="w-full object-cover object-center select-none aspect-video"
-            draggable={false}
           />
         </div>
-      )} */}
+      )}
 
       <CardHeader className="pb-2">
         <div className="flex justify-between items-start mb-2">
