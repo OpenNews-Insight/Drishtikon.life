@@ -5,12 +5,7 @@ const NewsModel = getModelForCollection("google_news_events");
 exports.getCategoryEventNews = async (req, res) => {
   try {
     const { category } = req.params;
-    const {
-      page = 1,
-      page_size = 10,
-      is_grouped_data = "false",
-      group_data_size = 10,
-    } = req.query;
+    const { page = 1, page_size = 10 } = req.query;
 
     const skip = (parseInt(page) - 1) * parseInt(page_size);
 
@@ -34,9 +29,7 @@ exports.getCategoryEventNews = async (req, res) => {
 
     // 2. Get total count for pagination
     const countPipeline = [];
-    if (category.toLowerCase() !== "all") {
-      countPipeline.push({ $match: { category: category } });
-    }
+    countPipeline.push({ $match: { category: category } });
     countPipeline.push({
       $match: {
         info: { $exists: true, $ne: null },
@@ -58,53 +51,13 @@ exports.getCategoryEventNews = async (req, res) => {
 
     const nextPage =
       currentPage < totalPages
-        ? `${baseUrl}?page=${
-            currentPage + 1
-          }&page_size=${itemsPerPage}&is_grouped_data=${is_grouped_data}&group_data_size=${group_data_size}`
+        ? `${baseUrl}?page=${currentPage + 1}&page_size=${itemsPerPage}`
         : null;
 
     const prevPage =
       currentPage > 1
-        ? `${baseUrl}?page=${
-            currentPage - 1
-          }&page_size=${itemsPerPage}&is_grouped_data=${is_grouped_data}&group_data_size=${group_data_size}`
+        ? `${baseUrl}?page=${currentPage - 1}&page_size=${itemsPerPage}`
         : null;
-
-    // 4. Fetch grouped data independently if requested and category is "all"
-    let groupedResults = null;
-    if (is_grouped_data === "true" || is_grouped_data === true) {
-      const groupPipeline = [
-        // Only include docs where info exists, is not null, and is not empty
-        {
-          $match: {
-            info: { $exists: true, $ne: null },
-            $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
-          },
-        },
-        { $sort: { last_updated: -1 } },
-        {
-          $group: {
-            _id: "$category",
-            items: {
-              $firstN: { input: "$$ROOT", n: parseInt(group_data_size) },
-            },
-          },
-        },
-        {
-          $project: {
-            _id: 0,
-            category: "$_id",
-            items: { $slice: ["$items", parseInt(group_data_size)] },
-          },
-        },
-      ];
-      const groupedData = await NewsModel.aggregate(groupPipeline);
-
-      groupedResults = groupedData.reduce((acc, group) => {
-        acc[group.category] = group.items;
-        return acc;
-      }, {});
-    }
 
     // 5. Build response
     const response = {
@@ -112,7 +65,6 @@ exports.getCategoryEventNews = async (req, res) => {
       next: nextPage,
       previous: prevPage,
       results: newsEvents,
-      ...(groupedResults && { groupedResult: groupedResults }),
     };
 
     res.status(200).json(response);
