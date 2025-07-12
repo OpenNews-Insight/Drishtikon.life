@@ -127,28 +127,43 @@ exports.getFeaturedNews = async (req, res) => {
     const categories = ["বাংলাদেশ", "বিশ্ব", "ব্যবসায়", "খেলাধূলা", "বিনোদন"];
 
     const featuredPromises = categories.map(async (category) => {
-      const article = await NewsModel.findOne({
+      // 1. Find the latest last_updated timestamp for this category
+      const latestArticle = await NewsModel.findOne({
         category,
-        info: { $exists: true, $ne: null },
+        "info.bias_summary": { $exists: true, $ne: null },
         $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
       })
         .sort({ last_updated: -1 })
         .lean();
-      return { category, article };
+
+      if (!latestArticle) return { category, article: null };
+
+      const latestTimestamp = latestArticle.last_updated;
+
+      // 2. Among articles with this timestamp, find the most popular
+      const mostPopularArticle = await NewsModel.findOne({
+        category,
+        last_updated: latestTimestamp,
+        "info.bias_summary": { $exists: true, $ne: null },
+        $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
+      })
+        .sort({ "info.total_sources": -1 })
+        .lean();
+
+      return { category, article: mostPopularArticle || null };
     });
 
     const results = await Promise.all(featuredPromises);
 
+    // Group results: each category has an array with a single article (or empty if none)
     const grouped = results.reduce((acc, { category, article }) => {
-      if (article) {
-        acc[category] = [article];
-      }
+      acc[category] = article ? [article] : [];
       return acc;
     }, {});
 
     res.status(200).json({
       success: true,
-      data: grouped,
+      results: grouped,
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
@@ -156,7 +171,7 @@ exports.getFeaturedNews = async (req, res) => {
     res.status(500).json({
       success: false,
       error: error.message,
-      data: {},
+      results: {},
     });
   }
 };

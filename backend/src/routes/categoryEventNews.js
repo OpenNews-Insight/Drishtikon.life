@@ -6,7 +6,7 @@ const {
   getFeaturedNews,
 } = require("../controllers/categoryEventNewsController");
 const { validateHttpMethod } = require("../middlewares/auth");
-router.get("/featured", getFeaturedNews);
+router.get("/featured-article", getFeaturedNews);
 
 router.get(
   "/:category/article",
