@@ -67,3 +67,6 @@ export const toBengaliNumber = (num: number) => {
     .map((digit) => (/\d/.test(digit) ? bengaliDigits[parseInt(digit)] : digit))
     .join("");
 };
+
+// Export domain utilities
+export * from "./domain-utils";

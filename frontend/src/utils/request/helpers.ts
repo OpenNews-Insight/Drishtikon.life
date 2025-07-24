@@ -6,6 +6,21 @@ import {
   RequestConfig,
 } from "@/types";
 import axios, { AxiosError, AxiosResponse } from "axios";
+import { getDomainConfig } from "@/utils/shared";
+
+// Function to detect current domain and return appropriate API base URL
+const getDynamicBaseUrl = (): string => {
+  // Check if we're in browser environment
+  if (typeof window === 'undefined') {
+    return "http://localhost:3031";
+  }
+
+  // Use domain config to get the appropriate API URL
+  const domainConfig = getDomainConfig();
+  
+  // Return the configured API URL or fallback to constructing one
+  return domainConfig.apiUrl ?? `${window.location.protocol}//${window.location.hostname}/server`;
+};
 
 export const getInstanceBaseUrl = (
   type?: InstanceModel,
@@ -18,9 +33,7 @@ export const getInstanceBaseUrl = (
       baseURL = customBaseUrl;
       break;
     default:
-      baseURL = `${
-        import.meta.env.VITE_APP_BASE_URL ?? "http://localhost:3031"
-      }/api`;
+      baseURL = `${getDynamicBaseUrl()}/api`;
       break;
   }
 
@@ -134,6 +147,7 @@ const apiService = async <Model = any, ErrorModel = any>(
 export {
   apiService,
   createRequestUrl,
+  getDynamicBaseUrl,
   type InstanceModel,
   type ApiDataType,
   type RequestConfig,
