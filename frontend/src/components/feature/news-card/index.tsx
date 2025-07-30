@@ -94,7 +94,7 @@ const NewsCard: FC<INewsCardProps> = ({
           <p
             className={cn(
               "text-foreground text-sm leading-relaxed line-clamp-2",
-              showSummary && "line-clamp-4"
+              isFeaturedCard && "line-clamp-6"
             )}
           >
             {summery}

@@ -7,11 +7,13 @@ exports.getCategoryEventNews = async (req, res) => {
     const { category } = req.params;
     const { page = 1, page_size = 10 } = req.query;
     const skip = (parseInt(page) - 1) * parseInt(page_size);
+    const nextDate = new Date("2025-07-06T00:00:00.000Z");
 
     const baseMatch = {
       category: category,
-      info: { $exists: true, $ne: null },
+      "info.bias_summary": { $exists: true, $ne: null },
       $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
+      last_updated: { $lt: nextDate },
     };
 
     const pipeline = [
@@ -116,6 +118,7 @@ exports.getNewsArticleById = async (req, res) => {
 exports.getFeaturedNews = async (req, res) => {
   try {
     const categories = ["বাংলাদেশ", "বিশ্ব", "ব্যবসায়", "খেলাধূলা", "বিনোদন"];
+    const nextDate = new Date("2025-07-05T00:00:00.000Z");
 
     const featuredPromises = categories.map(async (category) => {
       // Find the latest article with a bias summary
@@ -123,8 +126,9 @@ exports.getFeaturedNews = async (req, res) => {
         category,
         "info.bias_summary": { $exists: true, $ne: null },
         $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
+        last_updated: { $lt: nextDate },
       })
-        .sort({ last_updated: -1, "info.total_sources": -1 })
+        .sort()
         .lean();
 
       return { category, article: latestArticle || null };

@@ -33,11 +33,11 @@ const AnalysisFollowupPanel: FC<AnalysisFollowupPanelProps> = ({
   }, [panelMode, panelOpen, setPanelOpen]);
 
   useEffect(() => {
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = panelOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [panelMode]);
+  }, [panelOpen]);
 
   const closePanel = useCallback(() => {
     setPanelOpen(false);
