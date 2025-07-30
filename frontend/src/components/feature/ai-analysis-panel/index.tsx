@@ -25,20 +25,6 @@ const AnalysisFollowupPanel: FC<AnalysisFollowupPanelProps> = ({
   const scrollWrapperRef = useRef<HTMLDivElement | null>(null);
   const isMobile = useIsMobile();
 
-  useEffect(() => {
-    if (panelMode === "closed" && panelOpen) {
-      setPanelOpen(false);
-      setPanelMode("docked");
-    }
-  }, [panelMode, panelOpen, setPanelOpen]);
-
-  useEffect(() => {
-    document.body.style.overflow = panelOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [panelOpen]);
-
   const closePanel = useCallback(() => {
     setPanelOpen(false);
     setPanelMode("docked");
@@ -80,6 +66,20 @@ const AnalysisFollowupPanel: FC<AnalysisFollowupPanelProps> = ({
     },
     [messages.length, onSend, setInput]
   );
+
+  useEffect(() => {
+    if (panelMode === "closed" && panelOpen) {
+      setPanelOpen(false);
+      setPanelMode("docked");
+    }
+  }, [panelMode, panelOpen, setPanelOpen]);
+
+  useEffect(() => {
+    document.body.style.overflow = panelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [panelOpen]);
 
   const panelContent = (
     <div className="flex flex-col h-full min-h-0">

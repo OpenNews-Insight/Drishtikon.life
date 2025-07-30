@@ -27,52 +27,6 @@ const AnalysisFollowup: FC<INewsArticleFollowupProps> = ({ newsArticle }) => {
   const [input, setInput] = useState<string>("");
   const [inputFocused, setInputFocused] = useState<boolean>(false);
 
-  useEffect(() => {
-    setAnimKey((key) => key + 1);
-    setShowInputBar(false);
-    setAnimateOut(false);
-    const timeoutId = setTimeout(() => setShowInputBar(true), 50);
-
-    return () => {
-      clearTimeout(timeoutId);
-    };
-  }, []);
-
-  useEffect(() => {
-    setRelatedQuestions(newsArticle?.info?.recommendations || []);
-  }, [newsArticle]);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "/") {
-        e.preventDefault();
-        setPanelOpen((open) => !open);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown as any);
-    return () => window.removeEventListener("keydown", onKeyDown as any);
-  }, []);
-
-  useEffect(() => {
-    let timer: NodeJS.Timeout | undefined;
-    let animateTimeout: NodeJS.Timeout | undefined;
-
-    if (!inputFocused && showInputBar && !panelOpen) {
-      timer = setTimeout(() => {
-        setAnimateOut(true);
-        animateTimeout = setTimeout(() => {
-          setShowInputBar(false);
-          setAnimateOut(false);
-        }, 600);
-      }, 3000);
-    }
-
-    return () => {
-      if (timer) clearTimeout(timer);
-      if (animateTimeout) clearTimeout(animateTimeout);
-    };
-  }, [inputFocused, showInputBar, panelOpen]);
-
   const handleQuickSend = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!input.trim()) return;
@@ -137,6 +91,52 @@ Always maintain the tone and style of a reputable Bangladeshi newspaper journali
       returnAnswer(" Failed to generate answer. Please try again later.");
     }
   };
+
+  useEffect(() => {
+    setAnimKey((key) => key + 1);
+    setShowInputBar(false);
+    setAnimateOut(false);
+    const timeoutId = setTimeout(() => setShowInputBar(true), 50);
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, []);
+
+  useEffect(() => {
+    let timer: NodeJS.Timeout | undefined;
+    let animateTimeout: NodeJS.Timeout | undefined;
+
+    if (!inputFocused && showInputBar && !panelOpen) {
+      timer = setTimeout(() => {
+        setAnimateOut(true);
+        animateTimeout = setTimeout(() => {
+          setShowInputBar(false);
+          setAnimateOut(false);
+        }, 600);
+      }, 3000);
+    }
+
+    return () => {
+      if (timer) clearTimeout(timer);
+      if (animateTimeout) clearTimeout(animateTimeout);
+    };
+  }, [inputFocused, showInputBar, panelOpen]);
+
+  useEffect(() => {
+    setRelatedQuestions(newsArticle?.info?.recommendations || []);
+  }, [newsArticle]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "/") {
+        e.preventDefault();
+        setPanelOpen((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown as any);
+    return () => window.removeEventListener("keydown", onKeyDown as any);
+  }, []);
 
   return (
     <>

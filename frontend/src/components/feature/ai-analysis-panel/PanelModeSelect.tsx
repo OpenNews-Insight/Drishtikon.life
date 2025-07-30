@@ -1,4 +1,4 @@
-import React, { FC } from "react";
+import React, { FC, useMemo } from "react";
 import {
   Listbox,
   ListboxButton,
@@ -9,19 +9,28 @@ import { Sidebar, Maximize, Move, X, ChevronDown, Check } from "lucide-react";
 import { cn } from "@/utils";
 import { PanelMode, PanelModeSelectProps } from "@/types";
 
-const panelModes: PanelMode[] = [
-  { value: "docked", label: "Docked", icon: <Sidebar size={20} /> },
-  { value: "fullscreen", label: "Full Screen", icon: <Maximize size={20} /> },
-  { value: "floating", label: "Floating", icon: <Move size={20} /> },
-  { value: "closed", label: "Close", icon: <X size={20} /> },
-];
-
 const PanelModeSelect: FC<PanelModeSelectProps> = ({
   panelMode,
   setPanelMode,
 }) => {
-  const selected = panelModes.find((mode) => mode.value === panelMode);
+  const panelModes: PanelMode[] = useMemo(
+    () => [
+      { value: "docked", label: "Docked", icon: <Sidebar size={20} /> },
+      {
+        value: "fullscreen",
+        label: "Full Screen",
+        icon: <Maximize size={20} />,
+      },
+      { value: "floating", label: "Floating", icon: <Move size={20} /> },
+      { value: "closed", label: "Close", icon: <X size={20} /> },
+    ],
+    []
+  );
 
+  const selected = useMemo(
+    () => panelModes.find((mode) => mode.value === panelMode),
+    [panelMode]
+  );
   return (
     <Listbox value={panelMode} onChange={setPanelMode}>
       <div className="relative w-40">

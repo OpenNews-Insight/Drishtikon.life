@@ -1,12 +1,7 @@
 import { Info } from "lucide-react";
 import { cn, toBengaliNumber } from "@/utils";
 import { BIAS_COLORS } from "@/constant";
-import {
-  TBiasKey,
-  IBiasSummaryCategory,
-  INewsArticle,
-  CoverageDetailsProps,
-} from "@/types";
+import { TBiasKey, CoverageDetailsProps } from "@/types";
 import { FC } from "react";
 
 const biasLabels: Record<
