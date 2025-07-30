@@ -9,6 +9,7 @@ import ArticleLeftSideLayout from "@/components/feature/article-details/article-
 import ArticleRightSideLayout from "@/components/feature/article-details/article-right-side-layout";
 import ArticleLeftSideLayoutSkeleton from "@/components/skeleton-loader/ArticleLeftSideLayoutSkeleton";
 import NewsArticleFollowup from "@/components/feature/article-details/news-article-followup";
+import AnalysisFollowup from "@/components/feature/analysis-followup";
 
 const NewsArticleDetails: FC = () => {
   const query = new URLSearchParams(useLocation().search);
@@ -41,7 +42,7 @@ const NewsArticleDetails: FC = () => {
 
   if (!id) {
     return (
-      <div className="container w-full h-screen px-4">
+      <div className="container w-full h-screen px-4 relative">
         <div className="flex h-full flex-col items-center justify-start text-center">
           <EmptyPlaceHolder
             title="Article Details not found"
@@ -73,6 +74,7 @@ const NewsArticleDetails: FC = () => {
         </div>
       </main>
       <NewsArticleFollowup newsArticle={newsArticle} />
+      <AnalysisFollowup />
     </div>
   );
 };

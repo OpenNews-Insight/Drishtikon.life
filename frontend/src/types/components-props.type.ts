@@ -5,7 +5,8 @@ import {
   ISource,
   TTopicCategory,
 } from "@/types";
-import { ReactNode } from "react";
+
+import { TextareaHTMLAttributes, KeyboardEvent, ChangeEvent } from "react";
 
 export interface IEmptyPlaceHolderProps {
   title: string;
@@ -72,4 +73,23 @@ export interface NewsFollowupPanelProps {
   panelOpen: boolean;
   setPanelOpen: (open: boolean) => void;
   relatedQuestions?: string[];
+}
+export interface AutoResizeTextareaProps
+  extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  value: string;
+  onChange: (e: ChangeEvent<HTMLTextAreaElement>) => void;
+  onKeyDown?: (e: KeyboardEvent<HTMLTextAreaElement>) => void;
+  disabled?: boolean;
+  className?: string;
+}
+
+export interface FollowUpFormProps {
+  input: string;
+  setInput: (value: string) => void;
+  onSend: (input: string) => void;
+}
+
+export interface RelatedQuestionsProps {
+  relatedQuestions: string[];
+  onSend: (question: string) => void;
 }
