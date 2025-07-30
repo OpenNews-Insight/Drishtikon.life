@@ -6,60 +6,74 @@ import {
   POLITICAL_OPTIONS,
   SOCIAL_CULTURAL_OPTIONS,
 } from "@/constant";
-import { ISource } from "@/types";
+import { IBiasSummaryCategory, INewsArticle, ISource, TBiasKey } from "@/types";
 import { toBengaliNumber } from "@/utils";
 import BiasBar from "@/components/feature/Bias/bias-bar/index";
-interface DistributionItem {
-  label: string;
-  count: number;
-}
+import { FC } from "react";
 
-const BiasMeter: React.FC<{ sources: ISource[]; isFeaturedCard: boolean }> = ({
-  sources,
-  isFeaturedCard,
-}) => {
-  const total = sources?.length;
-  if (!total) return null;
+const BiasMeter: FC<{
+  newsArticle: INewsArticle;
+  isFeaturedCard: boolean;
+}> = ({ newsArticle, isFeaturedCard }) => {
+  const totalSources = newsArticle?.info?.total_sources;
+
+  if (!totalSources) return null;
+
+  const normalizeBiasKey = (
+    category: "political" | "geopolitical" | "socio_cultural",
+    key: TBiasKey
+  ): TBiasKey => {
+    if (key === "Unknown") {
+      if (category === "political") return "Centrist/Watchdog";
+      if (category === "geopolitical") return "Neutral/National Interest";
+      if (category === "socio_cultural") return "Moderate";
+    }
+    return key;
+  };
 
   const getDistribution = <T extends string>(
-    sources: ISource[],
-    category: "political" | "geopolitical" | "socio_cultural",
-    options: T[]
+    biasSummaryCategory: Partial<Record<T, IBiasSummaryCategory>>,
+    options: T[],
+    category: "political" | "geopolitical" | "socio_cultural"
   ): {
     distribution: { label: T; count: number }[];
-    untracked: number;
   } => {
     const counts: Record<string, number> = {};
-    let untracked = 0;
 
-    for (const source of sources) {
-      const value = source.bias_label?.[category];
-      if (value && options.includes(value as T)) {
-        counts[value] = (counts[value] || 0) + 1;
-      } else {
-        untracked++;
+    for (const key in biasSummaryCategory) {
+      const normalizedKey = normalizeBiasKey(category, key as TBiasKey);
+      if (options.includes(normalizedKey as T)) {
+        const count =
+          biasSummaryCategory[key]?.article_count ??
+          biasSummaryCategory[key]?.urls.length ??
+          0;
+        counts[normalizedKey] = (counts[normalizedKey] || 0) + count;
       }
     }
-
     const distribution = options.map((option) => ({
       label: option,
       count: counts[option] || 0,
     }));
 
-    return { distribution, untracked };
+    return { distribution };
   };
 
-  const political = getDistribution(sources, "political", POLITICAL_OPTIONS);
+  const political = getDistribution(
+    newsArticle?.info?.bias_summary?.political || {},
+    POLITICAL_OPTIONS,
+    "political"
+  );
+
   const geopolitical = getDistribution(
-    sources,
-    "geopolitical",
-    GEOPOLITICAL_OPTIONS
+    newsArticle?.info?.bias_summary?.geopolitical || {},
+    GEOPOLITICAL_OPTIONS,
+    "geopolitical"
   );
 
   const socioCultural = getDistribution(
-    sources,
-    "socio_cultural",
-    SOCIAL_CULTURAL_OPTIONS
+    newsArticle?.info?.bias_summary?.socio_cultural || {},
+    SOCIAL_CULTURAL_OPTIONS,
+    "socio_cultural"
   );
 
   const categories = [
@@ -78,19 +92,18 @@ const BiasMeter: React.FC<{ sources: ISource[]; isFeaturedCard: boolean }> = ({
 
   return (
     <div className="space-y-4 mb-4">
-      {categories.map(({ name, label, distribution, untracked }) => {
-        // Calculate total count
-        const total = distribution.reduce((sum, d) => sum + d.count, 0);
+      {categories.map(({ name, label, distribution }) => {
+        const totalSources = distribution.reduce((sum, d) => sum + d.count, 0);
 
-        // Find the max entry
         const maxEntry = distribution.reduce(
           (max, curr) => (curr.count > max.count ? curr : max),
-          distribution[0] // Initialize with first element instead of { count: -Infinity }
+          distribution[0]
         );
 
-        // Calculate max percentage
         const maxPercent =
-          total > 0 ? Number(((maxEntry.count / total) * 100).toFixed(1)) : 0;
+          totalSources > 0
+            ? Number(((maxEntry.count / totalSources) * 100).toFixed(1))
+            : 0;
 
         return (
           <div key={name}>
@@ -110,18 +123,14 @@ const BiasMeter: React.FC<{ sources: ISource[]; isFeaturedCard: boolean }> = ({
               {isFeaturedCard && (
                 <span>
                   {distribution
-                    .map(
+                    ?.filter((d) => d.count > 0)
+                    ?.map(
                       (d) =>
                         `${
                           BIAS_LABEL_BN[d.label] || d.label
                         }: ${toBengaliNumber(d.count)}`
                     )
                     .join(", ")}
-                  {untracked > 0 && (
-                    <span className="ml-2 text-gray-400">
-                      ({BIAS_LABEL_BN.untracked}: {toBengaliNumber(untracked)})
-                    </span>
-                  )}
                 </span>
               )}
             </div>

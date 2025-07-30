@@ -15,10 +15,7 @@ const DetailsBiasGrid = ({ newsArticle }) => {
               </div>
             </div>
             <div>
-              <BiasMeter
-                sources={newsArticle?.info?.sources}
-                isFeaturedCard={false}
-              />
+              <BiasMeter newsArticle={newsArticle} isFeaturedCard={false} />
             </div>
           </>
         )}

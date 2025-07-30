@@ -101,3 +101,7 @@ export interface AnalysisFollowupPanelProps {
   setPanelOpen: (open: boolean) => void;
   relatedQuestions?: string[];
 }
+
+export interface CoverageDetailsProps {
+  newsArticle: INewsArticle;
+}

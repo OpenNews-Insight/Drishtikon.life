@@ -24,7 +24,10 @@ const BiasSummerise: FC<IBiasSummeriseProps> = ({ summaryData }) => {
       { summary: string; urls: string[] }
     ][]
   )
-    .filter(([, val]) => val.summary && val.summary.trim() !== "")
+    .filter(
+      ([key, val]) =>
+        key !== "Unknown" && val.summary && val.summary.trim() !== ""
+    )
     .map(([key, val]) => ({
       key,
       label: BIAS_LABEL_BN[key as TBiasKey] || key,

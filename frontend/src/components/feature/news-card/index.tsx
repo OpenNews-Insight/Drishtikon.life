@@ -28,7 +28,7 @@ const NewsCard: FC<INewsCardProps> = ({
   const navigate = useNavigate();
   const { title, _id, info, last_updated, article_image } = newsArticle;
 
-  const summery = info?.source_summary?.replace(/-/g, "");
+  // const summery = info?.source_summary?.replace(/-/g, "");
 
   const handleCardClick = () => {
     const dateObj = new Date(last_updated);
@@ -90,7 +90,7 @@ const NewsCard: FC<INewsCardProps> = ({
       </CardHeader>
 
       <CardContent className="pb-1">
-        {summery && (
+        {/* {summery && (
           <p
             className={cn(
               "text-foreground text-sm leading-relaxed line-clamp-2",
@@ -99,7 +99,7 @@ const NewsCard: FC<INewsCardProps> = ({
           >
             {summery}
           </p>
-        )}
+        )} */}
         {category !== "খেলাধূলা" && category !== "বিনোদন" && (
           <>
             <h1 className="text-lg font-semibold mb-2 text-foreground">
@@ -107,7 +107,7 @@ const NewsCard: FC<INewsCardProps> = ({
             </h1>
             <div>
               <BiasMeter
-                sources={info?.sources}
+                newsArticle={newsArticle}
                 isFeaturedCard={isFeaturedCard}
               />
             </div>
@@ -131,13 +131,13 @@ const NewsCard: FC<INewsCardProps> = ({
                     🔗
                   </span>
                   <a
-                    href={source.url}
+                    href={source?.final_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-primary hover:underline flex-grow"
                   >
                     <span className="ml-1 text-foreground">
-                      {source.title ? source.title : source.url}
+                      {source.title ? source.title : source?.final_url}
                     </span>
                   </a>
                 </li>

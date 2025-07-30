@@ -12,7 +12,7 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle, category }) => {
   const navigate = useNavigate();
   const { title, info, _id, last_updated } = newsArticle;
 
-  const summery = info?.source_summary?.replace(/-/g, "");
+  // const summery = info?.source_summary?.replace(/-/g, "");
 
   const handleCardClick = () => {
     const dateObj = new Date(last_updated);
@@ -56,7 +56,7 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle, category }) => {
           </CardHeader>
           <CardContent className="pb-1 flex w-full justify-between items-center gap-4">
             <div>
-              {summery && (
+              {/* {summery && (
                 <p
                   className={cn(
                     "text-foreground text-sm leading-relaxed line-clamp-2"
@@ -64,7 +64,7 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle, category }) => {
                 >
                   {summery}
                 </p>
-              )}
+              )} */}
 
               {category !== "খেলাধূলা" && category !== "বিনোদন" && (
                 <>
@@ -73,7 +73,10 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle, category }) => {
                     পক্ষপাত
                   </span>
                   <div className="max-w-xs">
-                    <BiasMeter sources={info?.sources} isFeaturedCard={false} />
+                    <BiasMeter
+                      newsArticle={newsArticle}
+                      isFeaturedCard={false}
+                    />
                   </div>
                 </>
               )}

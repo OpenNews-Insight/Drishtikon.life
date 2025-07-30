@@ -209,7 +209,6 @@ Always maintain the tone and style of a reputable Bangladeshi newspaper journali
         >
           <motion.button
             onClick={() => setPanelOpen(true)}
-            title="সহায়ক খুলতে ব্যবহার করুন (Ctrl + /)"
             aria-label="এআই সহায়ক চ্যাট প্যানেল খুলুন"
             className={cn(
               "fixed z-[1000] bottom-5 right-5 flex items-center justify-center",

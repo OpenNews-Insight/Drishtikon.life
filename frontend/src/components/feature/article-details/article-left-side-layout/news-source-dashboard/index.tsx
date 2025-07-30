@@ -22,10 +22,33 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
     useState<TSpectrumKey>("political");
   const [activeTab, setActiveTab] = useState(0);
 
+  const normalizeBiasKey = (
+    category: "political" | "geopolitical" | "socio_cultural",
+    key: string
+  ): string => {
+    if (category === "political") {
+      const alVariants = ["Pro-Awami League", "Leans Awami League", "AL"];
+      const bnpVariants = ["Pro-BNP", "Leans BNP", "BNP"];
+
+      if (alVariants.includes(key)) return "AL";
+      if (bnpVariants.includes(key)) return "BNP";
+      return "Centrist/Watchdog";
+    }
+
+    if (key === "unknown") {
+      if (category === "geopolitical") return "Neutral/National Interest";
+      if (category === "socio_cultural") return "Moderate";
+    }
+    return key;
+  };
+
   const biasGroups = useMemo(() => {
     const groups: Record<string, ISource[]> = {};
     sources.forEach((src) => {
-      const key = src.bias_label?.[selectedCategory];
+      const rawKey = src.bias_label?.[selectedCategory];
+      const key = rawKey
+        ? normalizeBiasKey(selectedCategory, rawKey)
+        : undefined;
       if (key) {
         if (!groups[key]) groups[key] = [];
         groups[key].push(src);
@@ -35,12 +58,7 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
   }, [sources, selectedCategory]);
 
   const tabs = Object.entries(biasGroups)
-    .filter(
-      ([key, group]) =>
-        key &&
-        key !== "unknown" &&
-        group.some((src) => src.summary && src.summary.trim() !== "")
-    )
+    .filter(([key, group]) => key && key !== "unknown")
     .map(([key, group]) => ({
       key,
       label: BIAS_LABEL_BN[key as TBiasKey] || key,
@@ -129,7 +147,7 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
                   >
                     <div className="bg-white rounded-lg p-4 ">
                       <a
-                        href={src.url}
+                        href={src?.final_url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-blue-600 hover:underline"
@@ -148,19 +166,19 @@ const NewsSourceDashboard: FC<INewsSourceDashboardProps> = ({ sources }) => {
                             className="h-4 w-4 flex-shrink-0"
                           />
                           <a
-                            href={src.url}
+                            href={src?.final_url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-primary hover:underline  text-xs max-w-[270px] sm:max-w-[400px] lg:max-w-[600px] line-clamp-1 underline"
                           >
                             <span className="ml-1 text-foreground">
-                              {src.url}
+                              {src?.final_url}
                             </span>
                           </a>
                         </div>
                         <div className="mt-1.5 underline flex justify-end">
                           <a
-                            href={src.url}
+                            href={src?.final_url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-xs text-primary hover:underline font-medium whitespace-nowrap"

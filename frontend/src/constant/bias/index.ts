@@ -6,39 +6,65 @@ import {
   TBiasKey,
 } from "@/types";
 
-export const BIAS_COLORS: Record<TBiasKey | "untracked", string> = {
+export const BIAS_COLORS: Record<TBiasKey, string> = {
   AL: "#802727",
   BNP: "#204986",
-  Neutral: "#9ca3af",
-  India: "#a21caf",
-  AntiIndia: "#16a34a",
-  Islamic: "#0ea5e9",
-  Secular: "#f59e42",
-  untracked: "#e5e7eb",
+  "Centrist/Watchdog": "#9ca3af",
+  "Pro-India": "#a21caf",
+  "Anti-India": "#16a34a",
+  "Neutral/National Interest": "#9ca3af",
+  "Islamist/Conservative": "#0ea5e9",
+  "Secular/Liberal": "#f59e42",
+  Moderate: "#9ca3af",
+  Unknown: "#e5e7eb",
 };
 
-export const BIAS_LABEL_BN: Record<TBiasKey | "untracked", string> = {
+export const BIAS_LABEL_BN: Record<TBiasKey, string> = {
   AL: "আওয়ামী লীগ",
   BNP: "বিএনপি",
-  Neutral: "নিরপেক্ষ",
-  India: "ভারতপন্থী",
-  AntiIndia: "ভারতবিরোধী",
-  Secular: "ধর্মনিরপেক্ষ",
-  Islamic: "ইসলামপন্থী",
-  untracked: "অননুমেয়",
+  "Centrist/Watchdog": "নিরপেক্ষ",
+  "Pro-India": "ভারতপন্থী",
+  "Anti-India": "ভারতবিরোধী",
+  "Neutral/National Interest": "নিরপেক্ষ",
+  "Secular/Liberal": "ধর্মনিরপেক্ষ",
+  "Islamist/Conservative": "ইসলামপন্থী",
+  Moderate: "মধ্যপন্থী",
+  Unknown: "অননুমেয়",
 };
-export const POLITICAL_OPTIONS: TPoliticalBias[] = ["BNP", "Neutral", "AL"];
+
+
+// ['Centrist/Watchdog',
+//   'Leans Awami League',
+//   'Leans BNP',
+//   'Pro-Awami League',
+//   'Pro-BNP']   :Political
+
+// [ 'Anti-India', 'Neutral/National Interest', 'Pro-India' ]  geo Political
+
+// [ 'Islamist/Conservative', 'Moderate', 'Secular/Liberal' ]   
+
+
+
+
+
+
+export const POLITICAL_OPTIONS: TPoliticalBias[] = [
+  "BNP",
+  "Centrist/Watchdog",
+  "AL",
+];
 
 export const GEOPOLITICAL_OPTIONS: TGeopoliticalBias[] = [
-  "AntiIndia",
-  "Neutral",
-  "India",
+  "Anti-India",
+  "Neutral/National Interest",
+  "Pro-India",
 ];
 export const SOCIAL_CULTURAL_OPTIONS: TSocioCulturalBias[] = [
-  "Secular",
-  "Neutral",
-  "Islamic",
+  "Islamist/Conservative",
+  "Moderate",
+  "Secular/Liberal",
 ];
+
 export const CATEGORY_LABELS: Record<TSpectrumKey, string> = {
   political: "রাজনৈতিক",
   geopolitical: "ভৌগোলিক",
