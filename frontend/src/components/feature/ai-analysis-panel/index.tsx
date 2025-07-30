@@ -86,7 +86,8 @@ const AnalysisFollowupPanel: FC<AnalysisFollowupPanelProps> = ({
       <div
         className={cn(
           "sticky bg-background py-3 px-6 border-b border-border flex items-center justify-between top-0",
-          !activeQuestion && "justify-end"
+          !activeQuestion && "justify-end",
+          "panel-drag-handle"
         )}
         style={{ zIndex: 10 }}
       >
@@ -177,7 +178,6 @@ const AnalysisFollowupPanel: FC<AnalysisFollowupPanelProps> = ({
           minWidth={350}
           minHeight={300}
           bounds="window"
-          dragHandleClassName="panel-drag-handle"
           enableResizing={{
             top: true,
             right: true,
