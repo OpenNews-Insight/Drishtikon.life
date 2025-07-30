@@ -1,8 +1,8 @@
 import {
-  AnswerHistoryItem,
   IBiasSummary,
   INewsArticle,
   ISource,
+  PanelModeValue,
   TTopicCategory,
 } from "@/types";
 
@@ -66,14 +66,6 @@ export interface INewsArticleFollowupProps {
   newsArticle: INewsArticle;
 }
 
-export interface NewsFollowupPanelProps {
-  onSend: (query: string) => void;
-  answerHistory: AnswerHistoryItem[];
-  answerLoading: boolean;
-  panelOpen: boolean;
-  setPanelOpen: (open: boolean) => void;
-  relatedQuestions?: string[];
-}
 export interface AutoResizeTextareaProps
   extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   value: string;
@@ -92,4 +84,20 @@ export interface FollowUpFormProps {
 export interface RelatedQuestionsProps {
   relatedQuestions: string[];
   onSend: (question: string) => void;
+}
+
+export interface PanelModeSelectProps {
+  panelMode: PanelModeValue;
+  setPanelMode: (value: PanelModeValue) => void;
+}
+export interface AnalysisFollowupPanelProps {
+  input: string;
+  setInput: (input: string) => void;
+  onSend: (
+    query: string,
+    callback: (response: string, citations?: string[]) => void
+  ) => void;
+  panelOpen: boolean;
+  setPanelOpen: (open: boolean) => void;
+  relatedQuestions?: string[];
 }

@@ -1,12 +1,18 @@
-import React from "react";
-import { cn } from "../../../utils";
-import MarkDown from "../../ui/MarkDown";
-import { Lightbulb } from "lucide-react";
+import { FC } from "react";
 
-const MessagesList = ({ messages, messageRefs, panelMode }) => {
+import { Lightbulb } from "lucide-react";
+import { MessagesListProps } from "@/types";
+import { cn } from "@/utils";
+import MarkDown from "@/components/ui/MarkDown";
+
+const MessagesList: FC<MessagesListProps> = ({
+  messages,
+  messageRefs,
+  panelMode,
+}) => {
   return (
     <>
-      {messages.length === 0 ? (
+      {messages?.length === 0 ? (
         <div
           className={cn(
             "flex flex-col items-center justify-center",
@@ -20,10 +26,12 @@ const MessagesList = ({ messages, messageRefs, panelMode }) => {
           aria-live="polite"
         >
           <Lightbulb className="w-10 h-10 mb-3 text-yellow-400" />
-          <h3 className="text-lg font-semibold mb-1">No conversations yet</h3>
+          <h3 className="text-lg font-semibold mb-1">
+            কোনো কথোপকথন শুরু হয়নি
+          </h3>
           <p className="text-center text-sm opacity-70 max-w-xs">
-            Type a question about any asset, trend, or insight. Our AI assistant
-            will provide detailed answers and references.
+            আপনার যেকোনো সংবাদ, বিষয় বা প্রশ্ন বাংলায় লিখুন। আমাদের AI সহকারী
+            বিস্তারিত উত্তর এবং প্রাসঙ্গিক তথ্য দেবে।
           </p>
         </div>
       ) : (
@@ -31,7 +39,11 @@ const MessagesList = ({ messages, messageRefs, panelMode }) => {
           <div
             key={msg.id}
             className="mb-6"
-            ref={(el) => (messageRefs.current[idx] = el)}
+            ref={(el) => {
+              if (messageRefs.current) {
+                messageRefs.current[idx] = el;
+              }
+            }}
           >
             <div className="mb-2 text-right">
               <div
@@ -48,31 +60,31 @@ const MessagesList = ({ messages, messageRefs, panelMode }) => {
             <div className="text-left">
               <div
                 className={cn(
-                  "max-w-[90%] bg-inputColor border border-border px-4 py-3 rounded-xl",
+                  "max-w-[90%] bg-input border border-border px-4 py-3 rounded-xl",
                   "text-sm text-text-base",
                   panelMode === "fullscreen" && "max-w-6xl"
                 )}
               >
                 {msg.loading ? (
                   <div className="font-semibold animate-pulse flex justify-center items-center h-20">
-                    AI is thinking...
+                    এআই চিন্তা করছে...
                   </div>
                 ) : (
                   <MarkDown string={msg.answer} />
                 )}
               </div>
 
-              {msg.citations?.length > 0 && (
-                <div className="mt-4 border-t border-border pt-2 text-sm text-gray-600 dark:text-gray-400">
-                  <p className="font-semibold">References:</p>
-                  <ul className="list-decimal list-inside space-y-1">
+              {msg.citations && msg.citations.length > 0 && (
+                <div className="mt-4 border-t border-border pt-2 text-sm text-gray-600 dark:text-gray-400 px-6">
+                  <p className="font-semibold my-3">তথ্যসূত্র:</p>
+                  <ul className="list-disc list-outside space-y-1">
                     {msg.citations.map((citation, i) => (
                       <li key={i}>
                         <a
                           href={citation}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-primary underline hover:text-primary/80 transition break-words"
+                          className="text-primary underline hover:text-primary/80 transition break-words truncate line-clamp-1"
                         >
                           {citation}
                         </a>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback, FC } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Rnd } from "react-rnd";
 import { cn } from "../../../utils";
@@ -6,9 +6,10 @@ import PanelModeSelect from "./PanelModeSelect";
 import MessagesList from "./MessagesList";
 import RelatedQuestions from "./RelatedQuestions";
 import FollowUpForm from "./FollowUpForm";
-// import useIsMobile from "../../../hooks/useIsMobile";
+import { useIsMobile } from "@/hooks";
+import { AnalysisFollowupPanelProps, Message, PanelModeValue } from "@/types";
 
-const AnalysisFollowupPanel = ({
+const AnalysisFollowupPanel: FC<AnalysisFollowupPanelProps> = ({
   input,
   setInput,
   onSend,
@@ -16,12 +17,13 @@ const AnalysisFollowupPanel = ({
   setPanelOpen,
   relatedQuestions = [],
 }) => {
-  const [activeQuestion, setActiveQuestion] = useState("");
-  const [messages, setMessages] = useState([]);
-  const [panelMode, setPanelMode] = useState("docked");
-  const scrollWrapperRef = useRef(null);
-  const messageRefs = useRef([]);
-  const isMobile = false;
+  const [activeQuestion, setActiveQuestion] = useState<string>("");
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [panelMode, setPanelMode] = useState<PanelModeValue>("docked");
+
+  const messageRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const scrollWrapperRef = useRef<HTMLDivElement | null>(null);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     if (panelMode === "closed" && panelOpen) {
@@ -31,7 +33,7 @@ const AnalysisFollowupPanel = ({
   }, [panelMode, panelOpen, setPanelOpen]);
 
   useEffect(() => {
-    document.body.style.overflow = panelMode === "fullscreen" ? "hidden" : "";
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
     };
@@ -43,12 +45,13 @@ const AnalysisFollowupPanel = ({
   }, [setPanelOpen, setPanelMode]);
 
   const sendMessage = useCallback(
-    (query) => {
+    (query: string) => {
       if (!query.trim()) return;
+
       setInput("");
       setActiveQuestion(query);
 
-      const message = {
+      const message: Message = {
         id: Date.now(),
         aiSearchQuery: query,
         answer: "Loading...",
@@ -82,9 +85,8 @@ const AnalysisFollowupPanel = ({
     <div className="flex flex-col h-full min-h-0">
       <div
         className={cn(
-          "sticky bg-background py-3 px-6 border-b border-border flex items-center justify-between",
-          !activeQuestion && "justify-end",
-          panelMode === "floating" ? "top-0" : "top-[66px]"
+          "sticky bg-background py-3 px-6 border-b border-border flex items-center justify-between top-0",
+          !activeQuestion && "justify-end"
         )}
         style={{ zIndex: 10 }}
       >
@@ -123,7 +125,7 @@ const AnalysisFollowupPanel = ({
     return (
       <AnimatePresence>
         <motion.div
-          className="fixed top-[66px] left-1 bottom-0 right-1 bg-background/20 backdrop-blur-sm z-[1001]"
+          className="fixed top-0 left-1 bottom-0 right-1 bg-background/20 backdrop-blur-sm z-[1001]"
           onClick={closePanel}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -133,7 +135,7 @@ const AnalysisFollowupPanel = ({
 
         <motion.div
           key="ai-panel-fullscreen"
-          className="fixed top-[66px] left-1 bottom-0 right-1 bg-background text-foreground z-[1001] flex flex-col"
+          className="fixed top-0 left-1 bottom-0 right-1 bg-background text-foreground z-[1001] flex flex-col"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{
@@ -199,7 +201,7 @@ const AnalysisFollowupPanel = ({
       {panelOpen && panelMode === "docked" && (
         <>
           <motion.div
-            className="fixed inset-0 bg-background/20 backdrop-blur-sm z-[200]"
+            className="fixed inset-0 bg-background/20 backdrop-blur-sm z-[200]  "
             onClick={closePanel}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -217,7 +219,7 @@ const AnalysisFollowupPanel = ({
               scale: 0.6,
               transition: { duration: 0.4, ease: "easeInOut" },
             }}
-            className="fixed right-[2px] top-[66px] bottom-[1px] w-[90%] sm:w-[50%] max-w-2xl bg-background text-foreground rounded-l-xl shadow-xl flex flex-col z-[1001]"
+            className="fixed right-[2px] top-0 bottom-[1px] w-[90%] sm:w-[50%] max-w-2xl bg-background text-foreground  shadow-xl flex flex-col z-[1001] border-border border-l-2"
           >
             {panelContent}
           </motion.div>

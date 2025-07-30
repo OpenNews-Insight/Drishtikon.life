@@ -8,7 +8,6 @@ import { apiService, AxiosResponse, createRequestUrl } from "@/utils";
 import ArticleLeftSideLayout from "@/components/feature/article-details/article-left-side-layout";
 import ArticleRightSideLayout from "@/components/feature/article-details/article-right-side-layout";
 import ArticleLeftSideLayoutSkeleton from "@/components/skeleton-loader/ArticleLeftSideLayoutSkeleton";
-import NewsArticleFollowup from "@/components/feature/article-details/news-article-followup";
 import AnalysisFollowup from "@/components/feature/analysis-followup";
 
 const NewsArticleDetails: FC = () => {
@@ -73,8 +72,7 @@ const NewsArticleDetails: FC = () => {
           </aside>
         </div>
       </main>
-      <NewsArticleFollowup newsArticle={newsArticle} />
-      <AnalysisFollowup />
+      <AnalysisFollowup newsArticle={newsArticle} />
     </div>
   );
 };
