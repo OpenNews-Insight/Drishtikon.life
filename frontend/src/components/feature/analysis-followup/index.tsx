@@ -219,7 +219,8 @@ Always maintain the tone and style of a reputable Bangladeshi newspaper journali
               "hover:brightness-110 active:scale-95 transition duration-200 ease-in-out",
               "focus-visible:ring-4",
               "cursor-pointer",
-              "bg-white/20 backdrop-blur-md"
+              "bg-white/20 backdrop-blur-md",
+              showInputBar && "z-[1201]"
             )}
             whileTap={{ scale: 0.9 }}
           >

@@ -1,6 +1,8 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 const MarkDown = ({ string }) => {
+  const cleanedString = string.replace(/\[\d+\]/g, "");
+
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
@@ -23,21 +25,6 @@ const MarkDown = ({ string }) => {
           <td className="border border-gray-300 px-4 py-2" {...props} />
         ),
         a: ({ node, href, children, ...props }) => {
-          if (href && href.startsWith("#citation-")) {
-            const citationNumber = href.replace("#citation-", "");
-            return (
-              <sup id={`citation-ref-${citationNumber}`}>
-                <a
-                  href={href}
-                  {...props}
-                  className="text-primary underline me-1"
-                  aria-label={`Go to citation ${citationNumber}`}
-                >
-                  [{children}]
-                </a>
-              </sup>
-            );
-          }
           return (
             <a
               href={href}
@@ -55,7 +42,7 @@ const MarkDown = ({ string }) => {
         ),
       }}
     >
-      {string}
+      {cleanedString}
     </ReactMarkdown>
   );
 };
