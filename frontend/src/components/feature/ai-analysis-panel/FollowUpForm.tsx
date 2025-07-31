@@ -17,7 +17,7 @@ const FollowUpForm: FC<FollowUpFormProps> = ({ input, setInput, onSend }) => {
     <div className="flex justify-center items-center w-full bg-background">
       <form
         onSubmit={handleSubmit}
-        className="flex items-end bg-white border border-border shadow-xl rounded-3xl p-2 m-4 w-full max-w-2xl"
+        className="flex items-end bg-gray-100 border border-border shadow-xl rounded-3xl p-2 m-4 w-full max-w-2xl"
       >
         <AutoResizeTextarea
           value={input}
@@ -27,7 +27,7 @@ const FollowUpForm: FC<FollowUpFormProps> = ({ input, setInput, onSend }) => {
         />
         <button
           type="submit"
-          className="ml-2 px-4 py-2 bg-primary text-white rounded-full font-semibold hover:bg-primary/90 transition disabled:opacity-50 h-max"
+          className="ml-2 px-4 py-2 bg-primary text-white rounded-full font-semibold hover:bg-primary/90 transition h-max"
           disabled={!input.trim()}
         >
           পাঠান

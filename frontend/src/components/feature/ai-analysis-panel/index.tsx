@@ -85,7 +85,7 @@ const AnalysisFollowupPanel: FC<AnalysisFollowupPanelProps> = ({
     <div className="flex flex-col h-full min-h-0">
       <div
         className={cn(
-          "sticky bg-background py-3 px-6 border-b border-border flex items-center justify-between top-0",
+          "bg-background py-3 px-6 border-b border-border flex items-center justify-between",
           !activeQuestion && "justify-end",
           "panel-drag-handle"
         )}
@@ -126,15 +126,6 @@ const AnalysisFollowupPanel: FC<AnalysisFollowupPanelProps> = ({
     return (
       <AnimatePresence>
         <motion.div
-          className="fixed top-0 left-1 bottom-0 right-1 bg-background/20 backdrop-blur-sm z-[1001]"
-          onClick={closePanel}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-        />
-
-        <motion.div
           key="ai-panel-fullscreen"
           className="fixed top-0 left-1 bottom-0 right-1 bg-background text-foreground z-[1001] flex flex-col"
           initial={{ opacity: 0, scale: 0.95 }}
@@ -158,41 +149,30 @@ const AnalysisFollowupPanel: FC<AnalysisFollowupPanelProps> = ({
     const defaultY = 100;
 
     return (
-      <>
-        <motion.div
-          className="fixed inset-0 bg-background/20 backdrop-blur-sm z-[200]"
-          onClick={closePanel}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-        />
-
-        <Rnd
-          default={{
-            x: defaultX,
-            y: defaultY,
-            width: defaultWidth,
-            height: defaultHeight,
-          }}
-          minWidth={350}
-          minHeight={300}
-          bounds="window"
-          enableResizing={{
-            top: true,
-            right: true,
-            bottom: true,
-            left: true,
-            topRight: true,
-            bottomRight: true,
-            bottomLeft: true,
-            topLeft: true,
-          }}
-          className="z-[1001] bg-background shadow-xl rounded-lg border border-border fixed flex flex-col overflow-clip h-full"
-        >
-          {panelContent}
-        </Rnd>
-      </>
+      <Rnd
+        default={{
+          x: defaultX,
+          y: defaultY,
+          width: defaultWidth,
+          height: defaultHeight,
+        }}
+        minWidth={350}
+        minHeight={300}
+        bounds="window"
+        enableResizing={{
+          top: true,
+          right: true,
+          bottom: true,
+          left: true,
+          topRight: true,
+          bottomRight: true,
+          bottomLeft: true,
+          topLeft: true,
+        }}
+        className="z-[1001] bg-background shadow-xl rounded-lg border border-border fixed flex flex-col overflow-clip h-full"
+      >
+        {panelContent}
+      </Rnd>
     );
   }
 

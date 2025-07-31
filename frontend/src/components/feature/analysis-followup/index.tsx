@@ -171,7 +171,7 @@ Always maintain the tone and style of a reputable Bangladeshi newspaper journali
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.25, duration: 0.6 }}
                   onSubmit={handleQuickSend}
-                  className="flex items-end bg-background border-border border-2 rounded-lg shadow-2xl  p-2 w-full"
+                  className="flex items-end bg-gray-100 border-border border-2 rounded-lg shadow-2xl  p-2 w-full"
                 >
                   <AutoResizeTextarea
                     value={input}
