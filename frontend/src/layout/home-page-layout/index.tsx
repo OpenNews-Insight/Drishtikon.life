@@ -7,11 +7,11 @@ const HomePageLayout: FC = () => {
     <div className="bg-background min-h-screen container max-w-7xl mx-auto px-4 pb-8">
       <HomeTopSection />
 
-      <HomePageCategoryNewsGrid category={"বাংলাদেশ"} />
-      <HomePageCategoryNewsGrid category={"বিশ্ব"} />
-      <HomePageCategoryNewsGrid category={"ব্যবসায়"} />
-      <HomePageCategoryNewsGrid category={"খেলাধূলা"} />
-      <HomePageCategoryNewsGrid category={"বিনোদন"} />
+      <HomePageCategoryNewsGrid category={"bangladesh"} />
+      <HomePageCategoryNewsGrid category={"world"} />
+      <HomePageCategoryNewsGrid category={"business"} />
+      <HomePageCategoryNewsGrid category={"sports"} />
+      <HomePageCategoryNewsGrid category={"entertainment"} />
     </div>
   );
 };

@@ -2,11 +2,11 @@ import { TTopicCategory } from "@/types";
 
 export const allCategories: TTopicCategory[] = [
   "all",
-  "বাংলাদেশ",
-  "বিশ্ব",
-  "খেলাধূলা",
-  "ব্যবসায়",
-  "বিনোদন",
+  "bangladesh",
+  "world",
+  "sports",
+  "business",
+  "entertainment",
 ];
 
 export const LANGUAGES = [

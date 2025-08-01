@@ -21,7 +21,6 @@ const CategoryPageLayout: FC = () => {
     >
       <CategoryNewsGrid
         newsArticle={newsArticles}
-        hideSeeMore={true}
         category={category}
         isLoading={isLoading}
       />

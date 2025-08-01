@@ -6,7 +6,6 @@ import NewsCard from "@/components/feature/news-card";
 
 const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   newsArticle,
-  hideSeeMore,
   category,
   isLoading,
 }) => {
@@ -17,16 +16,6 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
         <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-tight text-foreground my-4">
           {newsArticle?.[0]?.category}
         </h1>
-        {!hideSeeMore && (
-          <a
-            href={`/category/${newsArticle?.[0]?.category}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground cursor-pointer text-base flex justify-center items-center gap-1 font-semibold  border border-foreground  px-4 py-1.5 rounded-lg"
-          >
-            আরো দেখুন <ArrowBigRight className="text-foreground " />
-          </a>
-        )}
       </div>
       <div
         className="

@@ -42,12 +42,15 @@ const NewsArticleDetails: FC = () => {
           ) : (
             <ArticleLeftSideLayout newsArticle={newsArticle} />
           )}
-          <aside className="w-full md:w-1/3">
-            <ArticleRightSideLayout
-              newsArticle={newsArticle}
-              isLoading={isLoading}
-            />
-          </aside>
+          {newsArticle?.category !== "খেলাধূলা" &&
+            newsArticle?.category !== "বিনোদন" && (
+              <aside className="w-full md:w-1/3">
+                <ArticleRightSideLayout
+                  newsArticle={newsArticle}
+                  isLoading={isLoading}
+                />
+              </aside>
+            )}
         </div>
       </main>
       <AnalysisFollowup newsArticle={newsArticle} />

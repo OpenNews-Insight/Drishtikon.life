@@ -13,9 +13,6 @@ export interface IEmptyPlaceHolderProps {
   description: string;
 }
 
-export interface ISentimentMeterProps {
-  value: number; // -1 to 1 where -1 is negative, 0 is neutral, 1 is positive
-}
 export interface INewsCardSmallProps {
   newsArticle: INewsArticle;
   category?: TTopicCategory;
@@ -32,7 +29,6 @@ export interface INewsCardProps {
 export interface ICategoryNewsGridProps {
   newsArticle: INewsArticle[];
   isFeaturedCard?: boolean;
-  hideSeeMore?: boolean;
   category?: TTopicCategory;
   isLoading?: boolean;
 }

@@ -1,5 +1,9 @@
 const mongoose = require("mongoose");
 const { getModelForCollection } = require("../db");
+const {
+  CATEGORY_LABELS_BN,
+  ENGLISH_CATEGORIES,
+} = require("../helper/categoryMap");
 const NewsModel = getModelForCollection("google_news_events");
 
 exports.getCategoryEventNews = async (req, res) => {
@@ -8,8 +12,24 @@ exports.getCategoryEventNews = async (req, res) => {
     const { page = 1, page_size = 10 } = req.query;
     const skip = (parseInt(page) - 1) * parseInt(page_size);
 
+    let categoryFilter = {};
+
+    if (category && category !== "all") {
+      const categoryBn = CATEGORY_LABELS_BN[category];
+      if (!categoryBn) {
+        return res.status(400).json({
+          error: "Invalid category",
+          count: 0,
+          next: null,
+          previous: null,
+          results: [],
+        });
+      }
+      categoryFilter.category = categoryBn;
+    }
+
     const baseMatch = {
-      category: category,
+      ...categoryFilter,
       info: { $exists: true, $ne: null },
       $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
     };
@@ -115,26 +135,24 @@ exports.getNewsArticleById = async (req, res) => {
 
 exports.getFeaturedNews = async (req, res) => {
   try {
-    const categories = ["বাংলাদেশ", "বিশ্ব", "ব্যবসায়", "খেলাধূলা", "বিনোদন"];
+    const featuredPromises = ENGLISH_CATEGORIES.map(async (engKey) => {
+      const banglaCategory = CATEGORY_LABELS_BN[engKey];
 
-    const featuredPromises = categories.map(async (category) => {
-      // Find the latest article with a bias summary
       const latestArticle = await NewsModel.findOne({
-        category,
+        category: banglaCategory,
         "info.bias_summary": { $exists: true, $ne: null },
         $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
       })
         .sort({ last_updated: -1, "info.total_sources": -1 })
         .lean();
 
-      return { category, article: latestArticle || null };
+      return { engKey, article: latestArticle || null };
     });
 
     const results = await Promise.all(featuredPromises);
 
-    // Group results: each category has an array with a single article (or empty if none)
-    const grouped = results.reduce((acc, { category, article }) => {
-      acc[category] = article ? [article] : [];
+    const grouped = results.reduce((acc, { engKey, article }) => {
+      acc[engKey] = article ? [article] : [];
       return acc;
     }, {});
 

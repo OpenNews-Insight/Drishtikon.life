@@ -1,5 +1,13 @@
 export type TTopicCategory =
   | "all"
+  | "bangladesh"
+  | "world"
+  | "sports"
+  | "business"
+  | "entertainment";
+
+export type TCategory =
+  | "হোম"
   | "খেলাধূলা"
   | "বাংলাদেশ"
   | "বিনোদন"
@@ -65,11 +73,11 @@ export interface IInfo {
 export interface INewsArticle {
   _id: string;
   url: string;
-  category: TTopicCategory;
+  category: TCategory;
   published_time: string;
   source: string;
   source_logo: string;
-  tab_name: TTopicCategory;
+  tab_name: TCategory;
   title: string;
   final_url: string;
   last_updated: string;

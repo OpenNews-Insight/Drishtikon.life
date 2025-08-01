@@ -66,7 +66,7 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle, category }) => {
                 </p>
               )} */}
 
-              {category !== "খেলাধূলা" && category !== "বিনোদন" && (
+              {category !== "sports" && category !== "entertainment" && (
                 <>
                   <BarChart className="h-4 w-4 text-primary" />
                   <span className="text-lg font-semibold text-foreground">

@@ -100,7 +100,7 @@ const NewsCard: FC<INewsCardProps> = ({
             {summery}
           </p>
         )} */}
-        {category !== "খেলাধূলা" && category !== "বিনোদন" && (
+        {category !== "sports" && category !== "entertainment" && (
           <>
             <h1 className="text-lg font-semibold mb-2 text-foreground">
               পক্ষপাত

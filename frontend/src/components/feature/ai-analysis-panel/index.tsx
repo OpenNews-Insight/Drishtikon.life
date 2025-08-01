@@ -149,30 +149,40 @@ const AnalysisFollowupPanel: FC<AnalysisFollowupPanelProps> = ({
     const defaultY = 100;
 
     return (
-      <Rnd
-        default={{
-          x: defaultX,
-          y: defaultY,
-          width: defaultWidth,
-          height: defaultHeight,
-        }}
-        minWidth={350}
-        minHeight={300}
-        bounds="window"
-        enableResizing={{
-          top: true,
-          right: true,
-          bottom: true,
-          left: true,
-          topRight: true,
-          bottomRight: true,
-          bottomLeft: true,
-          topLeft: true,
-        }}
-        className="z-[1001] bg-background shadow-xl rounded-lg border border-border fixed flex flex-col overflow-clip h-full"
-      >
-        {panelContent}
-      </Rnd>
+      <>
+        <motion.div
+          className="fixed inset-0 z-[200]  "
+          onClick={closePanel}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+        />
+        <Rnd
+          default={{
+            x: defaultX,
+            y: defaultY,
+            width: defaultWidth,
+            height: defaultHeight,
+          }}
+          minWidth={350}
+          minHeight={300}
+          bounds="window"
+          enableResizing={{
+            top: true,
+            right: true,
+            bottom: true,
+            left: true,
+            topRight: true,
+            bottomRight: true,
+            bottomLeft: true,
+            topLeft: true,
+          }}
+          className="z-[1001] bg-background shadow-xl rounded-lg border border-border fixed flex flex-col overflow-clip h-full"
+        >
+          {panelContent}
+        </Rnd>
+      </>
     );
   }
 

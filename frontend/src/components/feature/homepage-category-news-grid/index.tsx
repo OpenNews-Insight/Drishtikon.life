@@ -19,8 +19,7 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
         </h1>
 
         <a
-          href={`/category/${newsArticles?.[0]?.category}`}
-          target="_blank"
+          href={`/category/${category}`}
           rel="noopener noreferrer"
           className="text-foreground cursor-pointer text-base flex justify-center items-center gap-1 font-semibold  border border-foreground  px-4 py-1.5 rounded-lg"
         >
