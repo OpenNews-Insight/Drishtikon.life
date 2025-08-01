@@ -1,6 +1,10 @@
 const express = require("express");
 const cors = require("cors");
+const redisClient = require("./cache/redisClient");
 require("dotenv").config();
+
+// Initialize cache warmer (this will start the cron jobs)
+require("./utils/cacheWarmer");
 
 const app = express();
 
@@ -23,8 +27,10 @@ app.use("/api", imageRoutes);
 // and start server
 const startServer = async () => {
   try {
+    await redisClient.connect();
     app.listen(3031, () => {
       console.log("Server running on port 3031");
+      console.log("Cache warming system initialized");
     });
   } catch (error) {
     console.error("Failed to start server:", error);

@@ -5,12 +5,16 @@ const {
   getNewsArticleById,
   getFeaturedNews,
 } = require("../controllers/categoryEventNewsController");
+const dynamicCacheMiddleware = require("../middlewares/dynamicCache");
 const { validateHttpMethod } = require("../middlewares/auth");
-router.get("/featured-article", getFeaturedNews);
+
+
+router.get("/featured-article", dynamicCacheMiddleware, getFeaturedNews);
 
 router.get(
   "/:category/article",
   validateHttpMethod(["get"]),
+  dynamicCacheMiddleware,
   getCategoryEventNews
 );
 
