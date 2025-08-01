@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from "react";
-import { RefreshCw, Eye } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import CategoryFilters from "@/components/feature/category-filters";
@@ -20,11 +20,13 @@ const Header: FC = () => {
     <>
       <header className=" w-[98%] sm:w-full flex flex-wrap justify-between items-center gap-2 mt-1 sm:mt-8 bg-card py-2 sm:py-4 rounded-xl shadow-sm border border-border container max-w-7xl mx-auto px-6">
         <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-max flex-shrink-0">
-          <span className="inline-flex rounded-full bg-primary/10 p-2 mr-2">
+          <span className="inline-flex rounded-full bg-primary/10  mr-2">
             <Link to="/">
-              <Eye
-                className="h-7 w-7 text-primary"
+              <img
+                src="drishtikon-logo.png"
+                className="h-10 w-10 rounded-full"
                 aria-label="দৃষ্টিকোণ লোগো"
+                alt="দৃষ্টিকোণ লোগো"
               />
             </Link>
           </span>
