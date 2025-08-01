@@ -43,7 +43,10 @@ const NewsArticleDetails: FC = () => {
             <ArticleLeftSideLayout newsArticle={newsArticle} />
           )}
           <aside className="w-full md:w-1/3">
-            <ArticleRightSideLayout newsArticle={newsArticle} />
+            <ArticleRightSideLayout
+              newsArticle={newsArticle}
+              isLoading={isLoading}
+            />
           </aside>
         </div>
       </main>

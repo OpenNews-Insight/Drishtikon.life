@@ -7,9 +7,8 @@ import DetailsBiasGridSkeleton from "@/components/skeleton-loader/DetailsBiasGri
 
 const ArticleRightSideLayout: FC<IArticleRightSideLayoutProps> = ({
   newsArticle,
+  isLoading,
 }) => {
-  const isLoading = !newsArticle;
-
   return (
     <div className="space-y-8">
       <div className="p-4 rounded-sm border border-border bg-card shadow-lg">

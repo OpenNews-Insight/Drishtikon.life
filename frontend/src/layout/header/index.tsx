@@ -19,7 +19,7 @@ const Header: FC = () => {
     dispatchEvent("FETCH-ARTICLE-DETAILS");
     setTimeout(() => {
       setLastRefreshed(new Date());
-    }, 1000);
+    }, 500);
   };
 
   return (

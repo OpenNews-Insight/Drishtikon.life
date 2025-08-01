@@ -54,6 +54,7 @@ export interface IArticleLeftSideLayoutProps {
 }
 export interface IArticleRightSideLayoutProps {
   newsArticle: INewsArticle;
+  isLoading: boolean;
 }
 
 export interface IBiasSummeriseProps {
