@@ -4,13 +4,13 @@ import { FC } from "react";
 import { formatBengaliDateTime } from "@/utils";
 import BiasSummerise from "@/components/feature/article-details/article-left-side-layout/bias-summerise/index";
 import NewsSourceDashboard from "./news-source-dashboard";
-import ProxiedImage from "../../proxied-image;";
+// import ProxiedImage from "../../proxied-image";
 
 const ArticleLeftSideLayout: FC<IArticleLeftSideLayoutProps> = ({
   newsArticle,
 }) => {
   if (!newsArticle) return;
-  const { title, info, last_updated, article_image } = newsArticle;
+  const { title, info, last_updated } = newsArticle;
   return (
     <article className="w-full space-y-8">
       <nav>
@@ -21,7 +21,8 @@ const ArticleLeftSideLayout: FC<IArticleLeftSideLayoutProps> = ({
           {title}
         </h1>
       </header>
-      {article_image && (
+      {/* TODO: For later */}
+      {/* {article_image && (
         <div className="w-full aspect-video bg-muted rounded-2xl overflow-hidden">
           <ProxiedImage
             src={article_image}
@@ -29,7 +30,7 @@ const ArticleLeftSideLayout: FC<IArticleLeftSideLayoutProps> = ({
             className="w-full h-full object-cover"
           />
         </div>
-      )}
+      )} */}
 
       <BiasSummerise summaryData={info?.bias_summary} />
 

@@ -5,7 +5,7 @@ import { FC } from "react";
 const BiasBar: FC<{
   distribution: { label: string; count: number }[];
 }> = ({ distribution }) => {
-  const total = distribution.reduce((sum, d) => sum + d.count, 0);
+  const total = distribution?.reduce((sum, d) => sum + d.count, 0);
 
   if (total === 0) {
     return (
@@ -13,12 +13,12 @@ const BiasBar: FC<{
         <div
           style={{
             width: "100%",
-            background: BIAS_COLORS["untracked"] || "#a1a1aa",
+            background: BIAS_COLORS["Unknown"] || "#a1a1aa",
           }}
-          title="Untracked: 100%"
+          title={`${BIAS_LABEL_BN["Unknown"]}: ${toBengaliNumber(100)}%`}
           className="h-6 flex justify-center items-center text-gray-700"
         >
-          {toBengaliNumber(0)}%
+          {toBengaliNumber(100)}%
         </div>
       </div>
     );
@@ -28,7 +28,7 @@ const BiasBar: FC<{
     <div className="flex w-full rounded overflow-hidden">
       {distribution.map(({ label, count }) => {
         const percent = total ? Math.round((count / total) * 100) : 0;
-        const barWidth = percent === 0 ? 10 : percent; // 7% min width for visibility
+        const barWidth = percent === 0 ? 10 : percent;
         return (
           <div
             key={label}
@@ -36,7 +36,9 @@ const BiasBar: FC<{
               width: `${barWidth}%`,
               background: BIAS_COLORS[label] || "#a1a1aa",
             }}
-            title={`${BIAS_LABEL_BN[label] || label}: ${percent}%`}
+            title={`${BIAS_LABEL_BN[label] || label}: ${toBengaliNumber(
+              percent
+            )}%`}
             className="h-6 flex justify-center text-xs font-bold items-center text-white"
           >
             {toBengaliNumber(percent)}%

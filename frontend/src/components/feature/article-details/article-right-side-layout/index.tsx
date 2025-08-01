@@ -24,7 +24,7 @@ const ArticleRightSideLayout: FC<IArticleRightSideLayoutProps> = ({
           <CoverageDetailsSkeleton />
         ) : (
           <CoverageDetails newsArticle={newsArticle} />
-        )}{" "}
+        )}
       </div>
     </div>
   );

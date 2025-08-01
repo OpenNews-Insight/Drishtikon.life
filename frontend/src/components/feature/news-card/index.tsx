@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import BiasMeter from "../Bias/bias-meter";
-import ProxiedImage from "../proxied-image;";
+// import ProxiedImage from "../proxied-image";
 
 const NewsCard: FC<INewsCardProps> = ({
   newsArticle,
@@ -28,7 +28,7 @@ const NewsCard: FC<INewsCardProps> = ({
   const navigate = useNavigate();
   const { title, _id, info, last_updated, article_image } = newsArticle;
 
-  const summery = info?.source_summary?.replace(/-/g, "");
+  // const summery = info?.source_summary?.replace(/-/g, "");
 
   const handleCardClick = () => {
     const dateObj = new Date(last_updated);
@@ -61,7 +61,8 @@ const NewsCard: FC<INewsCardProps> = ({
         (e.key === "Enter" || e.key === " ") && handleCardClick()
       }
     >
-      {article_image && (showImage || isFeaturedCard) && (
+      {/* TODO: For later */}
+      {/* {article_image && (showImage || isFeaturedCard) && (
         <div className="w-full">
           <ProxiedImage
             src={article_image}
@@ -69,7 +70,7 @@ const NewsCard: FC<INewsCardProps> = ({
             className="w-full object-cover object-center select-none aspect-video"
           />
         </div>
-      )}
+      )} */}
 
       <CardHeader className="pb-2">
         <div className="flex justify-between items-start mb-2">
@@ -89,16 +90,16 @@ const NewsCard: FC<INewsCardProps> = ({
       </CardHeader>
 
       <CardContent className="pb-1">
-        {summery && (
+        {/* {summery && (
           <p
             className={cn(
               "text-foreground text-sm leading-relaxed line-clamp-2",
-              showSummary && "line-clamp-4"
+              isFeaturedCard && "line-clamp-6"
             )}
           >
             {summery}
           </p>
-        )}
+        )} */}
         {category !== "খেলাধূলা" && category !== "বিনোদন" && (
           <>
             <h1 className="text-lg font-semibold mb-2 text-foreground">
@@ -106,7 +107,7 @@ const NewsCard: FC<INewsCardProps> = ({
             </h1>
             <div>
               <BiasMeter
-                sources={info?.sources}
+                newsArticle={newsArticle}
                 isFeaturedCard={isFeaturedCard}
               />
             </div>
@@ -130,13 +131,13 @@ const NewsCard: FC<INewsCardProps> = ({
                     🔗
                   </span>
                   <a
-                    href={source.url}
+                    href={source?.final_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-primary hover:underline flex-grow"
                   >
                     <span className="ml-1 text-foreground">
-                      {source.title ? source.title : source.url}
+                      {source.title ? source.title : source?.final_url}
                     </span>
                   </a>
                 </li>

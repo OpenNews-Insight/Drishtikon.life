@@ -1,11 +1,12 @@
 import {
-  AnswerHistoryItem,
   IBiasSummary,
   INewsArticle,
   ISource,
+  PanelModeValue,
   TTopicCategory,
 } from "@/types";
-import { ReactNode } from "react";
+
+import { TextareaHTMLAttributes, KeyboardEvent, ChangeEvent } from "react";
 
 export interface IEmptyPlaceHolderProps {
   title: string;
@@ -65,11 +66,42 @@ export interface INewsArticleFollowupProps {
   newsArticle: INewsArticle;
 }
 
-export interface NewsFollowupPanelProps {
-  onSend: (query: string) => void;
-  answerHistory: AnswerHistoryItem[];
-  answerLoading: boolean;
+export interface AutoResizeTextareaProps
+  extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  value: string;
+  onChange: (e: ChangeEvent<HTMLTextAreaElement>) => void;
+  onKeyDown?: (e: KeyboardEvent<HTMLTextAreaElement>) => void;
+  disabled?: boolean;
+  className?: string;
+}
+
+export interface FollowUpFormProps {
+  input: string;
+  setInput: (value: string) => void;
+  onSend: (input: string) => void;
+}
+
+export interface RelatedQuestionsProps {
+  relatedQuestions: string[];
+  onSend: (question: string) => void;
+}
+
+export interface PanelModeSelectProps {
+  panelMode: PanelModeValue;
+  setPanelMode: (value: PanelModeValue) => void;
+}
+export interface AnalysisFollowupPanelProps {
+  input: string;
+  setInput: (input: string) => void;
+  onSend: (
+    query: string,
+    callback: (response: string, citations?: string[]) => void
+  ) => void;
   panelOpen: boolean;
   setPanelOpen: (open: boolean) => void;
   relatedQuestions?: string[];
+}
+
+export interface CoverageDetailsProps {
+  newsArticle: INewsArticle;
 }
