@@ -3,6 +3,7 @@ import { RefreshCw } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import CategoryFilters from "@/components/feature/category-filters";
+import { dispatchEvent } from "@/event";
 
 const Header: FC = () => {
   const [lastRefreshed, setLastRefreshed] = useState<Date | null>(null);
@@ -13,7 +14,12 @@ const Header: FC = () => {
 
   const handleRefresh = () => {
     setLastRefreshed(null);
-    window.location.reload();
+    dispatchEvent("FETCH-FEATURED-ARTICLE");
+    dispatchEvent("FETCH-CATEGORIES-ARTICLES");
+    dispatchEvent("FETCH-ARTICLE-DETAILS");
+    setTimeout(() => {
+      setLastRefreshed(new Date());
+    }, 1000);
   };
 
   return (
@@ -23,7 +29,7 @@ const Header: FC = () => {
           <span className="inline-flex rounded-full bg-primary/10  mr-2">
             <Link to="/">
               <img
-                src="drishtikon-logo.png"
+                src="/drishtikon-logo.png"
                 className="h-10 w-10 rounded-full"
                 aria-label="দৃষ্টিকোণ লোগো"
                 alt="দৃষ্টিকোণ লোগো"

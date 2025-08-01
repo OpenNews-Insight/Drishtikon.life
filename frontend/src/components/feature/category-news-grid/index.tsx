@@ -8,8 +8,9 @@ const CategoryNewsGrid: FC<ICategoryNewsGridProps> = ({
   newsArticle,
   hideSeeMore,
   category,
+  isLoading,
 }) => {
-  if (!newsArticle?.[0]) return <CategoryNewsGridSkeleton hideSeeMore={true} />;
+  if (isLoading) return <CategoryNewsGridSkeleton hideSeeMore={true} />;
   return (
     <>
       <div className="flex justify-between items-center gap-3 flex-wrap w-full ">

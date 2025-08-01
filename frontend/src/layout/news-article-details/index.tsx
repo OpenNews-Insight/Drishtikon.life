@@ -1,43 +1,18 @@
-import { FC, useEffect, useState } from "react";
+import { FC } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmptyPlaceHolder from "@/components/feature/empty-placeholder";
-import { ApiDataType, INewsArticle } from "@/types";
-import { apiService, AxiosResponse, createRequestUrl } from "@/utils";
 import ArticleLeftSideLayout from "@/components/feature/article-details/article-left-side-layout";
 import ArticleRightSideLayout from "@/components/feature/article-details/article-right-side-layout";
 import ArticleLeftSideLayoutSkeleton from "@/components/skeleton-loader/ArticleLeftSideLayoutSkeleton";
 import AnalysisFollowup from "@/components/feature/analysis-followup";
+import { useNewsArticleDetails } from "@/hooks";
 
 const NewsArticleDetails: FC = () => {
   const query = new URLSearchParams(useLocation().search);
   const id = query.get("id");
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [newsArticle, setNewsArticle] = useState<INewsArticle | null>(null);
-
-  useEffect(() => {
-    if (!id) return;
-    fetchArticlesData();
-  }, [id]);
-
-  const fetchArticlesData = async () => {
-    setIsLoading(true);
-    const apiData: ApiDataType = {
-      method: "get",
-      url: createRequestUrl({
-        url: `/article/${id}`,
-      }),
-    };
-
-    await apiService(apiData, (res: AxiosResponse | null | undefined) => {
-      if (res) {
-        const newsArticleResult: INewsArticle = res?.data?.result;
-        setNewsArticle(res?.data?.result);
-      }
-      setIsLoading(false);
-    });
-  };
+  const { isLoading, newsArticle } = useNewsArticleDetails(id);
 
   if (!id) {
     return (

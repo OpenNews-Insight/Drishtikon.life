@@ -1,0 +1,4 @@
+export type CustomEvent =
+  | "FETCH-FEATURED-ARTICLE"
+  | "FETCH-CATEGORIES-ARTICLES"
+  | "FETCH-ARTICLE-DETAILS";

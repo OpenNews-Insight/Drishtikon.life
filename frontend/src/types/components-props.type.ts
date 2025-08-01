@@ -34,6 +34,7 @@ export interface ICategoryNewsGridProps {
   isFeaturedCard?: boolean;
   hideSeeMore?: boolean;
   category?: TTopicCategory;
+  isLoading?: boolean;
 }
 
 export interface IHomePageCategoryNewsGridProps {

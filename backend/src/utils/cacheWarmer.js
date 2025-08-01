@@ -4,9 +4,9 @@ const { getCategoryEventNews, getFeaturedNews } = require('../controllers/catego
 
 // Cache durations in seconds
 const cacheDurations = {
-  default: 300, // 5 minutes
-  featured: 300, // 5 minutes
-  category: 300, // 5 minutes
+  default: 3600, // 5 minutes
+  featured: 3600, // 5 minutes
+  category: 3600, // 5 minutes
 };
 
 async function generateCacheWarmTargets() {

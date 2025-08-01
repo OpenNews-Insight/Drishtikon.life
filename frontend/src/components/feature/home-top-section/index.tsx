@@ -1,35 +1,12 @@
-import { FC, useCallback, useEffect, useState } from "react";
-import { ApiDataType, INewsArticle, ResponseType } from "@/types";
+import { FC } from "react";
 import NewsCard from "@/components/feature/news-card";
 import HomeTopSectionSkeleton from "@/components/skeleton-loader/HomeTopSectionSkeleton";
-import { apiService, createRequestUrl, formatBengaliDateTime } from "@/utils";
+import { formatBengaliDateTime } from "@/utils";
+import useFeaturedNewsArticles from "@/hooks/useFeaturedNewsArticles";
 
 const HomeTopSection: FC = () => {
-  const [featuredNewsArticles, setFeaturedNewsArticles] = useState<
-    INewsArticle[]
-  >([]);
-
-  const fetchFeaturedNews = useCallback(async () => {
-    const apiData: ApiDataType = {
-      method: "get",
-      url: createRequestUrl({
-        url: `/featured-article/`,
-      }),
-    };
-    await apiService(apiData, (res: ResponseType) => {
-      if (res) {
-        const apiresult: INewsArticle[] = res.data.results ?? [];
-
-        setFeaturedNewsArticles(apiresult);
-      }
-    });
-  }, []);
-
-  useEffect(() => {
-    fetchFeaturedNews();
-  }, []);
-
-  if (!featuredNewsArticles) return <HomeTopSectionSkeleton />;
+  const { featuredNewsArticles, isLoading } = useFeaturedNewsArticles();
+  if (isLoading) return <HomeTopSectionSkeleton />;
 
   return (
     <>

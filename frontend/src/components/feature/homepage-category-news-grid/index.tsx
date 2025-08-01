@@ -1,54 +1,25 @@
-import { FC, useEffect, useState } from "react";
-import {
-  ApiDataType,
-  IHomePageCategoryNewsGridProps,
-  INewsArticle,
-  ResponseType,
-} from "@/types";
+import { FC } from "react";
+import { IHomePageCategoryNewsGridProps } from "@/types";
 import { ArrowBigRight } from "lucide-react";
 import CategoryNewsGridSkeleton from "@/components/skeleton-loader/CategoryNewsGridSkeleton";
 import NewsCard from "@/components/feature/news-card";
-import { apiService, createRequestUrl } from "@/utils";
+import { useCategoryNewsArticles } from "@/hooks";
 
 const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
   category,
 }) => {
-  const [newsArticle, setNewsArticle] = useState<INewsArticle[]>([]);
+  const { newsArticles, isLoading } = useCategoryNewsArticles(category);
 
-  const fetchArticlesData = async () => {
-    const apiData: ApiDataType = {
-      method: "get",
-      url: createRequestUrl({
-        url: `/${category}/article/`,
-        params: {
-          page: 1,
-          page_size: 11,
-        },
-      }),
-    };
-
-    await apiService(apiData, (res: ResponseType) => {
-      if (res) {
-        const newsArticleResult: INewsArticle[] = res?.data?.results ?? [];
-        setNewsArticle(newsArticleResult);
-      }
-    });
-  };
-
-  useEffect(() => {
-    fetchArticlesData();
-  }, []);
-
-  if (!newsArticle?.[0]) return <CategoryNewsGridSkeleton hideSeeMore={true} />;
+  if (isLoading) return <CategoryNewsGridSkeleton hideSeeMore={true} />;
   return (
     <>
       <div className="flex justify-between items-center gap-3 flex-wrap w-full ">
         <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-tight text-foreground my-4">
-          {newsArticle?.[0]?.category}
+          {newsArticles?.[0]?.category}
         </h1>
 
         <a
-          href={`/category/${newsArticle?.[0]?.category}`}
+          href={`/category/${newsArticles?.[0]?.category}`}
           target="_blank"
           rel="noopener noreferrer"
           className="text-foreground cursor-pointer text-base flex justify-center items-center gap-1 font-semibold  border border-foreground  px-4 py-1.5 rounded-lg"
@@ -71,9 +42,9 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
     order-1 md:order-none
   "
         >
-          {newsArticle?.[0] && (
+          {newsArticles?.[0] && (
             <NewsCard
-              newsArticle={newsArticle[0]}
+              newsArticle={newsArticles[0]}
               isFeaturedCard={true}
               category={category}
               showImage={true}
@@ -88,8 +59,8 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
     order-2 md:order-none
   "
         >
-          {newsArticle?.[1] && (
-            <NewsCard newsArticle={newsArticle[1]} category={category} />
+          {newsArticles?.[1] && (
+            <NewsCard newsArticle={newsArticles[1]} category={category} />
           )}
         </div>
         {/* First column: third item (below the second, spans 5 columns) */}
@@ -100,8 +71,8 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
     order-3 md:order-none
   "
         >
-          {newsArticle?.[2] && (
-            <NewsCard newsArticle={newsArticle[2]} category={category} />
+          {newsArticles?.[2] && (
+            <NewsCard newsArticle={newsArticles[2]} category={category} />
           )}
         </div>
 
@@ -113,8 +84,8 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
     order-4 md:order-none
   "
         >
-          {newsArticle?.[3] && (
-            <NewsCard newsArticle={newsArticle[3]} category={category} />
+          {newsArticles?.[3] && (
+            <NewsCard newsArticle={newsArticles[3]} category={category} />
           )}
         </div>
         <div
@@ -124,8 +95,8 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
     order-5 md:order-none
   "
         >
-          {newsArticle?.[4] && (
-            <NewsCard newsArticle={newsArticle[4]} category={category} />
+          {newsArticles?.[4] && (
+            <NewsCard newsArticle={newsArticles[4]} category={category} />
           )}
         </div>
         <div
@@ -135,8 +106,8 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
     order-6 md:order-none
   "
         >
-          {newsArticle?.[5] && (
-            <NewsCard newsArticle={newsArticle[5]} category={category} />
+          {newsArticles?.[5] && (
+            <NewsCard newsArticle={newsArticles[5]} category={category} />
           )}
         </div>
         <div
@@ -146,8 +117,8 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
     order-7 md:order-none
   "
         >
-          {newsArticle?.[6] && (
-            <NewsCard newsArticle={newsArticle[6]} category={category} />
+          {newsArticles?.[6] && (
+            <NewsCard newsArticle={newsArticles[6]} category={category} />
           )}
         </div>
 
@@ -159,8 +130,8 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
     order-8 md:order-none
   "
         >
-          {newsArticle?.[7] && (
-            <NewsCard newsArticle={newsArticle[7]} category={category} />
+          {newsArticles?.[7] && (
+            <NewsCard newsArticle={newsArticles[7]} category={category} />
           )}
         </div>
         <div
@@ -170,8 +141,8 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
     order-9 md:order-none
   "
         >
-          {newsArticle?.[8] && (
-            <NewsCard newsArticle={newsArticle[8]} category={category} />
+          {newsArticles?.[8] && (
+            <NewsCard newsArticle={newsArticles[8]} category={category} />
           )}
         </div>
         <div
@@ -181,8 +152,8 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
     order-10 md:order-none
   "
         >
-          {newsArticle?.[9] && (
-            <NewsCard newsArticle={newsArticle[9]} category={category} />
+          {newsArticles?.[9] && (
+            <NewsCard newsArticle={newsArticles[9]} category={category} />
           )}
         </div>
         <div
@@ -192,8 +163,8 @@ const HomePageCategoryNewsGrid: FC<IHomePageCategoryNewsGridProps> = ({
     order-11 md:order-none
   "
         >
-          {newsArticle?.[10] && (
-            <NewsCard newsArticle={newsArticle[10]} category={category} />
+          {newsArticles?.[10] && (
+            <NewsCard newsArticle={newsArticles[10]} category={category} />
           )}
         </div>
       </div>
