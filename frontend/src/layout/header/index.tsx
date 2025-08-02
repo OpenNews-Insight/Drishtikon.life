@@ -9,7 +9,7 @@ import { cn } from "@/utils";
 
 const Header: FC = () => {
   const [lastRefreshed, setLastRefreshed] = useState<Date | null>(null);
-  const [openAuthModal, setOpenAuthModal] = useState<boolean>(true);
+  const [openAuthModal, setOpenAuthModal] = useState<boolean>(false);
   useEffect(() => {
     setLastRefreshed(new Date());
   }, []);
