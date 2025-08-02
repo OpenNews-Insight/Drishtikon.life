@@ -87,7 +87,7 @@ export const AuthModal: FC<AuthModalProps> = ({ open, setOpen }) => {
           </p>
         </DialogHeader>
 
-        <div className="w-full h-px bg-muted mb-2" />
+        <div className="w-full h-px bg-border" />
 
         {mode === null && (
           <div className="flex flex-col gap-4">
@@ -160,7 +160,7 @@ export const AuthModal: FC<AuthModalProps> = ({ open, setOpen }) => {
               )}
             </div>
             {otpSent ? (
-              <div className="mt-6">
+              <div className="mt-4">
                 <label className="font-medium text-[15px]">OTP লিখুন</label>
                 <div className="flex flex-col items-center gap-2 mt-2">
                   <InputOTP
@@ -220,7 +220,7 @@ export const AuthModal: FC<AuthModalProps> = ({ open, setOpen }) => {
           </div>
         )}
 
-        <DialogFooter className="mt-5" />
+        <DialogFooter className="mt-2" />
       </DialogContent>
     </Dialog>
   );
