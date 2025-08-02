@@ -68,10 +68,6 @@ const NewsCardSmall: FC<INewsCardSmallProps> = ({ newsArticle, category }) => {
 
               {category !== "sports" && category !== "entertainment" && (
                 <>
-                  <BarChart className="h-4 w-4 text-primary" />
-                  <span className="text-lg font-semibold text-foreground">
-                    পক্ষপাত
-                  </span>
                   <div className="max-w-xs">
                     <BiasMeter
                       newsArticle={newsArticle}

@@ -101,17 +101,10 @@ const NewsCard: FC<INewsCardProps> = ({
           </p>
         )} */}
         {category !== "sports" && category !== "entertainment" && (
-          <>
-            <h1 className="text-lg font-semibold mb-2 text-foreground">
-              পক্ষপাত
-            </h1>
-            <div>
-              <BiasMeter
-                newsArticle={newsArticle}
-                isFeaturedCard={isFeaturedCard}
-              />
-            </div>
-          </>
+          <BiasMeter
+            newsArticle={newsArticle}
+            isFeaturedCard={isFeaturedCard}
+          />
         )}
       </CardContent>
 

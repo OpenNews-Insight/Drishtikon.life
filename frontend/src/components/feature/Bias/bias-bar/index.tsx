@@ -13,12 +13,11 @@ const BiasBar: FC<{
         <div
           style={{
             width: "100%",
-            background: BIAS_COLORS["Unknown"] || "#a1a1aa",
+            background: "#e0e0e0",
           }}
-          title={`${BIAS_LABEL_BN["Unknown"]}: ${toBengaliNumber(100)}%`}
-          className="h-6 flex justify-center items-center text-gray-700"
+          className="h-6 flex justify-center items-center text-gray-500 "
         >
-          {toBengaliNumber(100)}%
+          পক্ষপাত নির্ণয় করা যায়নি
         </div>
       </div>
     );
@@ -28,7 +27,7 @@ const BiasBar: FC<{
     <div className="flex w-full rounded overflow-hidden">
       {distribution.map(({ label, count }) => {
         const percent = total ? Math.round((count / total) * 100) : 0;
-        const barWidth = percent === 0 ? 10 : percent;
+        const barWidth = percent < 8 ? 8 : percent;
         return (
           <div
             key={label}
