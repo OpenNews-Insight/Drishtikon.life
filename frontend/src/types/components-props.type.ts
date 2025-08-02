@@ -103,3 +103,7 @@ export interface AnalysisFollowupPanelProps {
 export interface CoverageDetailsProps {
   newsArticle: INewsArticle;
 }
+export interface AuthModalProps {
+  open: boolean;
+  setOpen: (v: boolean) => void;
+}

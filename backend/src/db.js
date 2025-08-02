@@ -25,12 +25,12 @@ if (process.env.MONGODB_URL) {
 const commonOpts = {
   useNewUrlParser: true,
   useUnifiedTopology: true,
-  serverSelectionTimeoutMS: 5000,
+  serverSelectionTimeoutMS: 30000,
 };
 
 mongoose.connect(mongoUri, {
   ...commonOpts,
-  directConnection: isDev,
+  // directConnection: isDev,
 });
 
 const modelCache = {};

@@ -4,6 +4,7 @@ import HomePage from "./pages/HomePage";
 import CategoryPage from "./pages/CategoryPage";
 import NewsArticlePage from "./pages/NewsArticlePage";
 import NotFound from "./layout/erro-page-layout";
+import DrishtikonPricingPlanPage from "./pages/DrishtikonPricingPlanPage";
 
 export const router = createBrowserRouter([
   {
@@ -20,6 +21,11 @@ export const router = createBrowserRouter([
       {
         path: "/category/:category",
         element: <CategoryPage />,
+      },
+
+      {
+        path: "subscribe",
+        element: <DrishtikonPricingPlanPage />,
       },
       {
         path: "*",
