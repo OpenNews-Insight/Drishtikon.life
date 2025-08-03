@@ -30,8 +30,16 @@ exports.getCategoryEventNews = async (req, res) => {
 
     const baseMatch = {
       ...categoryFilter,
-      info: { $exists: true, $ne: null },
-      $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
+      $or: [
+        {
+          "info.bias_summary.political.Centrist/Watchdog.summary": {
+            $exists: true,
+          },
+        },
+        { "info.bias_summary.political.AL.summary": { $exists: true } },
+        { "info.bias_summary.political.BNP.summary": { $exists: true } },
+        { "info.bias_summary.political.Unknown.summary": { $exists: true } },
+      ],
     };
 
     const pipeline = [
@@ -140,8 +148,16 @@ exports.getFeaturedNews = async (req, res) => {
 
       const latestArticle = await NewsModel.findOne({
         category: banglaCategory,
-        "info.bias_summary": { $exists: true, $ne: null },
-        $expr: { $gt: [{ $size: { $objectToArray: "$info" } }, 0] },
+        $or: [
+          {
+            "info.bias_summary.political.Centrist/Watchdog.summary": {
+              $exists: true,
+            },
+          },
+          { "info.bias_summary.political.AL.summary": { $exists: true } },
+          { "info.bias_summary.political.BNP.summary": { $exists: true } },
+          { "info.bias_summary.political.Unknown.summary": { $exists: true } },
+        ],
       })
         .sort({ last_updated: -1, "info.total_sources": -1 })
         .lean();
